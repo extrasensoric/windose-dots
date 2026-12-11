@@ -42,7 +42,7 @@
 Вот листочек, три строчки — вбей их в терминал. Дальше установщик всё спросит сам: Arch или Gentoo, светлая пастель или ночной неон. Сделает бэкап старых папок (`~/.windose-backup-*`), скопирует конфиги и запустит **`FLOPPY_DRIVE_A:`** — розовую дискету, которая проведёт тебе экскурсию по кнопкам нижней панели.
 
 ```bash
-git clone https://github.com
+git clone https://github.com/extrasensoric/windose-dots
 cd windose-dots
 chmod +x install.sh
 ./install.sh
