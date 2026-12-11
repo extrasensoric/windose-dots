@@ -1,0 +1,103 @@
+/* over // DOSE 1.0 — Firefox WINDOSE Theme (Auto Day/Night) */
+:root {
+  --od-bg-main: #180b2b;
+  --od-bg-bar: #24123d;
+  --od-bg-tab: #130824;
+  --od-accent: #f498cc;
+  --od-border: #6b3fa0;
+  --od-text: #fff0f8;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --od-bg-main: #ffe3f4;
+    --od-bg-bar: #fff5fc;
+    --od-bg-tab: #ffd1ec;
+    --od-accent: #ff5eb5;
+    --od-border: #d97cb3;
+    --od-text: #36124d;
+  }
+}
+
+#navigator-toolbox,
+.tab-background,
+#urlbar-background,
+#searchbar,
+toolbarbutton,
+menupopup {
+  border-radius: 0px !important;
+}
+
+#navigator-toolbox,
+#TabsToolbar,
+#titlebar {
+  background-color: var(--od-bg-main) !important;
+  color: var(--od-text) !important;
+  border-bottom: 1px solid var(--od-border) !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--od-bg-bar) !important;
+  color: var(--od-text) !important;
+  border-bottom: 1px solid var(--od-border) !important;
+}
+
+.tabbrowser-tab .tab-background {
+  background-color: var(--od-bg-tab) !important;
+  border: 1px solid transparent !important;
+  margin-block: 3px !important;
+}
+
+.tabbrowser-tab:hover .tab-background {
+  border-color: var(--od-accent) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--od-bg-bar) !important;
+  border: 1px solid var(--od-accent) !important;
+  border-top: 3px solid var(--od-accent) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--od-accent) !important;
+  font-weight: 700 !important;
+}
+
+.tab-label {
+  color: var(--od-text) !important;
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+  font-size: 11px !important;
+}
+
+#urlbar-background {
+  background-color: var(--od-bg-main) !important;
+  border: 1px solid var(--od-border) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border: 2px solid var(--od-accent) !important;
+}
+
+#urlbar-input {
+  color: var(--od-text) !important;
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+}
+
+/* Усиленная фиолетово-розовая заливка панели навигации и адресной строки */
+#nav-bar {
+  background: var(--od-bg-bar) !important;
+  background-image: none !important;
+}
+
+#urlbar-background,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+  background: var(--od-bg-main) !important;
+  border: 1px solid var(--od-accent) !important;
+}
+
+#TabsToolbar .toolbarbutton-1,
+#nav-bar .toolbarbutton-1 {
+  color: var(--od-accent) !important;
+}
