@@ -37,7 +37,7 @@ sudo pacman -S --needed quickshell hyprlock hypridle kitty zsh zsh-autosuggestio
 ## 🚀 Установка
 
 ```bash
-git clone https://github.com
+git clone https://github.com/extrasensoric/winodse-dots
 cd windose-dots
 chmod +x install.sh
 ./install.sh
