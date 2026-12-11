@@ -221,7 +221,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "OVERDOSE // OS — Центр управления системой"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v1.0 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
@@ -345,7 +345,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Text {
 x: 16; anchors { bottom: parent.bottom; bottomMargin: 14 }
 width: 194; wrapMode: Text.WordWrap
-text: win.statusNote || "OVERDOSE // OS v2.06\n[ESC] — закрыть"
+text: win.statusNote || "over // DOSE v1.0\n[ESC] — закрыть"
 color: win.statusNote ? win.accentColor : win.textSub
 font { family: "JetBrainsMono Nerd Font"; bold: win.statusNote !== ""; pixelSize: 10 }
 }
@@ -360,7 +360,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                 Column {
                     visible: win.activeTab === "updates"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
                     anchors.fill: parent; spacing: 14
-                    Text { text: "Система > Центр обновлений OVERDOSE // OS"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                    Text { text: "Система > Центр обновлений over // DOSE 1.0"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 
                     Rectangle {
                         width: 634; height: 116; color: win.bgCard; border.color: win.updCode === "NEW" ? win.accentColor : win.borderCol; border.width: 2
@@ -374,7 +374,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                                 anchors.verticalCenter: parent.verticalCenter; spacing: 6
                                 Text { text: win.updTitle; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
                                 Text { text: "Последний патч: " + win.updCommit; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } width: 490; elide: Text.ElideRight }
-                                Text { text: win.updCode === "NEW" ? "Нажми пиксельную кнопку ниже для обновления" : "Синхронизировано с ~/windose-dots"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                                Text { text: win.updCode === "NEW" ? "Нажми пиксельную кнопку ниже для обновления" : "Синхронизировано с ~/overdose-os"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
                             }
                         }
                     }
@@ -385,7 +385,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             id: updBtn; width: 310; height: 48; clip: true; scale: updMa.pressed ? 0.96 : (updMa.containsMouse ? 1.02 : 1.0); Behavior on scale { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } } color: win.updBusy ? win.bgSide : win.accentColor; border.color: win.isLight ? "#36124d" : "#ffffff"; border.width: 2
                             Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.85 }
                             Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#ffffff"; opacity: 0.85 }
-                            Text { anchors.centerIn: parent; text: win.updBusy ? "⏳ ОБНОВЛЯЕМ..." : "💖 ОБНОВИТЬ OVERDOSE // OS ♡"; color: win.updBusy ? win.textMain : "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
+                            Text { anchors.centerIn: parent; text: win.updBusy ? "⏳ ОБНОВЛЯЕМ..." : "💖 ОБНОВИТЬ over // DOSE ♡"; color: win.updBusy ? win.textMain : "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
                             MouseArea { id: updMa; anchors.fill: parent; hoverEnabled: true; enabled: !win.updBusy; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); win.updBusy = true; win.statusNote = "Обновление..."; runUpdProc.running = true } }
                         }
                         Rectangle {
@@ -778,7 +778,7 @@ win.statusNote = "Hyprland перезагружен!"
 Rectangle {
 width: 634; height: 60; color: win.bgCard; border.color: win.borderCol; border.width: 1
 Column { x: 16; anchors.verticalCenter: parent.verticalCenter; spacing: 3
-Text { text: "Синхронизировать настройки с ~/windose-dots"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+Text { text: "Синхронизировать настройки с ~/overdose-os"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
 Text { text: "Сохраняет все виджеты, темы и скрипты в папку Git-репозитория"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
 }
 Rectangle {
@@ -789,8 +789,8 @@ MouseArea {
 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
 onClicked: {
 win.playClick()
-Quickshell.execDetached(["sh", "-c", "cp -r ~/.local/share/windose-* ~/windose-dots/.local/share/ 2>/dev/null; cp ~/.local/bin/windose-* ~/windose-dots/.local/bin/ 2>/dev/null; cp ~/.config/hypr/settings/appearance.lua ~/windose-dots/.config/hypr/settings/ 2>/dev/null"])
-win.statusNote = "Сохранено в ~/windose-dots!"
+Quickshell.execDetached(["sh", "-c", "cp -r ~/.local/share/windose-* ~/overdose-os/.local/share/ 2>/dev/null; cp ~/.local/bin/windose-* ~/overdose-os/.local/bin/ 2>/dev/null; cp ~/.config/hypr/settings/appearance.lua ~/overdose-os/.config/hypr/settings/ 2>/dev/null"])
+win.statusNote = "Сохранено в ~/overdose-os!"
 }
 }
 }

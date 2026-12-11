@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
-repo="$HOME/windose-dots"
+repo="$HOME/overdose-os"
+[[ ! -d "$repo/.git" ]] && repo="$HOME/windose-dots"
 
 case "${1:-check}" in
     check)
         if [[ ! -d "$repo/.git" ]]; then
-            echo "ERR|Репозиторий ~/windose-dots не найден|—"
+            echo "ERR|Репозиторий не найден|—"
             exit 0
         fi
         cd "$repo"
         git fetch origin main --quiet 2>/dev/null || true
-        cur=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
-        last_msg=$(git log -1 --pretty=format:"%s" 2>/dev/null || echo "Нет данных")
+        cur=$(git rev-parse --short HEAD 2>/dev/null || echo "v1.0")
+        last_msg=$(git log -1 --pretty=format:"%s" 2>/dev/null || echo "over // DOSE 1.0")
         behind=$(git rev-list HEAD..origin/main --count 2>/dev/null || echo 0)
         dirty=$(git status --porcelain 2>/dev/null | wc -l)
         if [[ "$behind" -gt 0 ]]; then
-            echo "NEW|Доступно обновлений: $behind (коммит $cur)|$last_msg"
+            echo "NEW|Доступно обновлений: $behind ($cur)|$last_msg"
         elif [[ "$dirty" -gt 0 ]]; then
-            echo "DIRTY|Есть локальные правки ($dirty файл.) • коммит $cur|$last_msg"
+            echo "DIRTY|Локальные правки ($dirty файл.) • $cur|$last_msg"
         else
-            echo "OK|Установлена последняя версия ($cur)|$last_msg"
+            echo "OK|over // DOSE v1.0 актуален ($cur)|$last_msg"
         fi
         ;;
     run)
@@ -32,6 +33,6 @@ case "${1:-check}" in
         done
         [[ -d "$repo/.config/hypr" ]] && cp -r "$repo/.config/hypr/"* "$HOME/.config/hypr/"
         hyprctl reload >/dev/null 2>&1 || true
-        notify-send "WINDOSE UPDATE ♡" "Все компоненты успешно обновлены!"
+        notify-send "over // DOSE v1.0 ♡" "Система успешно обновлена!"
         ;;
 esac

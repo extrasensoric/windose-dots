@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 pkill -f "windose-snip/shell.qml" 2>/dev/null && exit 0
-exec quickshell -p "$HOME/.local/share/windose-snip/shell.qml"
+exec /usr/bin/quickshell -p "$HOME/.local/share/windose-snip/shell.qml" >/tmp/windose-snip.log 2>&1

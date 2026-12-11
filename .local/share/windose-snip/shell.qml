@@ -128,7 +128,7 @@ PanelWindow {
             onReleased: win.dragging = false
         }
 
-        // Верхнее окошко WINDOSE: [ ✂ SNIP.EXE ♡ ]
+        // Верхнее окошко WINDOSE: [ ✂ SNIP.EXE // over // DOSE ]
         Rectangle {
             visible: win.ready
             anchors { top: parent.top; topMargin: 12; horizontalCenter: parent.horizontalCenter }
@@ -138,7 +138,7 @@ PanelWindow {
             // Полоска заголовка окна WINDOSE
             Rectangle {
                 x: 2; y: 2; width: parent.width - 4; height: 20; color: win.wHeader
-                Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: "✂ SNIP.EXE ♡"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: "✂ SNIP.EXE // over // DOSE"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Rectangle {
                     anchors { right: parent.right; rightMargin: 3; verticalCenter: parent.verticalCenter }
                     width: 15; height: 15; color: "#ff5c8a"; border.color: "#36124d"; border.width: 1
