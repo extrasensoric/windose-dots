@@ -5,13 +5,15 @@ import QtQuick
 
 PanelWindow {
     id: mascot
-    anchors { bottom: true; right: true }
-    margins { bottom: 28; right: 12 }
-    implicitWidth: 480
-    implicitHeight: 270
+    anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Top
+
+    // Пропускаем клики сквозь весь экран, кроме самой фигурки KAngel и её облачка!
+    mask: Region {
+        item: hitArea
+    }
 
     readonly property string home: Quickshell.env("HOME") || ""
     property string theme: "dark"
@@ -20,6 +22,7 @@ PanelWindow {
     property real bobY: 0
     property real sparkTick: 0
     property string lastStamp: ""
+    property bool dragging: false
 
     readonly property bool isLight: theme === "light"
     readonly property color bgBox: isLight ? "#f8f0ff" : (theme === "dusk" ? "#1b1f3b" : "#24163b")
@@ -27,7 +30,7 @@ PanelWindow {
     readonly property color textCol: isLight ? "#2b1252" : (theme === "dusk" ? "#f2d0a9" : "#f5ecff")
 
     SequentialAnimation on bobY {
-        running: true; loops: Animation.Infinite
+        running: !mascot.dragging; loops: Animation.Infinite
         NumberAnimation { to: -6; duration: 1450; easing.type: Easing.InOutSine }
         NumberAnimation { to: 0; duration: 1450; easing.type: Easing.InOutSine }
     }
@@ -76,10 +79,21 @@ PanelWindow {
         }
     }
 
+    // Кликабельная и перетаскиваемая область (сама фигурка + облачко)
+    Item {
+        id: hitArea
+        x: spriteWrap.x - (mascot.bubbleText !== "" ? 280 : 0)
+        y: spriteWrap.y
+        width: spriteWrap.width + (mascot.bubbleText !== "" ? 280 : 0)
+        height: spriteWrap.height
+    }
+
+    // Диалоговое облачко (автоматически перекидывается вправо, если утащить KAngel к левому краю)
     Rectangle {
         visible: mascot.bubbleText !== ""
-        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 48 }
-        width: Math.min(270, msgTxt.implicitWidth + 36)
+        x: spriteWrap.x > 300 ? (spriteWrap.x - width - 8) : (spriteWrap.x + spriteWrap.width + 8)
+        y: spriteWrap.y + 44
+        width: Math.min(268, msgTxt.implicitWidth + 36)
         height: Math.max(44, msgTxt.implicitHeight + 20)
         color: mascot.bgBox
         border.color: mascot.borderCol
@@ -107,12 +121,16 @@ PanelWindow {
         }
     }
 
+    // Перетаскиваемая фигурка KAngel
     Item {
         id: spriteWrap
-        width: kangelSprite.implicitWidth
-        height: kangelSprite.implicitHeight
-        anchors { right: parent.right; bottom: parent.bottom; bottomMargin: 6 }
-        transform: Translate { y: mascot.bobY }
+        width: kangelSprite.implicitWidth || 160
+        height: kangelSprite.implicitHeight || 225
+        x: mascot.width - width - 16
+        y: mascot.height - height - 34
+        transform: Translate { y: mascot.dragging ? 0 : mascot.bobY }
+        rotation: mascot.dragging ? -6 : 0
+        Behavior on rotation { NumberAnimation { duration: 150 } }
 
         Rectangle {
             anchors.centerIn: parent
@@ -120,7 +138,7 @@ PanelWindow {
             height: Math.min(parent.height, 150)
             radius: width / 2
             color: mascot.isAngry ? "#ff3b8d" : "#ff74c6"
-            opacity: 0.14 + 0.06 * Math.sin(mascot.sparkTick * 0.8)
+            opacity: mascot.dragging ? 0.28 : (0.14 + 0.06 * Math.sin(mascot.sparkTick * 0.8))
         }
 
         Image {
@@ -149,9 +167,36 @@ PanelWindow {
         }
 
         MouseArea {
+            id: dragMa
             anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-            onClicked: Quickshell.execDetached([mascot.home + "/.local/bin/windose-say", "idle"])
+            cursorShape: mascot.dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+            property real startX: 0
+            property real startY: 0
+            property bool moved: false
+
+            onPressed: mouse => {
+                startX = mouse.x
+                startY = mouse.y
+                moved = false
+                mascot.dragging = true
+            }
+            onPositionChanged: mouse => {
+                if (!pressed) return
+                const dx = mouse.x - startX
+                const dy = mouse.y - startY
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true
+                spriteWrap.x = Math.max(0, Math.min(mascot.width - spriteWrap.width, spriteWrap.x + dx))
+                spriteWrap.y = Math.max(0, Math.min(mascot.height - spriteWrap.height - 30, spriteWrap.y + dy))
+            }
+            onReleased: {
+                mascot.dragging = false
+                if (!moved) {
+                    Quickshell.execDetached([mascot.home + "/.local/bin/windose-say", "idle"])
+                } else {
+                    mascot.bubbleText = "уиии~ полетели! (≧▽≦)"
+                    hideTimer.restart()
+                }
+            }
         }
     }
 }

@@ -35,10 +35,10 @@ PanelWindow {
 
     readonly property bool isLight: currentTheme === "light"
     readonly property color bgMain: isLight ? "#f8f0ff" : (currentTheme === "dusk" ? "#1b1f3b" : "#1e1230")
-    readonly property color bgSide: isLight ? "#efe2fa" : (currentTheme === "dusk" ? "#14172e" : "#160d24")
+    readonly property color bgSide: isLight ? "#efe2fa" : (currentTheme === "dusk" ? "#2a2f57" : "#2e1c47")
     readonly property color bgCard: isLight ? "#ffffff" : (currentTheme === "dusk" ? "#25294a" : "#27183d")
     readonly property color borderCol: isLight ? "#7e57c2" : (currentTheme === "dusk" ? "#4b3b6b" : "#4a2a75")
-    readonly property color textMain: isLight ? "#2b1252" : (currentTheme === "dusk" ? "#f2d0a9" : "#f5ecff")
+    readonly property color textMain: isLight ? "#2b1252" : (currentTheme === "dusk" ? "#ffe6c7" : "#ffffff")
     readonly property color textSub: isLight ? "#6c489c" : (currentTheme === "dusk" ? "#d88c9a" : "#b388ff")
 
     Component.onCompleted: readState.running = true
