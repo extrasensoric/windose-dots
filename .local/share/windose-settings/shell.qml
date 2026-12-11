@@ -553,7 +553,7 @@ win.statusNote = "Живые обои перезапущены"
                             spacing: 10
                             Row {
                                 width: parent.width
-                                Text { text: "🖼 Обои рабочего стола"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }; width: 430 }
+                                Text { text: "🖼 Обои рабочего стола"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } width: 430 }
                                 Rectangle {
                                     width: 174; height: 26; color: win.accentColor; border.color: win.borderCol; border.width: 1
                                     Text { anchors.centerIn: parent; text: "📂 Свои обои..."; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
