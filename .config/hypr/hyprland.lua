@@ -1,0 +1,31 @@
+require("settings.variables")
+require("settings.appearance")
+require("settings.animations")
+require("settings.input")
+require("settings.monitors")
+require("binds.main")
+require("binds.windows")
+require("binds.workspaces")
+require("rules.windows")
+
+local home = os.getenv("HOME")
+
+hl.exec_cmd(string.format('qs -p "%s/.local/share/windose-osd/shell.qml"', home))
+
+hl.on("hyprland.start", function()
+  hl.exec_cmd("hyprsunset")
+  hl.exec_cmd(string.format('qs -p "%s/.local/share/windose-bar/shell.qml"', home))
+  hl.exec_cmd("qs -p " .. os.getenv("HOME") .. "/.local/share/windose-wallpaper/shell.qml")
+  hl.exec_cmd("qs -p " .. os.getenv("HOME") .. "/.local/share/windose-mascot/shell.qml")
+  hl.exec_cmd("qs -p " .. os.getenv("HOME") .. "/.local/share/windose-dock/shell.qml")
+  hl.exec_cmd("WINDOSE_BOOT_LOGIN=1 qs -p " .. os.getenv("HOME") .. "/.local/share/windose-start/boot.qml")
+end)
+hl.exec_cmd(string.format('qs -p "%s/.local/share/windose-jine/shell.qml"', home))
+hl.exec_cmd("hypridle")
+
+hl.exec_cmd(string.format('"%s/.local/bin/windose-app-watch"', home))
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.local/bin/vol-step up"), { repeating = true, locked = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.local/bin/vol-step down"), { repeating = true, locked = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(home .. "/.local/bin/vol-step mute"), { locked = true })
+hl.bind("SUPER + X", hl.dsp.exec_cmd(string.format('qs -p "%s/.local/share/windose-power/shell.qml"', os.getenv("HOME"))))

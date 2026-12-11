@@ -130,6 +130,19 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-08">дальше: TAPE 08 ▶</a></sub></div>
 <p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
+<a id="tape-09"></a>
+<p align="center"><img src="docs/readme/tape-09.png" alt="TAPE 09"></p>
+
+**◉ СЕЙЧАС:**
+
+Наш ангелочек — не просто красивая картинка в углу экрана, у неё тоже есть чувства и настроение~ Нажми **`Super + G`**, чтобы открыть перетаскиваемый пульт **`🎀 KANGEL // ТАМАГОЧИ`** и проверить, что она сейчас чувствует по шкалам **♡ Любовь**, **⚡ Стресс** и **🍰 Сахар**.
+
+- **Уход и живые реакции:** можешь погладить её, запустить стрим, уложить отдыхать или угостить вкусняшкой — каждая реплика проговаривается по буквам в **`JINE.EXE`** с её фирменным голосом.
+- **Предупреждение от ангела:** **обязательно покорми её вкусняшкой!**, иначе от голода и стресса она скушает твою видеокарту~ *(Пульт свободно перетаскивается мышкой за шапку и мгновенно прячется обратно по **`Super + G`** или крестику **`×`**.)*
+
+<div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-08">дальше: TAPE 08 ▶</a></sub></div>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
+
 <a id="tape-08"></a>
 <p align="center"><img src="docs/readme/tape-08.png" alt="TAPE 08"></p>
 
