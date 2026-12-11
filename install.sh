@@ -8,16 +8,17 @@ HOME = Path.home()
 PK, CY, PU, GR, BD, IT, NC = "\033[38;2;255;116;198m", "\033[38;2;114;236;255m", "\033[38;2;179;136;255m", "\033[38;2;145;125;175m", "\033[1m", "\033[3m", "\033[0m"
 
 def get_key():
-    fd = sys.stdin.fileno()
-    old = termios.tcgetattr(fd)
-    try:
-        tty.setraw(fd)
-        ch = sys.stdin.read(1)
-        if ch == "\x1b":
-            ch += sys.stdin.read(2)
-        return ch
-    finally:
-        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+    with open("/dev/tty", "rb", buffering=0) as f:
+        fd = f.fileno()
+        old = termios.tcgetattr(fd)
+        try:
+            tty.setraw(fd)
+            ch = f.read(1).decode("utf-8", "ignore")
+            if ch == "\x1b":
+                ch += f.read(2).decode("utf-8", "ignore")
+            return ch
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old)
 
 def draw_chibi():
     img = REPO / ".local/share/windose-jine/calm.png"
