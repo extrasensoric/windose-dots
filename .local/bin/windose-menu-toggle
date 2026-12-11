@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec "/.local/bin/app-menu"
+exec "$HOME/.local/bin/app-menu"
