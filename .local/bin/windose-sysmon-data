@@ -63,18 +63,20 @@ if [[ -f "$net_cache" ]]; then
 fi
 echo "$now_ms $rx_now $tx_now" > "$net_cache"
 
-# Диски (корень / и /home если отдельный, иначе второй смонтированный раздел)
-read -r d1_txt d1_pct <<< $(df -B1 / | awk 'NR==2 {printf "%.0f / %.0f ГБ %.0f", $3/1073741824, $2/1073741824, ($3/$2)*100}')
-d2_line=$(df -B1 -x tmpfs -x devtmpfs -x squashfs -x overlay | awk 'NR>2 && $6 != "/" && $6 !~ /^\/boot/ {print $3, $2, ($3/$2)*100, $6; exit}')
+# Диски (корень / и реальный второй раздел без подтомов Btrfs)
+d1_txt=$(df -B1 / | awk 'NR==2 {printf "%.0f / %.0f ГБ", $3/1073741824, $2/1073741824}')
+d1_pct=$(df -B1 / | awk 'NR==2 {printf "%.0f", ($3/$2)*100}')
+
+d2_line=$(df -B1 -x tmpfs -x devtmpfs -x squashfs -x overlay | awk 'NR>2 && $6 !~ /^\/($|boot|var|srv|tmp|run)/ {print $3, $2, ($3/$2)*100, $6; exit}')
 if [[ -n "$d2_line" ]]; then
     read -r u2 t2 p2 m2 <<< "$d2_line"
     d2_lbl=$(basename "$m2")
     d2_txt=$(awk -v u="$u2" -v t="$t2" 'BEGIN {printf "%.0f / %.0f ГБ", u/1073741824, t/1073741824}')
     d2_pct=$(printf "%.0f" "$p2")
 else
-    d2_lbl="HOME"
-    d2_txt="$d1_txt"
-    d2_pct="$d1_pct"
+    d2_lbl="Свободно (/)"
+    d2_txt=$(df -B1 / | awk 'NR==2 {printf "%.0f ГБ свободно", $4/1073741824}')
+    d2_pct=$((100 - d1_pct))
 fi
 
 # Плеер (playerctl)
