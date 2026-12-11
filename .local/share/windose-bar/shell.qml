@@ -510,6 +510,10 @@ text: bar.clock
 color: "#f5ecff"
 font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
 }
+MouseArea {
+    anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+    onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/windose-calendar"])
+}
 }
 // Кнопка EXIT.EXE [×]
             Rectangle {
