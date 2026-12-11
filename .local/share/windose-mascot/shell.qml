@@ -6,16 +6,16 @@ import QtQuick
 PanelWindow {
     id: mascot
     anchors { bottom: true; right: true }
-    margins { bottom: 32; right: 12 }
-    implicitWidth: 380
-    implicitHeight: 136
+    margins { bottom: 28; right: 14 }
+    implicitWidth: 440
+    implicitHeight: 186
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Top
 
     readonly property string home: Quickshell.env("HOME") || ""
     property string theme: "dark"
-    property string sprite: "calm.png"
+    property bool isAngry: false
     property string bubbleText: ""
     property real bobY: 0
     property string lastStamp: ""
@@ -25,11 +25,11 @@ PanelWindow {
     readonly property color borderCol: theme === "dusk" ? "#d88c9a" : "#ff74c6"
     readonly property color textCol: isLight ? "#2b1252" : (theme === "dusk" ? "#f2d0a9" : "#f5ecff")
 
-    // Плавное покачивание KAngel
+    // Живое дыхание / покачивание KAngel
     SequentialAnimation on bobY {
         running: true; loops: Animation.Infinite
-        NumberAnimation { to: -4; duration: 1400; easing.type: Easing.InOutSine }
-        NumberAnimation { to: 0; duration: 1400; easing.type: Easing.InOutSine }
+        NumberAnimation { to: -5; duration: 1300; easing.type: Easing.InOutSine }
+        NumberAnimation { to: 0; duration: 1300; easing.type: Easing.InOutSine }
     }
 
     Process {
@@ -48,7 +48,7 @@ PanelWindow {
                     if (!first) {
                         const cols = raw.split("|")
                         const mood = (cols[1] || "CALM").toLowerCase()
-                        mascot.sprite = (mood === "tsun" || mood === "angry") ? "tsun.png" : (mascot.theme === "dark" ? "night.png" : "calm.png")
+                        mascot.isAngry = (mood === "tsun" || mood === "angry")
                         mascot.bubbleText = cols.slice(2).join("|") || cols[0]
                         hideTimer.restart()
                     }
@@ -67,15 +67,15 @@ PanelWindow {
         interval: 6500
         onTriggered: {
             mascot.bubbleText = ""
-            mascot.sprite = mascot.theme === "dark" ? "night.png" : "calm.png"
+            mascot.isAngry = false
         }
     }
 
-    // Диалоговое облачко слева от KAngel
+    // Диалоговое облачко слева от фигурки KAngel
     Rectangle {
         visible: mascot.bubbleText !== ""
-        anchors { right: avatarBox.left; rightMargin: 10; bottom: parent.bottom; bottomMargin: 16 }
-        width: Math.min(256, msgTxt.implicitWidth + 36)
+        anchors { right: kangelSprite.left; rightMargin: 4; bottom: parent.bottom; bottomMargin: 36 }
+        width: Math.min(270, msgTxt.implicitWidth + 36)
         height: Math.max(44, msgTxt.implicitHeight + 20)
         color: mascot.bgBox
         border.color: mascot.borderCol
@@ -103,41 +103,14 @@ PanelWindow {
         }
     }
 
-    // Сама KAngel в правом нижнем углу
-    Item {
-        id: avatarBox
-        width: 104; height: 112
+    // Прозрачный чиби-арт KAngel в полный рост прямо поверх обоев и бара
+    Image {
+        id: kangelSprite
+        width: 160; height: 180
         anchors { right: parent.right; bottom: parent.bottom }
-        y: mascot.bobY
-
-        // Пиксельная рамка-подложка
-        Rectangle {
-            anchors { fill: parent; topMargin: 8 }
-            color: mascot.bgBox
-            border.color: mascot.borderCol
-            border.width: 2
-            clip: true
-
-            Image {
-                anchors.fill: parent
-                anchors.margins: 2
-                fillMode: Image.PreserveAspectCrop
-                source: "file://" + mascot.home + "/.local/share/windose-jine/" + (mascot.bubbleText === "" ? (mascot.theme === "dark" ? "night.png" : "calm.png") : mascot.sprite)
-            }
-        }
-
-        // Бейдж имени сверху
-        Rectangle {
-            anchors { horizontalCenter: parent.horizontalCenter; top: parent.top }
-            width: 72; height: 16
-            color: mascot.borderCol
-            Text {
-                anchors.centerIn: parent
-                text: "K-ANGEL"
-                color: "#140824"
-                font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 }
-            }
-        }
+        transform: Translate { y: mascot.bobY }
+        smooth: false
+        source: "file://" + mascot.home + "/.local/share/windose-mascot/" + (mascot.isAngry ? "chibi-tsun.png" : "chibi-idle.png")
 
         MouseArea {
             anchors.fill: parent
