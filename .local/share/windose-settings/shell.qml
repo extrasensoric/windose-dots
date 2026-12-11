@@ -574,6 +574,7 @@ win.statusNote = "Живые обои перезапущены"
                                     Rectangle {
                                         width: 196; height: 76; color: win.bgSide; border.color: win.accentColor; border.width: 1; clip: true
                                         Image { anchors.fill: parent; anchors.margins: 2; fillMode: Image.PreserveAspectCrop; source: "file://" + win.home + "/.local/share/windose-wallpaper/walls/" + modelData.file }
+                                        Rectangle { anchors.fill: parent; anchors.margins: 2; color: win.isLight ? "#55ffcce8" : (win.theme === "dusk" ? "#44ff88b8" : "#441a0836") }
                                         Rectangle {
                                             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
                                             height: 20; color: "#cc180b2b"
