@@ -28,17 +28,24 @@ PanelWindow {
     property int typedCount: 0
     property int ttlLeft: 0
     property string activeVoice: voiceSfx
+    property real lastVoiceAt: 0
+
+    function stopAudio() {
+        Quickshell.execDetached(["pkill", "-9", "-f", "ocr-overlay/"])
+    }
 
     function showLine(moodName, msg) {
         if (!msg) return
         ttlTimer.stop()
         typeTimer.stop()
+        stopAudio()
         mood = moodName || "CALM"
         activeVoice = (mood === "TSUN") ? tsunSfx : voiceSfx
         fullMsg = msg
         typedCount = 0
         ttlLeft = holdMs
         shown = true
+        lastVoiceAt = Date.now()
         Quickshell.execDetached(["pw-play", openSfx])
         typeTimer.restart()
     }
@@ -46,6 +53,7 @@ PanelWindow {
     function dismiss() {
         ttlTimer.stop()
         typeTimer.stop()
+        stopAudio()
         shown = false
     }
 
@@ -82,8 +90,9 @@ PanelWindow {
             }
             const ch = jine.fullMsg[jine.typedCount]
             jine.typedCount += 1
-            // Звук строго на каждый печатный символ; после последнего символа таймер останавливается и звук умолкает
-            if (ch !== " " && ch !== "\n" && ch !== "." && ch !== "!" && ch !== "?") {
+            const now = Date.now()
+            if (ch !== " " && ch !== "\n" && ch !== "." && ch !== "!" && ch !== "?" && (now - jine.lastVoiceAt >= 75)) {
+                jine.lastVoiceAt = now
                 Quickshell.execDetached(["pw-play", jine.activeVoice])
             }
             if (jine.typedCount >= jine.fullMsg.length) {
