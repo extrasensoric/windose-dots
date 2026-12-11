@@ -156,6 +156,9 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 
 | Комбинация | Действие |
 | :--- | :--- |
+| **`Win (одиночное нажатие)`** | Минималистичный «Пуск» (`WINDOSE // START`) |
+
+| **`Super + H`** | Интерактивная шпаргалка по клавишам (`KEYS // HELP.EXE`) |
 | **`Super + G`** | Открыть / скрыть тамагочи KAngel (`ANGEL // PET`) |
 | **`Super + N`** | Пиксельный стикер-блокнот (`MEMO.EXE`) |
 | **`Super + M`** | Аркадный кликер стримов (`CLICKER.EXE`) |
