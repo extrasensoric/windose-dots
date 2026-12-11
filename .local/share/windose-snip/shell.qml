@@ -82,7 +82,6 @@ PanelWindow {
 
             Rectangle { anchors.fill: parent; color: "transparent"; border.color: "#66f498cc"; border.width: 1 }
 
-            // Угловые скобки
             Rectangle { x: -1; y: -1; width: 14; height: 2; color: "#fff0f8" }
             Rectangle { x: -1; y: -1; width: 2; height: 14; color: "#fff0f8" }
             Rectangle { x: parent.width - 13; y: -1; width: 14; height: 2; color: "#fff0f8" }
@@ -92,7 +91,6 @@ PanelWindow {
             Rectangle { x: parent.width - 13; y: parent.height - 1; width: 14; height: 2; color: "#fff0f8" }
             Rectangle { x: parent.width - 1; y: parent.height - 13; width: 2; height: 14; color: "#fff0f8" }
 
-            // Маленький индикатор размера в нижнем правом углу рамки
             Rectangle {
                 anchors { right: parent.right; bottom: parent.bottom; margins: 6 }
                 width: dimTxt.width + 10; height: 18; color: "#cc1a0d2e"; border.color: "#88f498cc"; border.width: 1
@@ -149,7 +147,7 @@ PanelWindow {
             }
         }
 
-        // ПЛАВАЮЩАЯ ПАНЕЛЬ ДЕЙСТВИЙ ПРЯМО У ВЫДЕЛЕННОЙ РАМКИ
+        // Плавающая панель действий прямо у выделенной рамки
         Item {
             id: floatDock
             visible: win.ready && !win.dragging && win.selW > 12 && win.selH > 12
@@ -167,40 +165,37 @@ PanelWindow {
                     id: actionRow
                     anchors.centerIn: parent; spacing: 6
 
-                    // 1. Копировать картинку (акцентная кнопка)
                     Rectangle {
-                        width: 152; height: 26; color: "#f498cc"
+                        width: 146; height: 26; color: "#f498cc"
                         Text { anchors.centerIn: parent; text: "🖼 Копировать"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.runAction(`${win.cropCmd()} && wl-copy < "${win.tmpCrop}" && notify-send "SNIP.EXE" "Картинка в буфере ♡"`) }
                     }
 
-                    // 2. Текст (OCR)
                     Rectangle {
-                        width: 96; height: 26; color: "#281445"; border.color: "#6b3fa0"; border.width: 1
+                        width: 94; height: 26; color: "#281445"; border.color: "#6b3fa0"; border.width: 1
                         Text { anchors.centerIn: parent; text: "🔤 Текст"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.runAction(`${win.cropCmd()} && tesseract "${win.tmpCrop}" stdout -l rus+eng --oem 1 -c preserve_interword_spaces=1 2>/dev/null | wl-copy && notify-send "SNIP.EXE [OCR]" "Текст скопирован ♡"`) }
                     }
 
-                    // 3. Сохранить
                     Rectangle {
-                        width: 106; height: 26; color: "#281445"; border.color: "#6b3fa0"; border.width: 1
+                        width: 104; height: 26; color: "#281445"; border.color: "#6b3fa0"; border.width: 1
                         Text { anchors.centerIn: parent; text: "💾 Сохранить"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.runAction(`${win.cropCmd()} && out="$HOME/Pictures/Screenshots/WINDOSE_$(date +%Y-%m-%d_%H-%M-%S).png" && cp "${win.tmpCrop}" "$out" && wl-copy < "$out" && notify-send "SNIP.EXE" "Сохранено: $(basename "$out")"`) }
                     }
 
-                    // 4. + Ещё (поиск по картинке / перевод)
                     Rectangle {
                         width: 64; height: 26; color: win.moreOpen ? "#3e1f6b" : "transparent"; border.color: "#6b3fa0"; border.width: 1
-Text { anchors.centerIn: parent; text: "+ Ещё"; color: "#f498cc"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.moreOpen = !win.moreOpen }
-}
-}
-}
+                        Text { anchors.centerIn: parent; text: "+ Ещё"; color: "#f498cc"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.moreOpen = !win.moreOpen }
+                    }
+                }
+            }
+
 // Выпадающее меню "+ Ещё"
 Rectangle {
 visible: win.moreOpen
 anchors { right: barBox.right; top: barBox.bottom; topMargin: 4 }
-width: 210; height: 66
+width: 224; height: 66
 color: "#f5180c2b"; border.color: "#f498cc"; border.width: 1
 Column {
 anchors { fill: parent; margins: 5 } spacing: 4
@@ -209,7 +204,7 @@ width: parent.width; height: 26; color: "#281445"
 Text { anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter } text: "🔍 Поиск в Google Lens"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
 MouseArea {
 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-onClicked: win.runAction(${win.cropCmd()} && wl-copy < "${win.tmpCrop}" && xdg-open "https://google.com" >/dev/null 2>&1 & notify-send "SNIP.EXE" "Картинка в буфере — вставь (Ctrl+V) в Google Lens")
+onClicked: win.runAction(${win.cropCmd()} && wl-copy < "${win.tmpCrop}" && xdg-open "https://google.com" >/dev/null 2>&1 & notify-send "SNIP.EXE" "Картинка в буфере — нажми Ctrl+V на странице")
 }
 }
 Rectangle {
