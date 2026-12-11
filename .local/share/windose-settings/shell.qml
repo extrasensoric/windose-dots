@@ -263,8 +263,6 @@ Text { text: win.userBio; color: win.textSub; font { family: "JetBrainsMono Nerd
 Column {
 x: 10; y: 78; width: 206; spacing: 4
 // 5 вкладок настроек
-}
-
                     Rectangle {
                         readonly property bool sel: win.activeTab === "updates"
                         width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
@@ -359,8 +357,6 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
 // ================= 1. ПЕРСОНАЛИЗАЦИЯ =================
                 // ================= 0. ПРОФИЛЬ =================
                 // ================= ОБНОВЛЕНИЯ =================
-}
-
                 Column {
                     visible: win.activeTab === "updates"
                     anchors.fill: parent; spacing: 14
