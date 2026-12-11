@@ -282,7 +282,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "over // DOSE v1.3 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v2.0 K-Yo!(Beta) — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
@@ -429,7 +429,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Text {
 x: 16; anchors { bottom: parent.bottom; bottomMargin: 14 }
 width: 194; wrapMode: Text.WordWrap
-text: win.statusNote || "over // DOSE v1.3\n[ESC] — закрыть"
+text: win.statusNote || "over // DOSE v2.0 K-Yo!(Beta)\n[ESC] — закрыть"
 color: win.statusNote ? win.accentColor : win.textSub
 font { family: "JetBrainsMono Nerd Font"; bold: win.statusNote !== ""; pixelSize: 10 }
 }
@@ -479,7 +479,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter } spacing: 8
                             Rectangle {
                                 width: 92; height: 26; color: win.bgSide; border.color: "#ffb84d"; border.width: 1
-                                TextInput { id: verInp; anchors { fill: parent; margins: 5 } text: "v1.4"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                                TextInput { id: verInp; anchors { fill: parent; margins: 5 } text: "v2.0-K-Yo-Beta"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                             }
                             Rectangle {
                                 width: 132; height: 26; color: "#ffb84d"

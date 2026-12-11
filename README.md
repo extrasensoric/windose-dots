@@ -10,7 +10,7 @@
 
 *«она будет всегда с тобой~»*
 
-**АРХИВ СИСТЕМЫ // СЕКТОР A: over // DOSE 1.0_OS.SYS**  
+**АРХИВ СИСТЕМЫ // СЕКТОР A: over // DOSE 2.0 K-Yo!(Beta) // OS.SYS**  
 *Кастомное окружение для **Arch Linux** и **Gentoo Linux** на базе **Hyprland** и **QuickShell** в эстетике NEEDY STREAMER OVERLOAD.*
 
 </div>
@@ -158,11 +158,13 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 | :--- | :--- |
 | **`Win (одиночное нажатие)`** | Минималистичный «Пуск» (`WINDOSE // START`) |
 
+| **`Super + W`** | Аудио-визуализатор на рабочий стол (`WAVE.EXE`) |
 | **`Super + H`** | Интерактивная шпаргалка по клавишам (`KEYS // HELP.EXE`) |
 | **`Super + G`** | Открыть / скрыть тамагочи KAngel (`ANGEL // PET`) |
 | **`Super + N`** | Пиксельный стикер-блокнот (`MEMO.EXE`) |
 | **`Super + M`** | Аркадный кликер стримов (`CLICKER.EXE`) |
 | **`Super + T`** | Открыть терминал (`kitty`) |
+| **`Super + W`** | Аудио-визуализатор на рабочий стол (`WAVE.EXE`) |
 | **`Super + H`** | Интерактивная шпаргалка по клавишам (`KEYS // HELP.EXE`) |
 | **`Super + R`** | Пиксельный лаунчер приложений (`LAUNCHER.EXE`) |
 | **`Super + E`** | Файловый менеджер |
@@ -181,7 +183,7 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 
 <div align="center">
 
-*♡ спасибо за просмотр потока · over // DOSE 1.0 OS // extrasensoric ♡*  
+*♡ спасибо за просмотр потока · over // DOSE v2.0 K-Yo!(Beta) // extrasensoric ♡*  
 <sub><a href="#inventory">↑ вернуться наверх</a></sub>
 
 </div>
