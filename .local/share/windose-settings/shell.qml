@@ -58,6 +58,8 @@ PanelWindow {
                 win.curSfxPack = (p[3] || "studio").trim()
                 win.userName = (p[4] || "ayanami").trim()
                 win.userBio = (p[5] || "WINDOSE Streamer").trim()
+                win.userName = (p[4] || "ayanami").trim()
+                win.userBio = (p[5] || "WINDOSE Streamer").trim()
                 Quickshell.execDetached([win.home + "/.local/bin/windose-sfx", "open"])
             }
         }
@@ -224,8 +226,8 @@ PanelWindow {
                     }
                     Column {
                         anchors.verticalCenter: parent.verticalCenter; spacing: 2
-Text { text: "KAngel"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 12 } }
-Text { text: "WINDOSE Control"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+Text { text: win.userName; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 12 } }
+Text { text: win.userBio; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
 }
 }
 Column {
