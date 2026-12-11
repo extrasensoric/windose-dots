@@ -281,10 +281,10 @@ Rectangle { width: 2; height: 22; anchors.verticalCenter: parent.verticalCenter;
 Rectangle { width: 2; height: 22; anchors.verticalCenter: parent.verticalCenter; color: "#7b52ab" }
 // Воркспейсы в виде 3D-клавиш Win95
 Repeater {
-model: [1, 2, 3, 4, 5]
+model: 5
 delegate: Item {
-readonly property bool act: bar.activeWs === modelData
-readonly property bool has: !!bar.occupied[modelData]
+readonly property bool act: bar.activeWs === (index + 1)
+readonly property bool has: !!bar.occupied[index + 1]
 width: 28; height: 26
 Rectangle {
 x: (wsMa.pressed || act) ? 1 : 0; y: (wsMa.pressed || act) ? 1 : 0
@@ -301,7 +301,7 @@ color: "#ff4da6"
 }
 Text {
 anchors.centerIn: parent; anchors.verticalCenterOffset: has && !act ? -1 : 0
-text: modelData
+text: index + 1
 color: "#f5ecff"
 font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
 }
@@ -310,7 +310,7 @@ MouseArea {
 id: wsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
 onClicked: {
 Quickshell.execDetached(["pw-play", bar.wsSfx])
-Quickshell.execDetached(["hyprctl", "dispatch", "workspace", String(modelData)])
+Quickshell.execDetached(["hyprctl", "dispatch", "workspace", String(index + 1)])
 bar.refreshHypr()
 }
 }
