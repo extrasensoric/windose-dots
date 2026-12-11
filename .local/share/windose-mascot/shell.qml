@@ -6,9 +6,9 @@ import QtQuick
 PanelWindow {
     id: mascot
     anchors { bottom: true; right: true }
-    margins { bottom: 28; right: 14 }
-    implicitWidth: 440
-    implicitHeight: 186
+    margins { bottom: 28; right: 12 }
+    implicitWidth: 480
+    implicitHeight: 224
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Top
@@ -18,6 +18,7 @@ PanelWindow {
     property bool isAngry: false
     property string bubbleText: ""
     property real bobY: 0
+    property real sparkTick: 0
     property string lastStamp: ""
 
     readonly property bool isLight: theme === "light"
@@ -25,11 +26,16 @@ PanelWindow {
     readonly property color borderCol: theme === "dusk" ? "#d88c9a" : "#ff74c6"
     readonly property color textCol: isLight ? "#2b1252" : (theme === "dusk" ? "#f2d0a9" : "#f5ecff")
 
-    // Живое дыхание / покачивание KAngel
+    // Плавное дыхание / левитация
     SequentialAnimation on bobY {
         running: true; loops: Animation.Infinite
-        NumberAnimation { to: -5; duration: 1300; easing.type: Easing.InOutSine }
-        NumberAnimation { to: 0; duration: 1300; easing.type: Easing.InOutSine }
+        NumberAnimation { to: -6; duration: 1450; easing.type: Easing.InOutSine }
+        NumberAnimation { to: 0; duration: 1450; easing.type: Easing.InOutSine }
+    }
+
+    Timer {
+        interval: 30; running: true; repeat: true
+        onTriggered: mascot.sparkTick += 0.08
     }
 
     Process {
@@ -71,10 +77,10 @@ PanelWindow {
         }
     }
 
-    // Диалоговое облачко слева от фигурки KAngel
+    // Диалоговое облачко слева от KAngel
     Rectangle {
         visible: mascot.bubbleText !== ""
-        anchors { right: kangelSprite.left; rightMargin: 4; bottom: parent.bottom; bottomMargin: 36 }
+        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 42 }
         width: Math.min(270, msgTxt.implicitWidth + 36)
         height: Math.max(44, msgTxt.implicitHeight + 20)
         color: mascot.bgBox
@@ -103,14 +109,50 @@ PanelWindow {
         }
     }
 
-    // Прозрачный чиби-арт KAngel в полный рост прямо поверх обоев и бара
-    Image {
-        id: kangelSprite
-        width: 160; height: 180
+    // Контейнер KAngel с мягким свечением и пиксельными блёстками
+    Item {
+        id: spriteWrap
+        width: kangelSprite.implicitWidth
+        height: kangelSprite.implicitHeight
         anchors { right: parent.right; bottom: parent.bottom }
         transform: Translate { y: mascot.bobY }
-        smooth: false
-        source: "file://" + mascot.home + "/.local/share/windose-mascot/" + (mascot.isAngry ? "chibi-tsun.png" : "chibi-idle.png")
+
+        // Мягкий пульсирующий неоновый ореол позади фигурки
+        Rectangle {
+            anchors.centerIn: parent
+            width: Math.min(parent.width, 150)
+            height: Math.min(parent.height, 150)
+            radius: width / 2
+            color: mascot.isAngry ? "#ff3b8d" : "#ff74c6"
+            opacity: 0.14 + 0.06 * Math.sin(mascot.sparkTick * 0.8)
+        }
+
+        // Сама картинка KAngel без фона
+        Image {
+            id: kangelSprite
+            anchors.fill: parent
+            smooth: true
+            mipmap: true
+            source: "file://" + mascot.home + "/.local/share/windose-mascot/" + (mascot.isAngry ? "chibi-tsun.png" : "chibi-idle.png")
+        }
+
+        // Мелкие мерцающие пиксельные звёздочки и сердечки вокруг
+        Repeater {
+            model: 5
+            delegate: Item {
+                readonly property real baseX: index === 0 ? 12 : (index === 1 ? spriteWrap.width - 18 : (index === 2 ? 22 : (index === 3 ? spriteWrap.width - 24 : spriteWrap.width * 0.5)))
+                readonly property real baseY: index === 0 ? 28 : (index === 1 ? 36 : (index === 2 ? 110 : (index === 3 ? 124 : 12)))
+                x: baseX + Math.sin(mascot.sparkTick + index * 1.4) * 4
+                y: baseY + Math.cos(mascot.sparkTick * 0.9 + index) * 5
+                opacity: 0.45 + 0.55 * Math.abs(Math.sin(mascot.sparkTick * 1.2 + index))
+
+                Text {
+                    text: index % 2 === 0 ? "✦" : "♡"
+                    color: index % 2 === 0 ? "#72ecff" : "#ff74c6"
+                    font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: index === 4 ? 13 : 11 }
+                }
+            }
+        }
 
         MouseArea {
             anchors.fill: parent
