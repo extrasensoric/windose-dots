@@ -9,7 +9,7 @@
 
 </div>
 
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 > **▶ ЗАПИСЬ С ПОТОКА · 23:59**  
 > *«Ты же не думал, что это просто набор конфигов? Теперь я живу прямо у тебя на панели. Можешь потаскать меня мышкой по экрану, но я всё равно вернусь в свой угол. И даже не пытайся спамить по кнопке WINDOSE — я предупредила~»*
@@ -27,10 +27,10 @@
 
 </div>
 
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-01"></a>
-<p align="center"><img src="docs/readme/tape-01.svg" alt="TAPE 01"></p>
+<p align="center"><img src="docs/readme/tape-01.png" alt="TAPE 01"></p>
 
 **◉ СЕЙЧАС:**  
 Вот листочек, три строчки — вбей их в терминал. Дальше установщик всё спросит сам: Arch или Gentoo, светлая пастель или ночной неон. Сделает бэкап старых папок (`~/.windose-backup-*`), скопирует конфиги и запустит **`FLOPPY_DRIVE_A:`** — розовую дискету, которая проведёт тебе экскурсию по кнопкам нижней панели.
@@ -46,10 +46,10 @@ chmod +x install.sh
 * **Интерактивный гид (`GUIDE.EXE`):** после чтения дискеты экран затемняется, а пиксельный круг подсвечивает каждую кнопку таскбара с подсказками и 8-битной кнопкой **`ДАЛЕЕ ▶`**.
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-02">дальше: TAPE 02 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-02"></a>
-<p align="center"><img src="docs/readme/tape-02.svg" alt="TAPE 02"></p>
+<p align="center"><img src="docs/readme/tape-02.png" alt="TAPE 02"></p>
 
 В правом углу нижней панели живёт кнопка **`⚙`**. Один клик в настройках — и меняется весь мир: обои, нижний бар, лаунчер, терминал **`kitty`**, меню **`wofi`**, скриншотер и всплывающие окна.
 
@@ -60,10 +60,10 @@ chmod +x install.sh
 | **🌅 `DUSK PIXEL`** | Закатный пиксельный горизонт у водопада в тёплых персиково-сиреневых тонах |
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-03">дальше: TAPE 03 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-03"></a>
-<p align="center"><img src="docs/readme/tape-03.svg" alt="TAPE 03"></p>
+<p align="center"><img src="docs/readme/tape-03.png" alt="TAPE 03"></p>
 
 Живые обои работают на слое `WlrLayer.Background` через аппаратный рендер QuickShell и почти не грузят систему:
 
@@ -72,10 +72,10 @@ chmod +x install.sh
 * При смене темы небо и облака плавно перетекают из дня в ночь без моргания.
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-04">дальше: TAPE 04 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-04"></a>
-<p align="center"><img src="docs/readme/tape-04.svg" alt="TAPE 04"></p>
+<p align="center"><img src="docs/readme/tape-04.png" alt="TAPE 04"></p>
 
 **◉ СЕЙЧАС:**  
 А это я. Сижу прямо над правым краем нижней панели в окружении блёсток `✦` и сердечек `♡`. Можешь схватить меня мышкой и потаскать по экрану (*«уиии~ полетели!»*), но через секунду я всё равно скажу *«но я хочу обратно! (＞﹏＜)»* и улечу домой.
@@ -85,10 +85,10 @@ chmod +x install.sh
 * **Защита от спама:** если накликать по кнопке **`WINDOSE`** несколько раз подряд при уже открытом меню, кнопка покроется трещинами, а лаунчер захлопнется.
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-05">дальше: TAPE 05 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-05"></a>
-<p align="center"><img src="docs/readme/tape-05.svg" alt="TAPE 05"></p>
+<p align="center"><img src="docs/readme/tape-05.png" alt="TAPE 05"></p>
 
 Пятистраничный центр управления системой (**`WINDOSE OS — Центр управления`**), где изменения применяются к живом Hyprland на лету и сразу сохраняются в конфиги через бэкенд `windose-ctl`:
 
@@ -99,10 +99,10 @@ chmod +x install.sh
 * **Система и бэкап:** перезапуск вступительной дискеты с туром, релоад Hyprland и синхронизация файлов обратно в `~/windose-dots`.
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-06">дальше: TAPE 06 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-06"></a>
-<p align="center"><img src="docs/readme/tape-06.svg" alt="TAPE 06"></p>
+<p align="center"><img src="docs/readme/tape-06.png" alt="TAPE 06"></p>
 
 * **`LAUNCHER.EXE` (`Super + R`)**: двухколоночный пиксельный лаунчер `What to open?` с живым поиском, иконками программ и карточкой предпросмотра справа.
 * **`PLAYER.EXE`**: выезжает над мини-плеером при клике на бегущую строку трека; при закрытии окно разламывается пополам с 8-бит звуком.
@@ -110,10 +110,10 @@ chmod +x install.sh
 * **Левый мини-док (`windose-dock`)**: вертикальная панель на левом краю экрана для мгновенного запуска терминала, файлов, OCR-скриншотера, буфера обмена и настроек.
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-07">дальше: TAPE 07 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-07"></a>
-<p align="center"><img src="docs/readme/tape-07.svg" alt="TAPE 07"></p>
+<p align="center"><img src="docs/readme/tape-07.png" alt="TAPE 07"></p>
 
 ### Arch Linux
 ```bash
@@ -128,10 +128,10 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 ```
 
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-08">дальше: TAPE 08 ▶</a></sub></div>
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <a id="tape-08"></a>
-<p align="center"><img src="docs/readme/tape-08.svg" alt="TAPE 08"></p>
+<p align="center"><img src="docs/readme/tape-08.png" alt="TAPE 08"></p>
 
 | Комбинация | Действие |
 | :--- | :--- |
@@ -149,7 +149,7 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 | **`Super + 1..5`** | Переключение рабочих столов |
 | **`Super + Shift + R`** | Перезагрузить конфигурацию Hyprland |
 
-<p align="center"><img src="docs/readme/divider.svg" alt="divider"></p>
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
 <div align="center">
 

@@ -1,9 +1,0 @@
-<svg xmlns="http://w3.org" width="840" height="36" viewBox="0 0 840 36">
-  <rect width="840" height="36" fill="none"/>
-  <line x1="20" y1="18" x2="365" y2="18" stroke="#7e57c2" stroke-width="2" stroke-dasharray="6 4"/>
-  <line x1="475" y1="18" x2="820" y2="18" stroke="#7e57c2" stroke-width="2" stroke-dasharray="6 4"/>
-  <rect x="372" y="7" width="96" height="22" fill="#180e29" stroke="#ff74c6" stroke-width="2"/>
-  <text x="420" y="22" fill="#72ecff" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">♡ ── ✦ ── ♡</text>
-  <rect x="140" y="16" width="18" height="4" fill="#ff3b8d" opacity="0.8"/>
-  <rect x="682" y="16" width="22" height="4" fill="#72ecff" opacity="0.8"/>
-</svg>
