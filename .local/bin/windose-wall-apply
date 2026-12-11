@@ -3,25 +3,25 @@ set -euo pipefail
 wdir="$HOME/.local/share/windose-wallpaper"
 mkdir -p "$wdir/walls" "$HOME/.config"
 
-set_wall() {
-    local src="$1"
-    [[ ! -f "$src" ]] && exit 1
-    cp "$src" "$wdir/current.png"
-    echo "$src" > "$HOME/.config/windose-current-wall"
-    # Обновляем swww / hyprpaper если запущены
-    if command -v swww >/dev/null 2>&1 && pgrep -x swww-daemon >/dev/null 2>&1; then
-        swww img "$wdir/current.png" --transition-type grow --transition-duration 0.6 >/dev/null 2>&1 || true
-    fi
-    # Перезапускаем windose-wallpaper оверлей, если он используется
-    if pgrep -f "windose-wallpaper/shell.qml" >/dev/null 2>&1; then
-        pkill -f "windose-wallpaper/shell.qml" || true
-        nohup quickshell -p "$wdir/shell.qml" >/dev/null 2>&1 &
-    fi
-}
-
 case "${1:-}" in
+    style)
+        echo "$2" > "$HOME/.config/windose-wall-style"
+        rm -f "$HOME/.config/windose-wall-custom"
+        touch "$HOME/.config/windose-current-wall"
+        ;;
     set)
-        set_wall "$2"
+        # Если передан файл из пресетов — берём имя стиля, иначе ставим картинку
+        base=$(basename "$2" .png)
+        case "$base" in
+            01_kangel_day)   echo "hearts" > "$HOME/.config/windose-wall-style"; rm -f "$HOME/.config/windose-wall-custom" ;;
+            02_angel_cloud)  echo "clouds" > "$HOME/.config/windose-wall-style"; rm -f "$HOME/.config/windose-wall-custom" ;;
+            03_ame_night)    echo "grid"   > "$HOME/.config/windose-wall-style"; rm -f "$HOME/.config/windose-wall-custom" ;;
+            04_overdose_neon)echo "pulse"  > "$HOME/.config/windose-wall-style"; rm -f "$HOME/.config/windose-wall-custom" ;;
+            05_dusk_synth)   echo "synth"  > "$HOME/.config/windose-wall-style"; rm -f "$HOME/.config/windose-wall-custom" ;;
+            06_cyber_stream) echo "matrix" > "$HOME/.config/windose-wall-style"; rm -f "$HOME/.config/windose-wall-custom" ;;
+            *) cp "$2" "$wdir/current.png"; echo "$wdir/current.png" > "$HOME/.config/windose-wall-custom" ;;
+        esac
+        touch "$HOME/.config/windose-current-wall"
         ;;
     pick)
         f=""
@@ -31,8 +31,9 @@ case "${1:-}" in
             f=$(kdialog --getopenfilename "$HOME/Pictures" "Images (*.png *.jpg *.jpeg *.webp)" 2>/dev/null || true)
         fi
         if [[ -n "$f" && -f "$f" ]]; then
-            cp "$f" "$wdir/walls/custom_$(date +%H%M%S).png"
-            set_wall "$f"
+            cp "$f" "$wdir/current.png"
+            echo "$wdir/current.png" > "$HOME/.config/windose-wall-custom"
+            touch "$HOME/.config/windose-current-wall"
         fi
         ;;
 esac
