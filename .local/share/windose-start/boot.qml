@@ -64,6 +64,7 @@ PanelWindow {
             boot.winAlpha = Math.max(0.0, boot.winAlpha - 0.05)
             if (boot.winAlpha <= 0.0) {
                 stop()
+                Quickshell.execDetached(["setsid", "-f", "qs", "-p", boot.home + "/.local/share/windose-start/tutorial.qml"])
                 Qt.quit()
             }
         }
