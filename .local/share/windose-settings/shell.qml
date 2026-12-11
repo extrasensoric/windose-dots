@@ -233,6 +233,17 @@ Text { text: win.userBio; color: win.textSub; font { family: "JetBrainsMono Nerd
 Column {
 x: 10; y: 78; width: 206; spacing: 4
 // 5 вкладок настроек
+                    Rectangle {
+                        readonly property bool sel: win.activeTab === "profile"
+                        width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
+                        Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+                        Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
+                            Text { text: "👤"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+                            Text { text: "Профиль"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
+                        }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "profile"; win.statusNote = "" } }
+                    }
+
 Rectangle {
 readonly property bool sel: win.activeTab === "personalization"
 width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
@@ -321,7 +332,7 @@ Rectangle { x: 50; y: 34; width: 78; height: 42; color: "#f8f0ff"; border.color:
 Rectangle { x: 50; y: 34; width: 78; height: 8; color: "#ff74c6" }
 Rectangle { x: 0; y: 82; width: 182; height: 10; color: "#e8d7f5" }
 }
-Text { anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 108 } text: "☀ KANGEL DAY"; color: sel ? win.accentColor : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+Text { anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 108 } text: "☀ KANGEL DAY"; color: sel ? win.accentColor : (win.isLight ? "#2b1252" : "#ffffff"); font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
 Text { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 8 } text: "Пастель и облака"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.applyTheme("light") }
 }
@@ -338,7 +349,7 @@ Rectangle { x: 40; y: 30; width: 84; height: 46; color: "#24163b"; border.color:
 Rectangle { x: 40; y: 30; width: 84; height: 8; color: "#ff74c6" }
 Rectangle { x: 0; y: 82; width: 182; height: 10; color: "#180e29" }
 }
-Text { anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 108 } text: "☾ AME NIGHT"; color: sel ? win.accentColor : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+Text { anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 108 } text: "☾ AME NIGHT"; color: sel ? win.accentColor : (win.isLight ? "#2b1252" : "#ffffff"); font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
 Text { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 8 } text: "Неон, луна и звёзды"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.applyTheme("dark") }
 }
@@ -355,7 +366,7 @@ Rectangle { x: 46; y: 26; width: 82; height: 44; color: "#1b1f3b"; border.color:
 Rectangle { x: 46; y: 26; width: 82; height: 8; color: "#d88c9a" }
 Rectangle { x: 0; y: 82; width: 182; height: 10; color: "#14172e" }
 }
-Text { anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 108 } text: "🌅 DUSK PIXEL"; color: sel ? win.accentColor : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+Text { anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 108 } text: "🌅 DUSK PIXEL"; color: sel ? win.accentColor : (win.isLight ? "#2b1252" : "#ffffff"); font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
 Text { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 8 } text: "Закатный горизонт"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.applyTheme("dusk") }
 }
