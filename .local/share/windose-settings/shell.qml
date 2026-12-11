@@ -215,7 +215,7 @@ PanelWindow {
 
                             MouseArea {
 id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-onEntered: win.playHover()
+
 onClicked: { win.activeTab = modelData.id; win.statusNote = "" }
 }
 }
@@ -447,22 +447,22 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
                         spacing: 8
 
                         Rectangle {
-                            readonly property bool act: win.curSfxPack === "classic"
-                            width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
-                            Text { anchors.centerIn: parent; text: "8-Bit"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
-                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("classic", "8-Bit") }
-                        }
-                        Rectangle {
                             readonly property bool act: win.curSfxPack === "soft"
                             width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
                             Text { anchors.centerIn: parent; text: "Soft"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("soft", "Soft") }
                         }
                         Rectangle {
-                            readonly property bool act: win.curSfxPack === "wood"
+                            readonly property bool act: win.curSfxPack === "bubble"
                             width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
-                            Text { anchors.centerIn: parent; text: "Wood"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
-                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("wood", "Wood") }
+                            Text { anchors.centerIn: parent; text: "Bubble"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("bubble", "Bubble") }
+                        }
+                        Rectangle {
+                            readonly property bool act: win.curSfxPack === "switch"
+                            width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
+                            Text { anchors.centerIn: parent; text: "Switch"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("switch", "Switch") }
                         }
                     }
                 }

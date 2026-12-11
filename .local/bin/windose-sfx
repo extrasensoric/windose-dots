@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
 [[ -f "$HOME/.config/windose-mute" ]] && exit 0
-pack="classic"
-[[ -f "$HOME/.config/windose-sfx-pack" ]] && pack=$(cat "$HOME/.config/windose-sfx-pack")
+
 ev="${1:-hover}"
+now=$(date +%s%3N 2>/dev/null || echo 0)
+stamp_file="/tmp/windose-sfx-last"
+
+if [[ "$ev" == "hover" && -f "$stamp_file" ]]; then
+    last=$(cat "$stamp_file" 2>/dev/null || echo 0)
+    (( now - last < 110 )) && exit 0
+fi
+echo "$now" > "$stamp_file"
+
+pack="soft"
+[[ -f "$HOME/.config/windose-sfx-pack" ]] && pack=$(cat "$HOME/.config/windose-sfx-pack")
 wav="$HOME/.local/share/windose-sfx/$pack/$ev.wav"
-[[ -f "$wav" ]] || wav="$HOME/.local/share/windose-sfx/classic/$ev.wav"
+[[ -f "$wav" ]] || wav="$HOME/.local/share/windose-sfx/soft/$ev.wav"
+
 pw-play "$wav" >/dev/null 2>&1 &
