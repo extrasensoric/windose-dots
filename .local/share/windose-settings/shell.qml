@@ -402,7 +402,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             Column {
                                 anchors.verticalCenter: parent.verticalCenter; spacing: 6
                                 Text { text: win.updTitle; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                                Text { text: "Последний патч: " + win.updCommit; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }; width: 490; elide: Text.ElideRight }
+                                Text { text: "Последний патч: " + win.updCommit; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } width: 490; elide: Text.ElideRight }
                                 Text { text: win.updCode === "NEW" ? "Нажми пиксельную кнопку ниже, чтобы подтянуть свежие фичи" : "Автопроверка синхронизирована с ~/windose-dots"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
                             }
                         }
@@ -462,7 +462,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             Column {
                                 anchors.verticalCenter: parent.verticalCenter; spacing: 6
                                 Text { text: win.updTitle; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                                Text { text: "Последний патч: " + win.updCommit; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }; width: 490; elide: Text.ElideRight }
+                                Text { text: "Последний патч: " + win.updCommit; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } width: 490; elide: Text.ElideRight }
                                 Text { text: win.updCode === "NEW" ? "Нажми пиксельную кнопку ниже для обновления" : "Синхронизировано с ~/windose-dots"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
                             }
                         }
