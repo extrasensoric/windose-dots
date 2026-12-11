@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+state_file="$HOME/.config/overdose-pet.state"
+[[ ! -f "$state_file" ]] && echo "70|20|55" > "$state_file"
+
+while true; do
+    sleep 900
+    IFS='|' read -r love stress sugar < "$state_file" 2>/dev/null || { love=70; stress=20; sugar=55; }
+    sugar=$(( ${sugar:-55} - 3 ))
+    [[ "$sugar" -lt 0 ]] && sugar=0
+    echo "${love}|${stress}|${sugar}" > "$state_file"
+
+    if [[ "$sugar" -le 20 ]]; then
+        stamp=$(date +%s%3N)
+        lines=(
+            "я голодная! нажми Super+G и дай вкусняшку, иначе откушу кусок от RX 570~"
+            "сахар на нуле (＞﹏＜) покорми ангела прямо сейчас!"
+            "если не дашь тортик — я съем твою видеокарту! 🍰⚡"
+        )
+        msg="${lines[$((RANDOM % ${#lines[@]}))]}"
+        printf '%s:TSUN:%s\n' "$stamp" "$msg" > /tmp/windose-jine
+    fi
+done

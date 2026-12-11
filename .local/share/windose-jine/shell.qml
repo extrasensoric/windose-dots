@@ -18,7 +18,7 @@ PanelWindow {
     readonly property string voiceSfx: home + "/.local/share/ocr-overlay/voice.wav"
     readonly property string tsunSfx: home + "/.local/share/ocr-overlay/tsun.wav"
     readonly property string openSfx: home + "/.local/share/ocr-overlay/clip-open.wav"
-    readonly property int holdMs: 3500
+    readonly property int holdMs: 2200
 
     property bool shown: false
     property bool initialized: false
@@ -31,6 +31,8 @@ PanelWindow {
 
     function showLine(moodName, msg) {
         if (!msg) return
+        ttlTimer.stop()
+        typeTimer.stop()
         mood = moodName || "CALM"
         activeVoice = (mood === "TSUN") ? tsunSfx : voiceSfx
         fullMsg = msg
@@ -38,7 +40,6 @@ PanelWindow {
         ttlLeft = holdMs
         shown = true
         Quickshell.execDetached(["pw-play", openSfx])
-        ttlTimer.stop()
         typeTimer.restart()
     }
 
@@ -71,7 +72,7 @@ PanelWindow {
 
     Timer {
         id: typeTimer
-        interval: 38; repeat: true
+        interval: 42; repeat: true
         onTriggered: {
             if (jine.typedCount >= jine.fullMsg.length) {
                 stop()
@@ -81,7 +82,15 @@ PanelWindow {
             }
             const ch = jine.fullMsg[jine.typedCount]
             jine.typedCount += 1
-            if (ch !== " " && jine.typedCount % 2 === 1) Quickshell.execDetached(["pw-play", jine.activeVoice])
+            // Звук строго на каждый печатный символ; после последнего символа таймер останавливается и звук умолкает
+            if (ch !== " " && ch !== "\n" && ch !== "." && ch !== "!" && ch !== "?") {
+                Quickshell.execDetached(["pw-play", jine.activeVoice])
+            }
+            if (jine.typedCount >= jine.fullMsg.length) {
+                stop()
+                jine.ttlLeft = jine.holdMs
+                ttlTimer.restart()
+            }
         }
     }
 

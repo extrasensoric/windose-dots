@@ -12,7 +12,6 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
 
-    // Пропускаем клики сквозь весь экран, кроме самой карточки тамагочи
     mask: Region { item: card }
 
     readonly property string home: Quickshell.env("HOME") || ""
@@ -20,6 +19,10 @@ PanelWindow {
     property int stress: 20
     property int sugar: 55
     property string theme: "dark"
+
+    property bool isSpeaking: false
+    property string queuedMood: ""
+    property string queuedMsg: ""
 
     readonly property bool isLight: theme === "light"
     readonly property color bg: isLight ? "#f8f0ff" : "#24163b"
@@ -45,6 +48,33 @@ PanelWindow {
     }
 
     function clamp(v) { return Math.max(0, Math.min(100, v)) }
+
+    function dispatchSpeech(mood, msg) {
+        pet.isSpeaking = true
+        let stamp = Date.now()
+        Quickshell.execDetached(["sh", "-c",
+            "printf '%s:%s:%s\\n' '" + stamp + "' '" + mood + "' \"$1\" > /tmp/windose-jine",
+            "sh", msg
+        ])
+        // Длительность печати (42мс * длина) + 500мс пауза после окончания сообщения
+        speechLockTimer.interval = Math.max(900, msg.length * 42 + 500)
+        speechLockTimer.restart()
+    }
+
+    Timer {
+        id: speechLockTimer
+        repeat: false
+        onTriggered: {
+            pet.isSpeaking = false
+            if (pet.queuedMsg !== "") {
+                let m = pet.queuedMood
+                let t = pet.queuedMsg
+                pet.queuedMood = ""
+                pet.queuedMsg = ""
+                pet.dispatchSpeech(m, t)
+            }
+        }
+    }
 
     function interact(mode) {
         let mood = "CALM"
@@ -74,79 +104,71 @@ PanelWindow {
         } else if (mode === "chill") {
             pet.stress = clamp(pet.stress - 22)
             pet.sugar = clamp(pet.sugar - 5)
-            msg = "отдыхаем под лоу-фай и звёзды... ☾"
-        }
-
-        let stamp = Date.now()
-        Quickshell.execDetached(["sh", "-c",
-            "printf '%s|%s|%s\\n' " + pet.love + " " + pet.stress + " " + pet.sugar + " > ~/.config/overdose-pet.state && " +
-            "printf '%s:%s:%s\\n' '" + stamp + "' '" + mood + "' \"$1\" > /tmp/windose-jine",
-            "sh", msg
-        ])
-    }
-
-    Component.onCompleted: loadProc.running = true
-
-    // Компактная плавающая карточка 280x178, которую можно таскать за шапку!
-    Rectangle {
-        id: card
-        x: Math.max(20, pet.width - 310)
-        y: Math.max(40, pet.height - 390)
-        width: 280; height: 178
-        color: pet.bg; border.color: pet.brd; border.width: 2
-
-        // Шапка с перетаскиванием мышкой
-        Rectangle {
-            x: 2; y: 2; width: parent.width - 4; height: 22; color: pet.hdr
-            Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: "🎀 KANGEL // ТАМАГОЧИ"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-
-            MouseArea {
-                anchors { fill: parent; rightMargin: 24 }
-                cursorShape: Qt.SizeAllCursor
-                property real sx: 0; property real sy: 0
-                onPressed: (mouse) => { sx = mouse.x; sy = mouse.y }
-                onPositionChanged: (mouse) => {
-                    card.x = Math.max(0, Math.min(pet.width - card.width, card.x + mouse.x - sx))
-                    card.y = Math.max(0, Math.min(pet.height - card.height, card.y + mouse.y - sy))
-                }
-            }
-
-            Rectangle {
-                anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                width: 16; height: 16; color: "#ff5c8a"; border.color: "#36124d"; border.width: 1
-                Text { anchors.centerIn: parent; text: "×"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Qt.quit() }
-            }
-        }
-
-        Column {
-            x: 10; y: 30; width: parent.width - 20; spacing: 6
-            Row {
-                spacing: 6
-                Text { width: 64; text: "♡ ЛЮБОВЬ"; color: "#ff74c6"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-                Row { spacing: 2; Repeater { model: 15; Rectangle { width: 9; height: 6; color: (index * 6.6) < pet.love ? "#ff74c6" : pet.trk } } }
-                Text { text: pet.love + "%"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-            }
-            Row {
-                spacing: 6
-                Text { width: 64; text: "⚡ СТРЕСС"; color: "#ff5c8a"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-                Row { spacing: 2; Repeater { model: 15; Rectangle { width: 9; height: 6; color: (index * 6.6) < pet.stress ? "#ff5c8a" : pet.trk } } }
-                Text { text: pet.stress + "%"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-            }
-            Row {
-                spacing: 6
-                Text { width: 64; text: "🍰 САХАР"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-                Row { spacing: 2; Repeater { model: 15; Rectangle { width: 9; height: 6; color: (index * 6.6) < pet.sugar ? "#72ecff" : pet.trk } } }
-                Text { text: pet.sugar + "%"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-            }
-        }
-
-        Grid {
-            x: 10; y: 86; columns: 2; spacing: 6
-            Rectangle { width: 127; height: 36; color: pet.trk; border.color: "#ff74c6"; border.width: 1; Text { anchors.centerIn: parent; text: "♡ Погладить"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("pet") } }
-            Rectangle { width: 127; height: 36; color: pet.trk; border.color: "#72ecff"; border.width: 1; Text { anchors.centerIn: parent; text: "🍰 Вкусняшка"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("sweet") } }
-            Rectangle { width: 127; height: 36; color: "#ff74c6"; border.color: "#ffffff"; border.width: 1; Text { anchors.centerIn: parent; text: "📹 Стрим!"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("stream") } }
-            Rectangle { width: 127; height: 36; color: pet.trk; border.color: pet.brd; border.width: 1; Text { anchors.centerIn: parent; text: "☾ Отдых"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("chill") } }
-        }
-    }
+msg = "отдыхаем под лоу-фай и звёзды... ☾"
+}
+Quickshell.execDetached(["sh", "-c", "printf '%s|%s|%s\n' " + pet.love + " " + pet.stress + " " + pet.sugar + " > ~/.config/overdose-pet.state"])
+if (pet.isSpeaking) {
+// Если фраза ещё идёт — запоминаем последнюю реакцию и скажем её через 0.5с после окончания текущей
+pet.queuedMood = mood
+pet.queuedMsg = msg
+} else {
+pet.dispatchSpeech(mood, msg)
+}
+}
+Component.onCompleted: loadProc.running = true
+Rectangle {
+id: card
+x: Math.max(20, pet.width - 310)
+y: Math.max(40, pet.height - 390)
+width: 280; height: 178
+color: pet.bg; border.color: pet.brd; border.width: 2
+Rectangle {
+x: 2; y: 2; width: parent.width - 4; height: 22; color: pet.hdr
+Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: "🎀 KANGEL // ТАМАГОЧИ"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+MouseArea {
+anchors { fill: parent; rightMargin: 24 }
+cursorShape: Qt.SizeAllCursor
+property real sx: 0; property real sy: 0
+onPressed: (mouse) => { sx = mouse.x; sy = mouse.y }
+onPositionChanged: (mouse) => {
+card.x = Math.max(0, Math.min(pet.width - card.width, card.x + mouse.x - sx))
+card.y = Math.max(0, Math.min(pet.height - card.height, card.y + mouse.y - sy))
+}
+}
+Rectangle {
+anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+width: 16; height: 16; color: "#ff5c8a"; border.color: "#36124d"; border.width: 1
+Text { anchors.centerIn: parent; text: "×"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Qt.quit() }
+}
+}
+Column {
+x: 10; y: 30; width: parent.width - 20; spacing: 6
+Row {
+spacing: 6
+Text { width: 64; text: "♡ ЛЮБОВЬ"; color: "#ff74c6"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+Row { spacing: 2; Repeater { model: 15; Rectangle { width: 9; height: 6; color: (index * 6.6) < pet.love ? "#ff74c6" : pet.trk } } }
+Text { text: pet.love + "%"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+}
+Row {
+spacing: 6
+Text { width: 64; text: "⚡ СТРЕСС"; color: "#ff5c8a"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+Row { spacing: 2; Repeater { model: 15; Rectangle { width: 9; height: 6; color: (index * 6.6) < pet.stress ? "#ff5c8a" : pet.trk } } }
+Text { text: pet.stress + "%"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+}
+Row {
+spacing: 6
+Text { width: 64; text: "🍰 САХАР"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+Row { spacing: 2; Repeater { model: 15; Rectangle { width: 9; height: 6; color: (index * 6.6) < pet.sugar ? "#72ecff" : pet.trk } } }
+Text { text: pet.sugar + "%"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+}
+}
+Grid {
+x: 10; y: 86; columns: 2; spacing: 6
+Rectangle { width: 127; height: 36; color: pet.trk; border.color: "#ff74c6"; border.width: 1; Text { anchors.centerIn: parent; text: "♡ Погладить"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("pet") } }
+Rectangle { width: 127; height: 36; color: pet.trk; border.color: "#72ecff"; border.width: 1; Text { anchors.centerIn: parent; text: "🍰 Вкусняшка"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("sweet") } }
+Rectangle { width: 127; height: 36; color: "#ff74c6"; border.color: "#ffffff"; border.width: 1; Text { anchors.centerIn: parent; text: "📹 Стрим!"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("stream") } }
+Rectangle { width: 127; height: 36; color: pet.trk; border.color: pet.brd; border.width: 1; Text { anchors.centerIn: parent; text: "☾ Отдых"; color: pet.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.interact("chill") } }
+}
+}
 }

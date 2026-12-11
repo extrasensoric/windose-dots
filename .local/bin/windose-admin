@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Жёсткая проверка: только пользователь ayanami и наличие локального ключа
 if [[ "$USER" != "ayanami" || ! -f "$HOME/.config/overdose-dev-key" ]]; then
     echo "ACCESS DENIED"
     exit 1
@@ -10,30 +9,66 @@ fi
 repo="$HOME/overdose-os"
 [[ ! -d "$repo/.git" ]] && repo="$HOME/windose-dots"
 
+sync_files() {
+    mkdir -p "$repo/.local/bin" "$repo/.local/share" "$repo/.config/hypr" "$repo/.config/xdg-desktop-portal" "$repo/.local/share/fonts"
+    cp -r "$HOME/.local/bin/windose-"* "$repo/.local/bin/" 2>/dev/null || true
+    cp "$HOME/.local/bin/vesktop" "$repo/.local/bin/" 2>/dev/null || true
+    for d in "$HOME/.local/share/windose-"*; do
+        [[ -d "$d" ]] && rm -rf "$repo/.local/share/$(basename "$d")" && cp -r "$d" "$repo/.local/share/"
+    done
+    cp "$HOME/.local/share/windose-pet-panel.qml" "$repo/.local/share/" 2>/dev/null || true
+    cp -r "$HOME/.local/share/fonts/"* "$repo/.local/share/fonts/" 2>/dev/null || true
+    cp -r "$HOME/.config/hypr/"* "$repo/.config/hypr/" 2>/dev/null || true
+    cp -r "$HOME/.config/xdg-desktop-portal/"* "$repo/.config/xdg-desktop-portal/" 2>/dev/null || true
+}
+
 case "${1:-}" in
+    radar)
+        if command -v gh >/dev/null 2>&1; then
+            repo_slug="extrasensoric/windose-dots"
+            clones=$(gh api "repos/${repo_slug}/traffic/clones" 2>/dev/null || echo '{}')
+            views=$(gh api "repos/${repo_slug}/traffic/views" 2>/dev/null || echo '{}')
+            c_tot=$(printf '%s' "$clones" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('count',0))" 2>/dev/null || echo 0)
+            c_uni=$(printf '%s' "$clones" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('uniques',0))" 2>/dev/null || echo 0)
+            v_tot=$(printf '%s' "$views" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('count',0))" 2>/dev/null || echo 0)
+            v_uni=$(printf '%s' "$views" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('uniques',0))" 2>/dev/null || echo 0)
+            stars=$(gh api "repos/${repo_slug}/stargazers" --jq '[.[].login] | join(", ")' 2>/dev/null || echo "")
+            forks=$(gh api "repos/${repo_slug}/forks" --jq '[.[].owner.login] | join(", ")' 2>/dev/null || echo "")
+            [[ -z "$stars" ]] && stars="пока нет"
+            [[ -z "$forks" ]] && forks="пока нет"
+            echo "${c_tot}|${c_uni}|${v_tot}|${v_uni}|${stars}|${forks}"
+        else
+            echo "0|0|0|0|нужен gh|нужен gh"
+        fi
+        ;;
+    status)
+        cd "$repo"
+        br=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main")
+        hash=$(git rev-parse --short HEAD 2>/dev/null || echo "0000000")
+        tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v1.2")
+        mod=$(git status --porcelain 2>/dev/null | wc -l)
+        echo "${br}|${hash}|${tag}|${mod}"
+        ;;
     push)
         cd "$repo"
-        mkdir -p "$repo/.local/bin" "$repo/.local/share" "$repo/.config/hypr"
-        cp -r "$HOME/.local/bin/windose-"* "$repo/.local/bin/" 2>/dev/null || true
-        for d in "$HOME/.local/share/windose-"*; do
-            [[ -d "$d" ]] && rm -rf "$repo/.local/share/$(basename "$d")" && cp -r "$d" "$repo/.local/share/"
-        done
-        cp -r "$HOME/.config/hypr/"* "$repo/.config/hypr/" 2>/dev/null || true
+        sync_files
         git add .
         if git diff --cached --quiet; then
             notify-send "ADMIN.EXE ♡" "Нет новых изменений для отправки"
         else
-            msg="update(admin): sync changes $(date '+%Y-%m-%d %H:%M')"
-            git commit -m "$msg"
+            git commit -m "update(admin): sync changes $(date '+%Y-%m-%d %H:%M')"
             git push origin main
-            notify-send "ADMIN.EXE 🚀" "Изменения успешно залиты на GitHub!"
+            notify-send "ADMIN.EXE 🚀" "Все локальные правки залиты на GitHub!"
         fi
         ;;
     release)
-        ver="${2:-v1.1}"
+        raw="${2:-v1.3}"
+        ver="v${raw#v}"
+        num="${raw#v}"
         cd "$repo"
-        sed -i "s/over \/\/ DOSE v[0-9.]*/over \/\/ DOSE ${ver}/g" "$HOME/.local/share/windose-settings/shell.qml"
-        cp "$HOME/.local/share/windose-settings/shell.qml" "$repo/.local/share/windose-settings/"
+        sed -i "s/over \/\/ DOSE v[0-9.]*/over \/\/ DOSE v${num}/g" "$HOME/.local/share/windose-settings/shell.qml"
+        sed -i "s/over \/\/ DOSE [0-9.]*/over \/\/ DOSE ${num}/g" "$repo/install.sh" "$repo/README.md" 2>/dev/null || true
+        sync_files
         git add .
         git commit -m "release: over // DOSE ${ver}" || true
         git tag -f -a "$ver" -m "over // DOSE ${ver}"
@@ -41,13 +76,8 @@ case "${1:-}" in
         git push -f origin "$ver"
         if command -v gh >/dev/null 2>&1; then
             notes=$(git log -n 8 --pretty=format:"* %s (\`%h\`)" 2>/dev/null || echo "* Релиз ${ver}")
-            gh release create "$ver" --title "💖 over // DOSE ${ver}" --notes "## 💖 over // DOSE ${ver}
-
-### ✨ Изменения в релизе
-${notes}" 2>/dev/null || gh release edit "$ver" --title "💖 over // DOSE ${ver}" --notes "## 💖 over // DOSE ${ver}
-
-### ✨ Изменения в релизе
-${notes}" 2>/dev/null || true
+            gh release create "$ver" --title "💖 over // DOSE ${ver}" --notes "## 💖 over // DOSE ${ver}\n\n### ✨ Изменения в релизе\n${notes}" 2>/dev/null || \
+            gh release edit "$ver" --title "💖 over // DOSE ${ver}" --notes "## 💖 over // DOSE ${ver}\n\n### ✨ Изменения в релизе\n${notes}" 2>/dev/null || true
         fi
         notify-send "ADMIN.EXE 🏷" "Релиз ${ver} опубликован на GitHub!"
         ;;
@@ -60,5 +90,26 @@ ${notes}" 2>/dev/null || true
             hypr) hyprctl reload >/dev/null 2>&1 ;;
         esac
         notify-send "ADMIN.EXE ⚡" "Компонент (${2:-all}) перезапущен"
+        ;;
+    open-repo)
+        setsid -f kitty --directory "$repo" >/dev/null 2>&1
+        ;;
+    logs)
+        setsid -f kitty -e sh -c 'tail -n 30 -f /tmp/windose-*.log 2>/dev/null || read -p "Логов пока нет..."' >/dev/null 2>&1
+        ;;
+    undo)
+        cd "$repo"
+        git reset --soft HEAD~1
+        notify-send "ADMIN.EXE ⏪" "Последний локальный коммит отменён (файлы сохранены)"
+        ;;
+    pet-debug)
+        if [[ "${2:-max}" == "max" ]]; then
+            echo "100|0|100" > "$HOME/.config/overdose-pet.state"
+            printf '%s:CALM:ADMIN-ЧИТ АКТИВИРОВАН! Любовь и сахар на 100%% ♡✨\n' "$(date +%s%3N)" > /tmp/windose-jine
+        else
+            echo "40|95|10" > "$HOME/.config/overdose-pet.state"
+            printf '%s:TSUN:ТЕСТ ПЕРЕГРУЗА! Срочно нажми Super+G и дай вкусняшку! ⚡\n' "$(date +%s%3N)" > /tmp/windose-jine
+        fi
+        pkill -9 -f 'windose-pet-panel.qml' 2>/dev/null || true
         ;;
 esac

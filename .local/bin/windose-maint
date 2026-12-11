@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+case "${1:-check}" in
+    check)
+        free_gb=$(df -BG / | awk 'NR==2 {gsub(/G/,"",$4); print $4}')
+        failed=$(systemctl --failed --no-legend 2>/dev/null | wc -l)
+        thumb_kb=$(du -sk "$HOME/.cache/thumbnails" 2>/dev/null | awk '{print $1}')
+        thumb_kb=${thumb_kb:-0}
+        tmp_kb=$(find /tmp -maxdepth 1 -name 'windose-*' -exec du -sk {} + 2>/dev/null | awk '{s+=$1} END {print s+0}')
+        tmp_kb=${tmp_kb:-0}
+        tot_mb=$(( (thumb_kb + tmp_kb) / 1024 ))
+        score=100
+        [[ "${free_gb:-50}" -lt 20 ]] && score=$((score - 15))
+        [[ "${failed:-0}" -gt 0 ]] && score=$((score - 10 * failed))
+        [[ "${tot_mb:-0}" -gt 200 ]] && score=$((score - 5))
+        [[ "$score" -lt 50 ]] && score=50
+        echo "${score}|${free_gb:-0}|${failed:-0}|${tot_mb:-0}"
+        ;;
+    clean)
+        rm -rf "$HOME/.cache/thumbnails/"* 2>/dev/null || true
+        rm -f /tmp/windose-art-* /tmp/windose-snip* 2>/dev/null || true
+        notify-send "over // DOSE 🧹" "Кэш миниатюр и временные файлы очищены!"
+        ;;
+esac

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+pkill -f "windose-memo/shell.qml" 2>/dev/null && exit 0
+exec quickshell -p "$HOME/.local/share/windose-memo/shell.qml"
