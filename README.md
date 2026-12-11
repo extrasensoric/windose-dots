@@ -1,6 +1,6 @@
 # ♡ WINDOSE // KAngel Hyprland Rice
 
-Кастомная сборка окружения в эстетике **NEEDY STREAMER OVERLOAD** (*WINDOSE / KAngel / Ame*) для Arch Linux + Hyprland, собранная на **QuickShell**.
+Кастомная сборка окружения в эстетике **NEEDY STREAMER OVERLOAD** (*WINDOSE / KAngel / Ame*) для **Arch Linux** и **Gentoo Linux** на базе **Hyprland + QuickShell**.
 
 ## ✨ Что внутри
 
@@ -16,7 +16,7 @@
 
 | Сочетание | Действие |
 | :--- | :--- |
-| **`Super + T`** | Открыть терминал (`kitty`) |
+| **`Super + Enter`** | Открыть терминал (`kitty`) |
 | **`Super + R`** | Меню запуска приложений (`wofi`) |
 | **`Super + E`** | Файловый менеджер |
 | **`Super + B`** | Браузер |
@@ -28,17 +28,26 @@
 | **`Super + X`** | Открыть меню питания (`EXIT.EXE`) |
 | **`Super + Shift + R`** | Перезагрузить конфигурацию Hyprland |
 
-## 📦 Зависимости (Arch Linux)
+## 📦 Зависимости
+
+### Arch Linux
+```bash
+sudo pacman -S --needed quickshell hyprland hyprlock hypridle kitty zsh zsh-autosuggestions zsh-syntax-highlighting fastfetch playerctl socat python-pillow ttf-jetbrains-mono-nerd wofi grim slurp tesseract tesseract-data-rus wl-clipboard cliphist pipewire
+```
+
+### Gentoo Linux
+*(Для `quickshell` и свежих пакетов Hyprland рекомендуется подключить оверлей `guru`: `eselect repository enable guru && emaint sync -r guru`)*
 
 ```bash
-sudo pacman -S --needed quickshell hyprlock hypridle kitty zsh zsh-autosuggestions zsh-syntax-highlighting fastfetch playerctl socat python-pillow ttf-jetbrains-mono-nerd wofi grim slurp tesseract tesseract-data-rus wl-clipboard cliphist pipewire
+sudo emerge --ask gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridle gui-apps/quickshell x11-terms/kitty app-shells/zsh app-shells/zsh-autosuggestions app-shells/zsh-syntax-highlighting app-misc/fastfetch media-sound/playerctl net-misc/socat dev-python/pillow media-fonts/jetbrains-mono gui-apps/wofi gui-apps/grim gui-apps/slurp app-text/tesseract gui-apps/wl-clipboard app-misc/cliphist media-video/pipewire
 ```
 
 ## 🚀 Установка
 
+Установщик сам определит дистрибутив (Arch или Gentoo), предложит поставить зависимости и сделает бэкап старых конфигов:
+
 ```bash
-git clone https://github.com/extrasensoric/windose-dots
+gh repo clone extrasensoric/windose-dots
 cd windose-dots
-chmod +x install.sh
 ./install.sh
 ```
