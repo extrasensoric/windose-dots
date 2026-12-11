@@ -233,7 +233,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "over // DOSE v1.0.2 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v1.1 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
@@ -369,7 +369,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Text {
 x: 16; anchors { bottom: parent.bottom; bottomMargin: 14 }
 width: 194; wrapMode: Text.WordWrap
-text: win.statusNote || "over // DOSE v1.0.2\n[ESC] — закрыть"
+text: win.statusNote || "over // DOSE v1.1\n[ESC] — закрыть"
 color: win.statusNote ? win.accentColor : win.textSub
 font { family: "JetBrainsMono Nerd Font"; bold: win.statusNote !== ""; pixelSize: 10 }
 }
