@@ -308,6 +308,62 @@ Rectangle { anchors { right: parent.right; top: parent.top; bottom: parent.botto
 Item {
 x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
 // ================= 1. ПЕРСОНАЛИЗАЦИЯ =================
+                // ================= 0. ПРОФИЛЬ =================
+                Column {
+                    visible: win.activeTab === "profile"
+                    anchors.fill: parent; spacing: 12
+
+                    Row {
+                        spacing: 8
+                        Text { text: "Профиль"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                        Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                        Text { text: "Аватар и учётная запись"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                    }
+
+                    // Карточка выбора аватарки
+                    Rectangle {
+                        width: 634; height: 112; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Rectangle {
+                            x: 16; y: 14; width: 84; height: 84; color: win.bgSide; border.color: win.accentColor; border.width: 2; clip: true
+                            Image { anchors.fill: parent; anchors.margins: 2; fillMode: Image.PreserveAspectCrop; source: "file://" + win.home + "/.config/windose-profile/avatar.png?r=" + win.avatarRev }
+                        }
+                        Column {
+                            x: 116; y: 16; spacing: 8
+                            Text { text: "Выбери аватарку (для настроек и экрана входа)"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                            Row {
+                                spacing: 8
+                                Rectangle { width: 78; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "KAngel"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/calm.png"]); win.avatarRev += 1; win.statusNote = "Аватар: KAngel" } } }
+                                Rectangle { width: 78; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Ame"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/night.png"]); win.avatarRev += 1; win.statusNote = "Аватар: Ame" } } }
+                                Rectangle { width: 78; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Tsun"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/tsun.png"]); win.avatarRev += 1; win.statusNote = "Аватар: Tsundere" } } }
+                                Rectangle { width: 158; height: 28; color: win.accentColor; Text { anchors.centerIn: parent; text: "📁 Из ~/Загрузки"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "upload"]); win.avatarRev += 1; win.statusNote = "Взято из ~/Загрузки!" } } }
+                            }
+                            Text { text: "Последняя картинка из ~/Загрузки обрежется в квадрат автоматически"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+                        }
+                    }
+
+                    // Изменение никнейма
+                    Rectangle {
+                        width: 634; height: 58; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Text { x: 16; anchors.verticalCenter: parent.verticalCenter; text: "Отображаемый никнейм"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                        Row {
+                            anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter } spacing: 8
+                            Rectangle { width: 170; height: 30; color: win.bgSide; border.color: win.accentColor; border.width: 1; TextInput { id: nameInp; anchors { fill: parent; margins: 7 } text: win.userName; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } } }
+                            Rectangle { width: 88; height: 30; color: win.accentColor; Text { anchors.centerIn: parent; text: "Сохранить"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.userName = nameInp.text; win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "name", nameInp.text]); win.statusNote = "Ник сохранён!" } } }
+                        }
+                    }
+
+                    // Подпись под ником
+                    Rectangle {
+                        width: 634; height: 58; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Text { x: 16; anchors.verticalCenter: parent.verticalCenter; text: "Подпись под ником"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                        Row {
+                            anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter } spacing: 8
+                            Rectangle { width: 170; height: 30; color: win.bgSide; border.color: win.borderCol; border.width: 1; TextInput { id: bioInp; anchors { fill: parent; margins: 7 } text: win.userBio; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 } } }
+                            Rectangle { width: 88; height: 30; color: win.bgSide; border.color: win.accentColor; border.width: 1; Text { anchors.centerIn: parent; text: "Применить"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.userBio = bioInp.text; win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "bio", bioInp.text]); win.statusNote = "Подпись сохранена!" } } }
+                        }
+                    }
+                }
+
 Column {
 visible: win.activeTab === "personalization"
 anchors.fill: parent; spacing: 14
