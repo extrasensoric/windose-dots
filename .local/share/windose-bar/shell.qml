@@ -195,7 +195,7 @@ PanelWindow {
     Timer {
         interval: 600; running: true; repeat: true; triggeredOnStart: true
         onTriggered: {
-            bar.clock = Qt.formatDateTime(new Date(), "dd.MM HH:mm")
+            bar.clock = Qt.formatDateTime(new Date(), "HH:mm\ndd.MM.yy")
             if (!volProc.running) volProc.running = true
             if (!mprisProc.running) mprisProc.running = true
             bar.refreshHypr()
@@ -218,11 +218,11 @@ PanelWindow {
 
             // Кнопка ПУСК (WINDOSE)
             Item {
-                width: 106; height: 26
+                width: 78; height: 26
                 Rectangle {
                     x: (startMa.pressed ? 1 : 0) + bar.shakeX
                     y: (startMa.pressed ? 1 : 0) + bar.shakeY
-                    width: 106; height: 26
+                    width: 78; height: 26
                     color: bar.cracked ? "#ff3b8d" : (startMa.containsMouse ? "#ff94d4" : "#ff74c6")
                     border.color: "#4a2a75"; border.width: 2
                     // 3D-фаска кнопки
@@ -244,7 +244,7 @@ PanelWindow {
                         x: 25; y: 5
                         text: "WINDOSE"
                         color: "#140824"
-                        font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
+                        font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 }
                     }
                     Canvas {
                         id: crackCanvas; anchors.fill: parent
@@ -488,7 +488,7 @@ volProc.running = true
 }
 // Часы (утопленный системный трей Win95)
 Rectangle {
-width: 106; height: 26
+width: 78; height: 26
 color: "#24163b"
 border.color: "#5d3b91"; border.width: 2
 Rectangle { x: 0; y: 0; width: parent.width; height: 2; color: "#b388ff" }
@@ -496,6 +496,8 @@ Rectangle { x: 0; y: 0; width: 2; height: parent.height; color: "#b388ff" }
 Text {
 anchors.centerIn: parent
 text: bar.clock
+                    horizontalAlignment: Text.AlignHCenter
+                    lineHeight: 0.9
 color: "#f5ecff"
 font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
 }
