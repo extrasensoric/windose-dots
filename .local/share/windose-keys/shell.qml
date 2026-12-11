@@ -31,7 +31,8 @@ PanelWindow {
 
     readonly property var shortcuts: [
         { key: "Super + T", desc: "Открыть терминал (kitty)", cat: "Система" },
-        { key: "Super + R", desc: "Пиксельный лаунчер (LAUNCHER.EXE)", cat: "Система" },
+        { key: "Super + Space", desc: "Минималистичный Пуск (WINDOSE // START)", cat: "Система" },
+        { key: "Super + R", desc: "Полный лаунчер приложений (LAUNCHER.EXE)", cat: "Система" },
         { key: "Super + E", desc: "Файловый менеджер (Thunar)", cat: "Система" },
         { key: "Super + B", desc: "Браузер (Firefox)", cat: "Система" },
         { key: "Super + H", desc: "Эта шпаргалка (KEYS // HELP.EXE)", cat: "Система" },
