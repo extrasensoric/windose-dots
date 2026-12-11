@@ -14,7 +14,10 @@ PanelWindow {
     readonly property string home: Quickshell.env("HOME") || ""
 
     property string currentTheme: "dark"
-    property string activeTab: "personalization"
+    property string activeTab: "profile"
+    property string userName: "ayanami"
+    property string userBio: "WINDOSE Streamer"
+    property int avatarRev: 1
     property string accentColor: "#ff74c6"
     property string statusNote: ""
 
@@ -45,7 +48,7 @@ PanelWindow {
 
     Process {
         id: readState
-        command: ["sh", "-c", "[ -f ~/.config/windose-theme ] && cat ~/.config/windose-theme || echo dark; echo '---'; [ -f ~/.config/windose-mute ] && echo 1 || echo 0; echo '---'; pgrep -x hypridle >/dev/null && echo 1 || echo 0; echo '---'; [ -f ~/.config/windose-sfx-pack ] && cat ~/.config/windose-sfx-pack || echo studio"]
+        command: ["sh", "-c", "[ -f ~/.config/windose-theme ] && cat ~/.config/windose-theme || echo dark; echo '---'; [ -f ~/.config/windose-mute ] && echo 1 || echo 0; echo '---'; pgrep -x hypridle >/dev/null && echo 1 || echo 0; echo '---'; [ -f ~/.config/windose-sfx-pack ] && cat ~/.config/windose-sfx-pack || echo studio; echo '---'; [ -f ~/.config/windose-profile/name ] && cat ~/.config/windose-profile/name || echo $USER; echo '---'; [ -f ~/.config/windose-profile/bio ] && cat ~/.config/windose-profile/bio || echo WINDOSE Streamer"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const p = text.split("---")
@@ -53,6 +56,8 @@ PanelWindow {
                 win.sfxMuted = ((p[1] || "0").trim() === "1")
                 win.idleActive = ((p[2] || "1").trim() === "1")
                 win.curSfxPack = (p[3] || "studio").trim()
+                win.userName = (p[4] || "ayanami").trim()
+                win.userBio = (p[5] || "WINDOSE Streamer").trim()
                 Quickshell.execDetached([win.home + "/.local/bin/windose-sfx", "open"])
             }
         }
@@ -214,7 +219,7 @@ PanelWindow {
                         width: 42; height: 42; color: win.accentColor; border.color: win.borderCol; border.width: 2; clip: true
                         Image {
                             anchors.fill: parent; anchors.margins: 2; fillMode: Image.PreserveAspectCrop
-                            source: "file://" + win.home + "/.local/share/windose-jine/" + (win.isLight ? "calm.png" : "night.png")
+                            source: "file://" + win.home + "/.config/windose-profile/avatar.png?r=" + win.avatarRev
                         }
                     }
                     Column {
