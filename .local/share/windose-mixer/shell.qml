@@ -24,6 +24,8 @@ PanelWindow {
     property var srcs: []
     property string defSink: ""
     property string defSrc: ""
+    property real lastTick: 0
+    function playVolTick() { let now = Date.now(); if (now - mix.lastTick >= 65) { mix.lastTick = now; Quickshell.execDetached(["pw-play", mix.home + "/.local/share/ocr-overlay/vol-tick.wav"]) } }
 
     readonly property bool isLight: theme === "light"
     readonly property bool isDusk: theme === "dusk"
@@ -121,7 +123,7 @@ PanelWindow {
                             function apply(mx) {
                                 let pct = Math.max(0, Math.min(100, Math.round((mx / sBar.width) * 100)))
                                 mix.sinkVol = pct
-                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", (pct / 100).toFixed(2)])
+                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", (pct / 100).toFixed(2)]); mix.playVolTick()
                             }
                             onPressed: (m) => apply(m.x)
                             onPositionChanged: (m) => { if (pressed) apply(m.x) }
@@ -153,7 +155,7 @@ PanelWindow {
                             function apply(mx) {
                                 let pct = Math.max(0, Math.min(100, Math.round((mx / mBar.width) * 100)))
                                 mix.srcVol = pct
-                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SOURCE@", (pct / 100).toFixed(2)])
+                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SOURCE@", (pct / 100).toFixed(2)]); mix.playVolTick()
                             }
                             onPressed: (m) => apply(m.x)
                             onPositionChanged: (m) => { if (pressed) apply(m.x) }

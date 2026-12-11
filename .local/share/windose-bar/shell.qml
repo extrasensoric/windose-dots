@@ -489,7 +489,7 @@ onClicked: mouse => {
     }
 }
 onWheel: e => {
-Quickshell.execDetached(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", e.angleDelta.y > 0 ? "5%+" : "5%-"])
+Quickshell.execDetached(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", e.angleDelta.y > 0 ? "5%+" : "5%-"]); Quickshell.execDetached(["pw-play", Quickshell.env("HOME") + "/.local/share/ocr-overlay/vol-tick.wav"])
 volProc.running = true
 }
 }
