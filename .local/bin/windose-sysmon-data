@@ -1,49 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export LC_ALL=C
 
-# 1. Активная тема
 theme=$(cat "$HOME/.config/windose-theme" 2>/dev/null || echo "dark")
 
-# 2. Реальная загрузка CPU по /proc/stat (сравнение с предыдущим замером)
+# CPU %
 cpu_cache="/tmp/windose-cpu-prev"
 read -r _ u n s i io irq sirq st _ < /proc/stat
 tot_now=$((u + n + s + i + io + irq + sirq + st))
 idle_now=$((i + io))
-
 cpu_pct=0
 if [[ -f "$cpu_cache" ]]; then
     read -r tot_prev idle_prev < "$cpu_cache"
-    dtot=$((tot_now - tot_prev))
-    didle=$((idle_now - idle_prev))
-    if [[ "$dtot" -gt 0 ]]; then
-        cpu_pct=$(( (dtot - didle) * 100 / dtot ))
-    fi
+    dtot=$((tot_now - tot_prev)); didle=$((idle_now - idle_prev))
+    [[ "$dtot" -gt 0 ]] && cpu_pct=$(( (dtot - didle) * 100 / dtot ))
 fi
 echo "$tot_now $idle_now" > "$cpu_cache"
 
-# Реальная температура CPU из /sys/class/thermal или /sys/class/hwmon
-cpu_temp=""
+# CPU Temp
+cpu_temp="—°"
 for hw in /sys/class/hwmon/hwmon*; do
     name=$(cat "$hw/name" 2>/dev/null || true)
     if [[ "$name" =~ ^(k10temp|coretemp|zenpower|cpu_thermal)$ ]]; then
         t_raw=$(cat "$hw/temp1_input" 2>/dev/null || echo 0)
-        if [[ "$t_raw" -gt 0 ]]; then
-            cpu_temp="$((t_raw / 1000))°"
-            break
-        fi
+        [[ "$t_raw" -gt 0 ]] && cpu_temp="$((t_raw / 1000))°" && break
     fi
 done
-if [[ -z "$cpu_temp" ]]; then
-    t_raw=$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || echo 0)
-    [[ "$t_raw" -gt 0 ]] && cpu_temp="$((t_raw / 1000))°" || cpu_temp="—°"
-fi
 
-# 3. Реальная загрузка GPU, температура и VRAM из DRM sysfs (AMD / Intel)
-gpu_pct=0
-gpu_temp="—°"
-vram_txt="0.0 / 0 ГБ"
-vram_pct=0
-
+# GPU % / Temp / VRAM
+gpu_pct=0; gpu_temp="—°"; vram_txt="0.0 / 0 ГБ"; vram_pct=0
 for dev in /sys/class/drm/card*/device; do
     if [[ -f "$dev/gpu_busy_percent" ]]; then
         gpu_pct=$(cat "$dev/gpu_busy_percent" 2>/dev/null || echo 0)
@@ -59,45 +44,62 @@ for dev in /sys/class/drm/card*/device; do
     fi
 done
 
-# 4. Реальная занятость RAM из /proc/meminfo (MemTotal - MemAvailable)
-read -r ram_txt ram_pct <<< $(awk '
-    /MemTotal:/ {tot=$2}
-    /MemAvailable:/ {avail=$2}
-    END {
-        used = tot - avail
-        printf "%.1f/%.0fГБ %.0f", used/1048576, tot/1048576, (used/tot)*100
-    }
-' /proc/meminfo)
+# RAM
+read -r ram_txt ram_pct <<< $(awk '/MemTotal:/ {tot=$2} /MemAvailable:/ {avail=$2} END {used=tot-avail; printf "%.1f/%.0fГБ %.0f", used/1048576, tot/1048576, (used/tot)*100}' /proc/meminfo)
 
-# 5. Реальная скорость сети ↓ / ↑ из /proc/net/dev (с точностью до миллисекунд)
+# Net
 net_cache="/tmp/windose-net-prev"
 rx_now=$(awk 'NR>2 && $1 !~ /lo:/ {rx+=$2} END {printf "%.0f", rx}' /proc/net/dev)
 tx_now=$(awk 'NR>2 && $1 !~ /lo:/ {tx+=$10} END {printf "%.0f", tx}' /proc/net/dev)
 now_ms=$(date +%s%3N)
-
 dl="0 КБ/с"; ul="0 КБ/с"
 if [[ -f "$net_cache" ]]; then
     read -r prev_ms rx_prev tx_prev < "$net_cache"
-    dt_ms=$(( now_ms - prev_ms ))
-    [[ "$dt_ms" -lt 100 ]] && dt_ms=100
-    dl_rate=$(( (rx_now - rx_prev) * 1000 / dt_ms ))
-    ul_rate=$(( (tx_now - tx_prev) * 1000 / dt_ms ))
-    [[ "$dl_rate" -lt 0 ]] && dl_rate=0
-    [[ "$ul_rate" -lt 0 ]] && ul_rate=0
-
-    if [[ "$dl_rate" -ge 1048576 ]]; then
-        dl=$(awk -v b="$dl_rate" 'BEGIN {printf "%.1f МБ/с", b/1048576}')
-    else
-        dl="$((dl_rate / 1024)) КБ/с"
-    fi
-
-    if [[ "$ul_rate" -ge 1048576 ]]; then
-        ul=$(awk -v b="$ul_rate" 'BEGIN {printf "%.1f МБ/с", b/1048576}')
-    else
-        ul="$((ul_rate / 1024)) КБ/с"
-    fi
+    dt_ms=$(( now_ms - prev_ms )); [[ "$dt_ms" -lt 100 ]] && dt_ms=100
+    dl_rate=$(( (rx_now - rx_prev) * 1000 / dt_ms )); ul_rate=$(( (tx_now - tx_prev) * 1000 / dt_ms ))
+    [[ "$dl_rate" -lt 0 ]] && dl_rate=0; [[ "$ul_rate" -lt 0 ]] && ul_rate=0
+    [[ "$dl_rate" -ge 1048576 ]] && dl=$(awk -v b="$dl_rate" 'BEGIN {printf "%.1f МБ/с", b/1048576}') || dl="$((dl_rate / 1024)) КБ/с"
+    [[ "$ul_rate" -ge 1048576 ]] && ul=$(awk -v b="$ul_rate" 'BEGIN {printf "%.1f МБ/с", b/1048576}') || ul="$((ul_rate / 1024)) КБ/с"
 fi
 echo "$now_ms $rx_now $tx_now" > "$net_cache"
 
-printf '%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s\n' \
-    "$theme" "$cpu_pct" "$cpu_temp" "$gpu_pct" "$gpu_temp" "$ram_txt" "$ram_pct" "$vram_txt" "$vram_pct" "$dl" "$ul"
+# Диски (корень / и /home если отдельный, иначе второй смонтированный раздел)
+read -r d1_txt d1_pct <<< $(df -B1 / | awk 'NR==2 {printf "%.0f / %.0f ГБ %.0f", $3/1073741824, $2/1073741824, ($3/$2)*100}')
+d2_line=$(df -B1 -x tmpfs -x devtmpfs -x squashfs -x overlay | awk 'NR>2 && $6 != "/" && $6 !~ /^\/boot/ {print $3, $2, ($3/$2)*100, $6; exit}')
+if [[ -n "$d2_line" ]]; then
+    read -r u2 t2 p2 m2 <<< "$d2_line"
+    d2_lbl=$(basename "$m2")
+    d2_txt=$(awk -v u="$u2" -v t="$t2" 'BEGIN {printf "%.0f / %.0f ГБ", u/1073741824, t/1073741824}')
+    d2_pct=$(printf "%.0f" "$p2")
+else
+    d2_lbl="HOME"
+    d2_txt="$d1_txt"
+    d2_pct="$d1_pct"
+fi
+
+# Плеер (playerctl)
+m_stat=$(playerctl status 2>/dev/null || echo "Stopped")
+m_title=""; m_art=""; m_pos=0; m_art_file=""
+if [[ "$m_stat" == "Playing" || "$m_stat" == "Paused" ]]; then
+    m_title=$(playerctl metadata title 2>/dev/null | tr '|' '/' | cut -c1-34 || echo "Без названия")
+    m_art=$(playerctl metadata artist 2>/dev/null | tr '|' '/' | cut -c1-30 || echo "Неизвестен")
+    pos_s=$(playerctl position 2>/dev/null | cut -d. -f1 || echo 0)
+    len_us=$(playerctl metadata mpris:length 2>/dev/null || echo 0)
+    len_s=$(( len_us / 1000000 ))
+    [[ "$len_s" -gt 0 ]] && m_pos=$(( pos_s * 100 / len_s )) || m_pos=35
+    [[ "$m_pos" -gt 100 ]] && m_pos=100
+
+    art_url=$(playerctl metadata mpris:artUrl 2>/dev/null || echo "")
+    if [[ "$art_url" == file://* ]]; then
+        m_art_file="${art_url#file://}"
+    elif [[ "$art_url" == http* ]]; then
+        hash=$(printf '%s' "$art_url" | md5sum | awk '{print $1}')
+        m_art_file="/tmp/windose-art-${hash}.img"
+        [[ ! -f "$m_art_file" ]] && (curl -fsSL --max-time 3 "$art_url" -o "$m_art_file" 2>/dev/null &)
+    fi
+fi
+
+printf '%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s\n' \
+    "$theme" "$cpu_pct" "$cpu_temp" "$gpu_pct" "$gpu_temp" "$ram_txt" "$ram_pct" "$vram_txt" "$vram_pct" "$dl" "$ul" \
+    "$d1_txt" "$d1_pct" "$d2_lbl" "$d2_txt" "$d2_pct" \
+    "$m_stat" "$m_title" "$m_art" "$m_pos" "$m_art_file"
