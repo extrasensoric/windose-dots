@@ -23,7 +23,7 @@ PanelWindow {
     property int curRounding: 0
     property string curGaps: "6/12"
     property bool sfxMuted: false
-    property string curSfxPack: "classic"
+    property string curSfxPack: "soft"
     property string sayFreq: "20m"
     property bool idleActive: true
 
@@ -434,7 +434,40 @@ Text { anchors.centerIn: parent; text: !win.sfxMuted ? "ЗВУК ВКЛ" : "БЕ
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.toggleSfx() }
 }
 }
-// Частота случайных реплик
+// Выбор звукового пака
+                Rectangle {
+                    width: 616; height: 64; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                    Column {
+                        x: 16; anchors.verticalCenter: parent.verticalCenter; spacing: 2
+                        Text { text: "Звуковой пресет (Sound Pack)"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                        Text { text: "Нажми, чтобы выбрать и прослушать звук"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+                    }
+                    Row {
+                        anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                        spacing: 8
+
+                        Rectangle {
+                            readonly property bool act: win.curSfxPack === "classic"
+                            width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
+                            Text { anchors.centerIn: parent; text: "8-Bit"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("classic", "8-Bit") }
+                        }
+                        Rectangle {
+                            readonly property bool act: win.curSfxPack === "soft"
+                            width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
+                            Text { anchors.centerIn: parent; text: "Soft"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("soft", "Soft") }
+                        }
+                        Rectangle {
+                            readonly property bool act: win.curSfxPack === "wood"
+                            width: 68; height: 28; color: act ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1
+                            Text { anchors.centerIn: parent; text: "Wood"; color: act ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: act; pixelSize: 10 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSfxPack("wood", "Wood") }
+                        }
+                    }
+                }
+
+                // Частота случайных реплик
 Rectangle {
 width: 616; height: 58; color: win.bgCard; border.color: win.borderCol; border.width: 1
 Column {
