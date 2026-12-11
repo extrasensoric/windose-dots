@@ -8,7 +8,7 @@ PanelWindow {
     anchors { bottom: true; right: true }
     margins { bottom: 28; right: 12 }
     implicitWidth: 480
-    implicitHeight: 224
+    implicitHeight: 270
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Top
@@ -80,7 +80,7 @@ PanelWindow {
     // Диалоговое облачко слева от KAngel
     Rectangle {
         visible: mascot.bubbleText !== ""
-        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 42 }
+        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 6; bottomMargin: 42 }
         width: Math.min(270, msgTxt.implicitWidth + 36)
         height: Math.max(44, msgTxt.implicitHeight + 20)
         color: mascot.bgBox
@@ -114,7 +114,7 @@ PanelWindow {
         id: spriteWrap
         width: kangelSprite.implicitWidth
         height: kangelSprite.implicitHeight
-        anchors { right: parent.right; bottom: parent.bottom }
+        anchors { right: parent.right; bottom: parent.bottom; bottomMargin: 6 }
         transform: Translate { y: mascot.bobY }
 
         // Мягкий пульсирующий неоновый ореол позади фигурки
