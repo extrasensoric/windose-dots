@@ -44,6 +44,7 @@ PanelWindow {
     readonly property color textMain: isLight ? "#2b1252" : (currentTheme === "dusk" ? "#ffe6c7" : "#ffffff")
     readonly property color textSub: isLight ? "#6c489c" : (currentTheme === "dusk" ? "#d88c9a" : "#b388ff")
 
+    Timer { id: avRefresh; interval: 1500; repeat: true; onTriggered: win.avatarRev += 1 }
     Component.onCompleted: readState.running = true
 
     Process {
@@ -331,13 +332,20 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             x: 116; y: 16; spacing: 8
                             Text { text: "Выбери аватарку (для настроек и экрана входа)"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                             Row {
-                                spacing: 8
-                                Rectangle { width: 78; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "KAngel"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/calm.png"]); win.avatarRev += 1; win.statusNote = "Аватар: KAngel" } } }
-                                Rectangle { width: 78; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Ame"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/night.png"]); win.avatarRev += 1; win.statusNote = "Аватар: Ame" } } }
-                                Rectangle { width: 78; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Tsun"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/tsun.png"]); win.avatarRev += 1; win.statusNote = "Аватар: Tsundere" } } }
-                                Rectangle { width: 158; height: 28; color: win.accentColor; Text { anchors.centerIn: parent; text: "📁 Из ~/Загрузки"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "upload"]); win.avatarRev += 1; win.statusNote = "Взято из ~/Загрузки!" } } }
+                                spacing: 10
+                                Rectangle {
+                                    width: 110; height: 30; color: win.bgSide; border.color: win.borderCol; border.width: 1
+                                    Text { anchors.centerIn: parent; text: "♡ KAngel"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "avatar", win.home + "/.local/share/windose-jine/calm.png"]); win.avatarRev += 1; win.statusNote = "Аватар: KAngel" } }
+                                }
+                                Rectangle {
+                                    width: 170; height: 30; color: win.accentColor
+                                    Text { anchors.centerIn: parent; text: "📂 Выбрать файл..."; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "pick"]); avRefresh.restart(); win.statusNote = "Выбор файла..." } }
+                                }
+                            } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "upload"]); win.avatarRev += 1; win.statusNote = "Взято из ~/Загрузки!" } } }
                             }
-                            Text { text: "Последняя картинка из ~/Загрузки обрежется в квадрат автоматически"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+                            Text { text: "Откроется проводник выбора картинки (обрежется в квадрат 256×256)"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
                         }
                     }
 
