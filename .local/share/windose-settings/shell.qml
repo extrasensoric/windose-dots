@@ -41,6 +41,10 @@ PanelWindow {
     property bool idleActive: true
 
     readonly property bool isLight: currentTheme === "light"
+    Behavior on bgMain { ColorAnimation { duration: 180 } }
+    Behavior on bgSide { ColorAnimation { duration: 180 } }
+    Behavior on bgCard { ColorAnimation { duration: 180 } }
+    Behavior on accentColor { ColorAnimation { duration: 180 } }
     readonly property color bgMain: isLight ? "#f8f0ff" : (currentTheme === "dusk" ? "#1b1f3b" : "#1e1230")
     readonly property color bgSide: isLight ? "#efe2fa" : (currentTheme === "dusk" ? "#2a2f57" : "#2e1c47")
     readonly property color bgCard: isLight ? "#ffffff" : (currentTheme === "dusk" ? "#25294a" : "#27183d")
@@ -266,7 +270,7 @@ x: 10; y: 78; width: 206; spacing: 4
                     Rectangle {
                         readonly property bool sel: win.activeTab === "updates"
                         width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-                        Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+                        Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
                         Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
                             Text { text: "🔄"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
                             Text { text: "Обновления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -283,7 +287,7 @@ x: 10; y: 78; width: 206; spacing: 4
                     Rectangle {
                         readonly property bool sel: win.activeTab === "profile"
                         width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-                        Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+                        Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
                         Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
                             Text { text: "👤"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
                             Text { text: "Профиль"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -294,7 +298,7 @@ x: 10; y: 78; width: 206; spacing: 4
 Rectangle {
 readonly property bool sel: win.activeTab === "personalization"
 width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "🎨"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
 Text { text: "Персонализация"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -304,7 +308,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Rectangle {
 readonly property bool sel: win.activeTab === "windows"
 width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "🪟"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
 Text { text: "Окна и эффекты"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -314,7 +318,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Rectangle {
 readonly property bool sel: win.activeTab === "display"
 width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "🖥"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
 Text { text: "Экран и ввод"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -324,7 +328,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Rectangle {
 readonly property bool sel: win.activeTab === "companion"
 width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "💬"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
 Text { text: "Компаньон и звук"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -334,7 +338,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Rectangle {
 readonly property bool sel: win.activeTab === "system"
 width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
-Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "⚙"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
 Text { text: "Система и бэкап"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
@@ -358,7 +362,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                 // ================= 0. ПРОФИЛЬ =================
                 // ================= ОБНОВЛЕНИЯ =================
                 Column {
-                    visible: win.activeTab === "updates"
+                    visible: win.activeTab === "updates"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
                     anchors.fill: parent; spacing: 14
                     Text { text: "Система > Центр обновлений WINDOSE"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 
@@ -382,11 +386,11 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                     Row {
                         spacing: 12
                         Rectangle {
-                            width: 310; height: 48; clip: true; color: win.updBusy ? win.bgSide : win.accentColor; border.color: win.isLight ? "#36124d" : "#ffffff"; border.width: 2
+                            id: updBtn; width: 310; height: 48; clip: true; scale: updMa.pressed ? 0.96 : (updMa.containsMouse ? 1.02 : 1.0); Behavior on scale { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } } color: win.updBusy ? win.bgSide : win.accentColor; border.color: win.isLight ? "#36124d" : "#ffffff"; border.width: 2
                             Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.85 }
                             Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#ffffff"; opacity: 0.85 }
                             Text { anchors.centerIn: parent; text: win.updBusy ? "⏳ ОБНОВЛЯЕМ..." : "💖 ОБНОВИТЬ WINDOSE ♡"; color: win.updBusy ? win.textMain : "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                            MouseArea { anchors.fill: parent; enabled: !win.updBusy; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); win.updBusy = true; win.statusNote = "Обновление..."; runUpdProc.running = true } }
+                            MouseArea { id: updMa; anchors.fill: parent; hoverEnabled: true; enabled: !win.updBusy; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); win.updBusy = true; win.statusNote = "Обновление..."; runUpdProc.running = true } }
                         }
                         Rectangle {
                             width: 195; height: 48; clip: true; color: win.bgCard; border.color: win.borderCol; border.width: 2
@@ -398,7 +402,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                 }
 
                 Column {
-                    visible: win.activeTab === "profile"
+                    visible: win.activeTab === "profile"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
                     anchors.fill: parent; spacing: 12
 
                     Row {
@@ -451,7 +455,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                 }
 
 Column {
-visible: win.activeTab === "personalization"
+visible: win.activeTab === "personalization"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
 anchors.fill: parent; spacing: 14
 Row {
 spacing: 8
@@ -548,7 +552,7 @@ win.statusNote = "Живые обои перезапущены"
 }
 // ================= 2. ОКНА И ЭФФЕКТЫ =================
 Column {
-visible: win.activeTab === "windows"
+visible: win.activeTab === "windows"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
 anchors.fill: parent; spacing: 12
 Row {
 spacing: 8
@@ -610,7 +614,7 @@ Rectangle { width: 104; height: 28; color: win.curAnim === "Плавные" ? wi
 }
 // ================= 3. ЭКРАН И ВВОД =================
 Column {
-visible: win.activeTab === "display"
+visible: win.activeTab === "display"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
 anchors.fill: parent; spacing: 12
 Row {
 spacing: 8
@@ -672,7 +676,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 }
 // ================= 4. КОМПАНЬОН И ЗВУК =================
 Column {
-visible: win.activeTab === "companion"
+visible: win.activeTab === "companion"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
 anchors.fill: parent; spacing: 12
 Row {
 spacing: 8
@@ -730,7 +734,7 @@ Rectangle { width: 203; height: 38; color: win.bgCard; border.color: win.accentC
 }
 // ================= 5. СИСТЕМА И БЭКАП =================
 Column {
-visible: win.activeTab === "system"
+visible: win.activeTab === "system"; opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
 anchors.fill: parent; spacing: 12
 Text { text: "Система, обучение и Git-бэкап"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 // Тур с дискетой
