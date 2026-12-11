@@ -1,0 +1,10 @@
+<svg xmlns="http://w3.org" width="840" height="54" viewBox="0 0 840 54">
+  <rect x="2" y="4" width="836" height="46" fill="#180e29" stroke="#ff74c6" stroke-width="2"/>
+  <rect x="2" y="4" width="110" height="46" fill="#ff74c6"/>
+  <text x="57" y="24" fill="#140824" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">TAPE 01</text>
+  <text x="57" y="40" fill="#3d1e6d" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">OF 08</text>
+  <circle cx="132" cy="27" r="5" fill="#ff3b8d"/>
+  <text x="146" y="23" fill="#72ecff" font-family="monospace" font-size="10" font-weight="bold">▶ PLAY // 23:41:00</text>
+  <text x="146" y="40" fill="#f5ecff" font-family="monospace" font-size="13" font-weight="bold">THE NOTE · INSTALL.SH</text>
+  <text x="820" y="31" fill="#b388ff" font-family="monospace" font-size="11" text-anchor="end">[WINDOSE_OS.SYS]</text>
+</svg>
