@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode="${1:-toggle}"
+state_file="$HOME/.config/windose-theme"
+cur="light"
+[[ -f "$state_file" ]] && cur=$(cat "$state_file")
+
+if [[ "$mode" == "toggle" ]]; then
+    [[ "$cur" == "light" ]] && mode="dark" || mode="light"
+fi
+
+echo "$mode" > "$state_file"
+
+# 1. Палитра для Kitty + живая перезагрузка терминалов
+kitty_theme="$HOME/.config/kitty/windose-theme.conf"
+if [[ "$mode" == "light" ]]; then
+    cat <<KEOF > "$kitty_theme"
+foreground            #3d1e6d
+background            #f8f0ff
+selection_foreground  #ffffff
+selection_background  #ff74c6
+cursor                #ff4da6
+url_color             #007a99
+active_border_color   #ff74c6
+inactive_border_color #b388ff
+tab_bar_background    #e8d7f5
+active_tab_foreground #3d1e6d
+active_tab_background #ff74c6
+inactive_tab_foreground #5e3a8c
+inactive_tab_background #dfc7f2
+KEOF
+else
+    cat <<KEOF > "$kitty_theme"
+foreground            #f5ecff
+background            #1b102d
+selection_foreground  #140824
+selection_background  #ff74c6
+cursor                #72ecff
+url_color             #72ecff
+active_border_color   #ff74c6
+inactive_border_color #5d3b91
+tab_bar_background    #140824
+active_tab_foreground #140824
+active_tab_background #ff74c6
+inactive_tab_foreground #dfd1f5
+inactive_tab_background #24163b
+KEOF
+fi
+
+grep -q 'windose-theme.conf' ~/.config/kitty/windose.conf || echo "include windose-theme.conf" >> ~/.config/kitty/windose.conf
+pkill -USR1 kitty 2>/dev/null || true
+
+# 2. Перекрашиваем все QML-виджеты (включая бар, скриншотер, плеер, уведомления и выход)
+python3 - <<PYEOF
+from pathlib import Path
+
+mode = "$mode"
+# Пары цветов: (Светлая тема, Тёмная тема)
+pairs = [
+    ("#f8f0ff", "#24163b"),
+    ("#e8d7f5", "#180e29"),
+    ("#dfc7f2", "#1f1235"),
+    ("#f3e6ff", "#2a1945"),
+    ("#f5ebff", "#362059"),
+    ("#fff5fc", "#24163b"),
+    ("#ffe3f4", "#3b1736"),
+    ("#e3faff", "#132c3d"),
+    ("#ffffff", "#7b52ab"),
+    ("#ffe6f5", "#59244f"),
+    ("#9bf2ff", "#008ca8"),
+    ("#3d1e6d", "#4a2a75"),
+    ("#2b1252", "#f5ecff"),
+    ("#5e3a8c", "#b388ff"),
+    ("#7e57c2", "#5d3b91"),
+    ("#007a99", "#72ecff"),
+    ("#d62976", "#ff74c6"),
+]
+
+files = [
+    Path.home() / ".local/share/windose-bar/shell.qml",
+    Path.home() / ".local/share/windose-jine/shell.qml",
+    Path.home() / ".local/share/windose-player/shell.qml",
+    Path.home() / ".local/share/windose-power/shell.qml",
+    Path.home() / ".local/share/windose-osd/shell.qml",
+    Path.home() / ".local/share/ocr-overlay/shell.qml",
+]
+
+for p in files:
+    if not p.is_file():
+        continue
+    s = p.read_text()
+    # Сначала заменяем на временные токены, чтобы не было коллизий
+    for i, (light_c, dark_c) in enumerate(pairs):
+        src = dark_c if mode == "light" else light_c
+        s = s.replace(src, f"__TOK_{i}__").replace(src.upper(), f"__TOK_{i}__")
+    for i, (light_c, dark_c) in enumerate(pairs):
+        dst = light_c if mode == "light" else dark_c
+        s = s.replace(f"__TOK_{i}__", dst)
+    p.write_text(s)
+PYEOF
+
+# 3. Перекрашиваем wofi (меню приложений и буфера)
+if [[ "$mode" == "light" ]]; then
+    sed -i 's/#24163b/#f8f0ff/g; s/#180e29/#e8d7f5/g; s/#f5ecff/#3d1e6d/g; s/#b388ff/#7e57c2/g' ~/.config/wofi/cliphist.css 2>/dev/null || true
+    "$HOME/.local/bin/windose-say" "ой, как светло! режим ангела включён~" 2>/dev/null || true
+else
+    sed -i 's/#f8f0ff/#24163b/g; s/#e8d7f5/#180e29/g; s/#3d1e6d/#f5ecff/g; s/#7e57c2/#b388ff/g' ~/.config/wofi/cliphist.css 2>/dev/null || true
+    "$HOME/.local/bin/windose-say" "ночной режим.. так спокойнее, правда?" 2>/dev/null || true
+fi
+
+# 4. Перезапускаем живые виджеты (обои подхватят тему сами за 0.35 сек)
+pkill -9 -f '[w]indose-jine/shell.qml' || true
+setsid -f qs -p ~/.local/share/windose-jine/shell.qml >/dev/null 2>&1
+
+pkill -9 -f '[w]indose-bar/shell.qml' || true
+setsid -f qs -p ~/.local/share/windose-bar/shell.qml >/dev/null 2>&1

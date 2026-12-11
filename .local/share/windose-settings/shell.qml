@@ -23,6 +23,7 @@ PanelWindow {
     property int curRounding: 0
     property string curGaps: "6/12"
     property bool sfxMuted: false
+    property string curSfxPack: "classic"
     property string sayFreq: "20m"
     property bool idleActive: true
 
@@ -47,13 +48,13 @@ PanelWindow {
                 win.currentTheme = (p[0] || "dark").trim()
                 win.sfxMuted = ((p[1] || "0").trim() === "1")
                 win.idleActive = ((p[2] || "1").trim() === "1")
-                if (!win.sfxMuted) Quickshell.execDetached(["pw-play", win.openSfx])
+                if (!win.sfxMuted) Quickshell.execDetached([win.home + "/.local/bin/windose-sfx", "open"])
             }
         }
     }
 
     function playHover() {
-        if (!sfxMuted) Quickshell.execDetached(["pw-play", hoverSfx])
+        if (!sfxMuted) Quickshell.execDetached([home + "/.local/bin/windose-sfx", "hover"])
     }
 
     function applyTheme(t) {
@@ -77,6 +78,13 @@ PanelWindow {
         statusNote = "Отступы окон: " + label
     }
 
+    function setSfxPack(pk, label) {
+        curSfxPack = pk
+        sfxMuted = false
+        Quickshell.execDetached(["sh", "-c", "rm -f ~/.config/windose-mute && echo '" + pk + "' > ~/.config/windose-sfx-pack && ~/.local/bin/windose-sfx open"])
+        statusNote = "Звуковой пак: " + label
+    }
+
     function toggleSfx() {
         sfxMuted = !sfxMuted
         if (sfxMuted) {
@@ -84,7 +92,7 @@ PanelWindow {
             statusNote = "Звуки интерфейса: ВЫКЛ"
         } else {
             Quickshell.execDetached(["rm", "-f", home + "/.config/windose-mute"])
-            Quickshell.execDetached(["pw-play", hoverSfx])
+            Quickshell.execDetached([home + "/.local/bin/windose-sfx", "hover"])
             statusNote = "Звуки интерфейса: ВКЛ"
         }
     }

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pgrep -x hyprlock >/dev/null && exit 0
+setsid -f pw-play "$HOME/.local/share/ocr-overlay/slam.wav" >/dev/null 2>&1
+hyprlock
+setsid -f pw-play "$HOME/.local/share/ocr-overlay/clip-open.wav" >/dev/null 2>&1

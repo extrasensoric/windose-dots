@@ -104,7 +104,7 @@ PanelWindow {
             if (bar.typedCount >= bar.fullMsg.length) { stop(); bubbleHide.restart(); return }
             const ch = bar.fullMsg[bar.typedCount]
             bar.typedCount += 1
-            if (ch !== " " && bar.typedCount % 2 === 1) Quickshell.execDetached(["pw-play", bar.activeVoice])
+            if (ch !== " " && bar.typedCount % 2 === 1) Quickshell.execDetached([bar.home + "/.local/bin/windose-sfx", "voice"])
         }
     }
 
@@ -309,7 +309,7 @@ font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
 MouseArea {
 id: wsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
 onClicked: {
-Quickshell.execDetached(["pw-play", bar.wsSfx])
+Quickshell.execDetached([bar.home + "/.local/bin/windose-sfx", "ws"])
 Quickshell.execDetached(["hyprctl", "dispatch", "workspace", String(index + 1)])
 bar.refreshHypr()
 }
@@ -515,7 +515,7 @@ font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
                 }
                 MouseArea {
                     id: setMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                    onEntered: Quickshell.execDetached(["pw-play", bar.hoverSfx])
+                    onEntered: Quickshell.execDetached([bar.home + "/.local/bin/windose-sfx", "hover"])
                     onClicked: Quickshell.execDetached(["setsid", "-f", "qs", "-p", bar.home + "/.local/share/windose-settings/shell.qml"])
                 }
             }
@@ -537,7 +537,7 @@ id: pwrMa
 anchors.fill: parent
 hoverEnabled: true
 cursorShape: Qt.PointingHandCursor
-onEntered: Quickshell.execDetached(["pw-play", bar.hoverSfx])
+onEntered: Quickshell.execDetached([bar.home + "/.local/bin/windose-sfx", "hover"])
 onClicked: Quickshell.execDetached(["qs", "-p", bar.powerQml])
 }
 }

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+[[ -f "$HOME/.config/windose-mute" ]] && exit 0
+pack="classic"
+[[ -f "$HOME/.config/windose-sfx-pack" ]] && pack=$(cat "$HOME/.config/windose-sfx-pack")
+ev="${1:-hover}"
+wav="$HOME/.local/share/windose-sfx/$pack/$ev.wav"
+[[ -f "$wav" ]] || wav="$HOME/.local/share/windose-sfx/classic/$ev.wav"
+pw-play "$wav" >/dev/null 2>&1 &

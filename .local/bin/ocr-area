@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+"$HOME/.local/bin/windose-sfx" shot
 set -euo pipefail
 
 shot=$(mktemp /tmp/ocr-shot-XXXXXX.png)

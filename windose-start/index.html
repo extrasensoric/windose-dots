@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>NET.EXE</title>
+<style>
+  :root {
+    --bg: #140824;
+    --win: #24163b;
+    --bar: #4d2f7a;
+    --in: #180e29;
+    --lav: #b388ff;
+    --cyan: #72ecff;
+    --pink: #ff74c6;
+    --txt: #f5ecff;
+    --mut: #9c82c4;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background:
+      radial-gradient(#462970 1px, transparent 1px) 0 0 / 8px 8px,
+      var(--bg);
+    color: var(--txt); font: 13px/1.4 monospace;
+  }
+  .win {
+    width: min(640px, 92vw);
+    background: var(--win);
+    border: 3px solid var(--lav);
+    box-shadow: 6px 6px 0 #0c0417;
+  }
+  .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 10px;
+    background: var(--bar);
+    border-bottom: 2px solid #140824;
+    font-weight: bold;
+  }
+  .bar span:last-child { color: var(--cyan); }
+  .body { padding: 18px; display: grid; gap: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .clk { font-size: 36px; font-weight: bold; color: var(--cyan); }
+  .day { color: var(--mut); }
+  form { display: flex; gap: 8px; }
+  input {
+    flex: 1; padding: 9px 10px;
+    background: var(--in); color: var(--txt);
+    border: 2px solid var(--pink);
+    font: inherit; outline: none;
+  }
+  input:focus { border-color: var(--cyan); }
+  button {
+    padding: 0 14px; cursor: pointer;
+    background: var(--bar); color: var(--txt);
+    border: 2px solid var(--lav);
+    font: inherit; font-weight: bold;
+  }
+  button:hover { background: var(--pink); color: #140824; border-color: #140824; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  a {
+    display: block; padding: 10px; text-decoration: none;
+    background: var(--in); color: var(--txt);
+    border: 2px solid #462970;
+    box-shadow: 3px 3px 0 #110620;
+  }
+  a:hover { border-color: var(--cyan); background: #2e1c4a; }
+  a b { display: block; color: var(--pink); margin-bottom: 2px; }
+  a small { color: var(--mut); }
+</style>
+</head>
+<body>
+  <main class="win">
+    <div class="bar"><span>NET.EXE</span><span>ONLINE</span></div>
+    <div class="body">
+      <div class="top">
+        <div class="clk" id="clk">00:00</div>
+        <div class="day" id="day"></div>
+      </div>
+      <form action="https://google.com/search" method="get">
+        <input name="q" placeholder="поиск..." autofocus autocomplete="off">
+      </form>
+      <div class="grid">
+        <a href="https://github.com"><b>GITHUB</b><small>репы и dotfiles</small></a>
+        <a href="https://archlinux.org"><b>ARCHWIKI</b><small>мануалы</small></a>
+        <a href="https://archlinux.org"><b>AUR</b><small>пакеты</small></a>
+        <a href="https://youtube.com"><b>YOUTUBE</b><small>видео</small></a>
+        <a href="https://reddit.com"><b>REDDIT</b><small>треды</small></a>
+        <a href="https://twitch.tv"><b>TWITCH</b><small>стримы</small></a>
+      </div>
+    </div>
+  </main>
+  <script>
+    const upd = () => {
+      const d = new Date();
+      clk.textContent = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      day.textContent = d.toLocaleDateString("ru-RU", { weekday: "short", day: "2-digit", month: "short" });
+    };
+    upd(); setInterval(upd, 1000);
+  </script>
+</body>
+</html>

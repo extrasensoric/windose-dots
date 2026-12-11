@@ -31,7 +31,7 @@ PanelWindow {
     readonly property var curApp: (filteredApps.length > 0 && selIdx >= 0 && selIdx < filteredApps.length) ? filteredApps[selIdx] : null
 
     Component.onCompleted: {
-        Quickshell.execDetached(["pw-play", openSfx])
+        Quickshell.execDetached([home + "/.local/bin/windose-sfx", "open"])
         readTheme.running = true
         scanApps.running = true
         searchInput.forceActiveFocus()
@@ -72,7 +72,7 @@ PanelWindow {
 
     function launchSelected() {
         if (!curApp) return
-        Quickshell.execDetached(["pw-play", hoverSfx])
+        Quickshell.execDetached([home + "/.local/bin/windose-sfx", "hover"])
         Quickshell.execDetached(["setsid", "-f", "sh", "-c", curApp.exec])
         Qt.quit()
     }
@@ -81,7 +81,7 @@ PanelWindow {
         if (filteredApps.length === 0) return
         selIdx = Math.max(0, Math.min(filteredApps.length - 1, selIdx + delta))
         appList.positionViewAtIndex(selIdx, ListView.Contain)
-        Quickshell.execDetached(["pw-play", hoverSfx])
+        Quickshell.execDetached([home + "/.local/bin/windose-sfx", "hover"])
     }
 
     Shortcut { sequence: "Escape"; onActivated: Qt.quit() }
@@ -214,7 +214,7 @@ id: rowMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHan
 onEntered: {
 if (win.selIdx !== index) {
 win.selIdx = index
-Quickshell.execDetached(["pw-play", win.hoverSfx])
+Quickshell.execDetached([win.home + "/.local/bin/windose-sfx", "hover"])
 }
 }
 onClicked: win.launchSelected()
