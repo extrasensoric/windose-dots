@@ -3,7 +3,12 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
 
-FloatingWindow {
+PanelWindow {
+    anchors { top: true; bottom: true; left: true; right: true }
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "windose-clicker"
+    exclusionMode: ExclusionMode.Ignore
+    mask: Region { item: gameCard }
     id: game
     visible: true
     title: "OVERDOSE // CLICKER.EXE"
@@ -72,7 +77,10 @@ FloatingWindow {
     Component.onCompleted: loadProc.running = true
 
     Rectangle {
-        anchors.fill: parent
+        id: gameCard
+        x: Math.max(40, (game.width - width) / 2)
+        y: Math.max(40, (game.height - height) / 2)
+        width: 360; height: 350
         color: game.bg; border.color: game.acc; border.width: 2
         Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.65 }
         Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#ffffff"; opacity: 0.65 }
@@ -85,7 +93,10 @@ FloatingWindow {
                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                 width: 16; height: 16; color: "#ff5c8a"
                 Text { anchors.centerIn: parent; text: "×"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { game.saveState(); Qt.quit() } }
+                MouseArea { id: gameCard
+        x: Math.max(40, (game.width - width) / 2)
+        y: Math.max(40, (game.height - height) / 2)
+        width: 360; height: 350; cursorShape: Qt.PointingHandCursor; onClicked: { game.saveState(); Qt.quit() } }
             }
         }
 
@@ -104,7 +115,10 @@ FloatingWindow {
             color: game.acc; border.color: "#ffffff"; border.width: 2
             Text { anchors.centerIn: parent; text: "📹 ПРОВЕСТИ СТРИМ! ♡"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
             MouseArea {
-                anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                id: gameCard
+        x: Math.max(40, (game.width - width) / 2)
+        y: Math.max(40, (game.height - height) / 2)
+        width: 360; height: 350; cursorShape: Qt.PointingHandCursor
                 onClicked: { clickPop.restart(); game.subs += game.perClick; game.saveState() }
             }
         }
@@ -118,21 +132,30 @@ FloatingWindow {
                 width: parent.width; height: 48; color: game.card; border.color: game.subs >= game.costMic ? game.acc : "#4d2f7a"; border.width: 1
                 Text { x: 10; y: 7; text: "🎤 Студийный микрофон (+1/клик)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Text { x: 10; y: 25; text: "Цена: " + game.costMic + " ♡"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { anchors.fill: parent; enabled: game.subs >= game.costMic; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costMic; game.perClick += 1; game.costMic = Math.floor(game.costMic * 1.6); game.saveState() } }
+                MouseArea { id: gameCard
+        x: Math.max(40, (game.width - width) / 2)
+        y: Math.max(40, (game.height - height) / 2)
+        width: 360; height: 350; enabled: game.subs >= game.costMic; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costMic; game.perClick += 1; game.costMic = Math.floor(game.costMic * 1.6); game.saveState() } }
             }
 
             Rectangle {
                 width: parent.width; height: 48; color: game.card; border.color: game.subs >= game.costRing ? game.acc2 : "#4d2f7a"; border.width: 1
                 Text { x: 10; y: 7; text: "💡 Кольцевая лампа (+3/сек авто)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Text { x: 10; y: 25; text: "Цена: " + game.costRing + " ♡"; color: game.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { anchors.fill: parent; enabled: game.subs >= game.costRing; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costRing; game.perSec += 3; game.costRing = Math.floor(game.costRing * 1.7); game.saveState() } }
+                MouseArea { id: gameCard
+        x: Math.max(40, (game.width - width) / 2)
+        y: Math.max(40, (game.height - height) / 2)
+        width: 360; height: 350; enabled: game.subs >= game.costRing; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costRing; game.perSec += 3; game.costRing = Math.floor(game.costRing * 1.7); game.saveState() } }
             }
 
             Rectangle {
                 width: parent.width; height: 48; color: game.card; border.color: game.subs >= game.costGpu ? game.acc : "#4d2f7a"; border.width: 1
                 Text { x: 10; y: 7; text: "⚡ Разгон RX 570 60FPS (+12/сек авто)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Text { x: 10; y: 25; text: "Цена: " + game.costGpu + " ♡"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { anchors.fill: parent; enabled: game.subs >= game.costGpu; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costGpu; game.perSec += 12; game.costGpu = Math.floor(game.costGpu * 1.8); game.saveState() } }
+                MouseArea { id: gameCard
+        x: Math.max(40, (game.width - width) / 2)
+        y: Math.max(40, (game.height - height) / 2)
+        width: 360; height: 350; enabled: game.subs >= game.costGpu; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costGpu; game.perSec += 12; game.costGpu = Math.floor(game.costGpu * 1.8); game.saveState() } }
             }
         }
     }

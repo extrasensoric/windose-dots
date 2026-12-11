@@ -1,3 +1,6 @@
 #!/usr/bin/env bash
-pkill -f "windose-memo/shell.qml" 2>/dev/null && exit 0
-exec quickshell -p "$HOME/.local/share/windose-memo/shell.qml"
+if pgrep -f "windose-memo/shell.qml" >/dev/null 2>&1; then
+    pkill -9 -f "windose-memo/shell.qml"
+    exit 0
+fi
+setsid -f qs -p "$HOME/.local/share/windose-memo/shell.qml" >/dev/null 2>&1
