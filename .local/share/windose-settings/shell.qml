@@ -24,6 +24,11 @@ PanelWindow {
     property bool updBusy: false
     property bool isAdmin: false
     property bool adminBusy: false
+    property bool widgetsOn: true
+    property string maintScore: "100"
+    property string maintFree: "—"
+    property string maintFail: "0"
+    property string maintJunk: "0"
     property string accentColor: "#ff74c6"
     property string statusNote: ""
 
@@ -86,7 +91,24 @@ PanelWindow {
         onExited: { win.adminBusy = false; win.statusNote = "Admin действие выполнено ♡"; checkUpdProc.running = true; adminCheckProc.running = true }
     }
 
-    Component.onCompleted: { readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
+        Process {
+        id: wStateProc
+        command: ["sh", "-c", "[ -f ~/.config/windose-hide-widgets ] && echo 0 || echo 1"]
+        stdout: StdioCollector { onStreamFinished: win.widgetsOn = (text.trim() === "1") }
+    }
+    Process {
+        id: maintCheckProc
+        command: [win.home + "/.local/bin/windose-maint", "check"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let a = text.trim().split("|")
+                if (a.length >= 4) { win.maintScore = a[0]; win.maintFree = a[1]; win.maintFail = a[2]; win.maintJunk = a[3] }
+            }
+        }
+    }
+    Process { id: maintCleanProc; onExited: { win.statusNote = "Система очищена ♡"; maintCheckProc.running = true } }
+
+    Component.onCompleted: { wStateProc.running = true; maintCheckProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
 
     Process {
         id: readState
@@ -233,7 +255,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "over // DOSE v1.1 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v1.2 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
@@ -285,6 +307,17 @@ x: 10; y: 78; width: 206; spacing: 4
                             Text { text: "DEV // ADMIN"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                         }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "admin"; win.statusNote = "Режим создателя (ayanami) ♡" } }
+                    }
+
+                    Rectangle {
+                        readonly property bool sel: win.activeTab === "maint"
+                        width: 206; height: 36; color: sel ? win.bgCard : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
+                        Rectangle { x: 2; y: sel ? 6 : 18; width: 3; height: sel ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160 } } Behavior on height { NumberAnimation { duration: 160 } } }
+                        Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
+                            Text { text: "🧹"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+                            Text { text: "Обслуживание"; color: win.activeTab === "maint" ? win.accentColor : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: win.activeTab === "maint"; pixelSize: 11 } }
+                        }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "maint"; maintCheckProc.running = true } }
                     }
 
                     Rectangle {
@@ -369,7 +402,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Text {
 x: 16; anchors { bottom: parent.bottom; bottomMargin: 14 }
 width: 194; wrapMode: Text.WordWrap
-text: win.statusNote || "over // DOSE v1.1\n[ESC] — закрыть"
+text: win.statusNote || "over // DOSE v1.2\n[ESC] — закрыть"
 color: win.statusNote ? win.accentColor : win.textSub
 font { family: "JetBrainsMono Nerd Font"; bold: win.statusNote !== ""; pixelSize: 10 }
 }
@@ -441,6 +474,46 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                                 Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "🎀 Маскот KAngel"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "jine"]) } } }
                                 Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "🪟 Hyprland"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "hypr"]) } } }
                             }
+                        }
+                    }
+                }
+
+                Column {
+                    visible: win.activeTab === "maint"
+                    opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
+                    anchors.fill: parent; spacing: 12
+
+                    Text { text: "Система > Обслуживание и здоровье over // DOSE"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 16 } }
+
+                    Rectangle {
+                        width: 634; height: 94; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Row {
+                            anchors { fill: parent; margins: 16 } spacing: 20
+                            Column {
+                                anchors.verticalCenter: parent.verticalCenter
+                                Text { text: win.maintScore; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 34 } }
+                                Text { text: "из 100 баллов"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+                            }
+                            Column {
+                                anchors.verticalCenter: parent.verticalCenter; spacing: 5
+                                Text { text: "✔ Свободно на системном диске: " + win.maintFree + " ГБ"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                                Text { text: (win.maintFail === "0" ? "✔ Все системные службы работают штатно" : "⚠ Ошибок в службах systemd: " + win.maintFail); color: win.maintFail === "0" ? win.textMain : "#ff5c8a"; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                                Text { text: "🗑 Можно освободить кэша: " + win.maintJunk + " МБ"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                            }
+                        }
+                    }
+
+                    Row {
+                        spacing: 12
+                        Rectangle {
+                            width: 240; height: 42; color: win.accentColor; border.color: "#ffffff"; border.width: 1
+                            Text { anchors.centerIn: parent; text: "🧹 Очистить кэш (" + win.maintJunk + " МБ)"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); maintCleanProc.command = [win.home + "/.local/bin/windose-maint", "clean"]; maintCleanProc.running = true } }
+                        }
+                        Rectangle {
+                            width: 170; height: 42; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                            Text { anchors.centerIn: parent; text: "🔍 Проверить снова"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); maintCheckProc.running = true } }
                         }
                     }
                 }
@@ -634,7 +707,33 @@ win.statusNote = "Живые обои перезапущены"
 }
 }
 
+                    
                     Rectangle {
+                        width: 634; height: 54; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Column {
+                            anchors { left: parent.left; leftMargin: 16; verticalCenter: parent.verticalCenter } spacing: 2
+                            Text { text: "📊 Виджеты рабочего стола (clock / player / vitals / disks)"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                            Text { text: "Отображать 8-битные виджеты в левом углу рабочего стола"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                        }
+                        Rectangle {
+                            anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                            width: 96; height: 28
+                            color: win.widgetsOn ? win.accentColor : win.bgSide
+                            border.color: win.borderCol; border.width: 1
+                            Text { anchors.centerIn: parent; text: win.widgetsOn ? "ВКЛ ♡" : "ВЫКЛ"; color: win.widgetsOn ? "#140824" : win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                            MouseArea {
+                                anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    win.playClick()
+                                    win.widgetsOn = !win.widgetsOn
+                                    Quickshell.execDetached(["sh", "-c", win.widgetsOn ? "rm -f ~/.config/windose-hide-widgets" : "touch ~/.config/windose-hide-widgets"])
+                                    win.statusNote = win.widgetsOn ? "Виджеты включены ♡" : "Виджеты скрыты"
+                                }
+                            }
+                        }
+                    }
+
+Rectangle {
                         width: 634; height: 222; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Column {
                             anchors { fill: parent; margins: 14 }
