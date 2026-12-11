@@ -18,6 +18,8 @@ sync_files() {
     done
     cp "$HOME/.local/share/windose-pet-panel.qml" "$repo/.local/share/" 2>/dev/null || true
     cp -r "$HOME/.local/share/fonts/"* "$repo/.local/share/fonts/" 2>/dev/null || true
+    mkdir -p "$repo/.config/mako"
+    cp -r "$HOME/.config/mako/"* "$repo/.config/mako/" 2>/dev/null || true
     cp -r "$HOME/.config/hypr/"* "$repo/.config/hypr/" 2>/dev/null || true
     cp -r "$HOME/.config/xdg-desktop-portal/"* "$repo/.config/xdg-desktop-portal/" 2>/dev/null || true
 }

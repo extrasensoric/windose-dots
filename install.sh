@@ -7,6 +7,8 @@ chmod +x "$HOME/.local/bin/"*
 for d in "$dir/.local/share/windose-"*; do
     [[ -d "$d" ]] && rm -rf "$HOME/.local/share/$(basename "$d")" && cp -r "$d" "$HOME/.local/share/"
 done
+mkdir -p "$HOME/.config/mako"
+cp -r "$dir/.config/mako/"* "$HOME/.config/mako/" 2>/dev/null || true
 cp -r "$dir/.config/hypr/"* "$HOME/.config/hypr/"
 mkdir -p "$HOME/.config/xdg-desktop-portal" "$HOME/.local/share/fonts"
 cp -r "$dir/.config/xdg-desktop-portal/"* "$HOME/.config/xdg-desktop-portal/" 2>/dev/null || true

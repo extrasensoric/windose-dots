@@ -192,3 +192,20 @@ else
 }
 CSS
 fi
+
+
+# Перекрашиваем уведомления mako под активную тему
+if [[ -f "$HOME/.config/mako/config" ]]; then
+    case "${1:-dark}" in
+        light)
+            sed -i 's/^background-color=.*/background-color=#fff5fcf5/; s/^text-color=.*/text-color=#36124dff/; s/^border-color=.*/border-color=#ff3ea5ff/' "$HOME/.config/mako/config"
+            ;;
+        dusk)
+            sed -i 's/^background-color=.*/background-color=#24123bf0/; s/^text-color=.*/text-color=#fff0f8ff/; s/^border-color=.*/border-color=#ffc478ff/' "$HOME/.config/mako/config"
+            ;;
+        *)
+            sed -i 's/^background-color=.*/background-color=#1a0c2ee6/; s/^text-color=.*/text-color=#fff0f8ff/; s/^border-color=.*/border-color=#ff74c6ff/' "$HOME/.config/mako/config"
+            ;;
+    esac
+    makoctl reload 2>/dev/null || true
+fi
