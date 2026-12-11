@@ -41,10 +41,6 @@ PanelWindow {
     property bool idleActive: true
 
     readonly property bool isLight: currentTheme === "light"
-    Behavior on bgMain { ColorAnimation { duration: 180 } }
-    Behavior on bgSide { ColorAnimation { duration: 180 } }
-    Behavior on bgCard { ColorAnimation { duration: 180 } }
-    Behavior on accentColor { ColorAnimation { duration: 180 } }
     readonly property color bgMain: isLight ? "#f8f0ff" : (currentTheme === "dusk" ? "#1b1f3b" : "#1e1230")
     readonly property color bgSide: isLight ? "#efe2fa" : (currentTheme === "dusk" ? "#2a2f57" : "#2e1c47")
     readonly property color bgCard: isLight ? "#ffffff" : (currentTheme === "dusk" ? "#25294a" : "#27183d")
