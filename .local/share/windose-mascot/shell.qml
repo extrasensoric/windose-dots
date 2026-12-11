@@ -71,6 +71,19 @@ PanelWindow {
     }
 
     Timer {
+        id: returnTimer
+        interval: 1000
+        onTriggered: {
+            if (mascot.dragging) return
+            mascot.bubbleText = "но я хочу обратно! (＞﹏＜)"
+            Quickshell.execDetached([mascot.home + "/.local/bin/windose-sfx", "ws"])
+            spriteWrap.x = mascot.width - spriteWrap.width - 16
+            spriteWrap.y = mascot.height - spriteWrap.height - 34
+            hideTimer.restart()
+        }
+    }
+
+    Timer {
         id: hideTimer
         interval: 6500
         onTriggered: {
@@ -128,6 +141,8 @@ PanelWindow {
         height: kangelSprite.implicitHeight || 225
         x: mascot.width - width - 16
         y: mascot.height - height - 34
+        Behavior on x { enabled: !mascot.dragging; NumberAnimation { duration: 650; easing.type: Easing.OutBack } }
+        Behavior on y { enabled: !mascot.dragging; NumberAnimation { duration: 650; easing.type: Easing.OutBack } }
         transform: Translate { y: mascot.dragging ? 0 : mascot.bobY }
         rotation: mascot.dragging ? -6 : 0
         Behavior on rotation { NumberAnimation { duration: 150 } }
@@ -179,6 +194,7 @@ PanelWindow {
                 startY = mouse.y
                 moved = false
                 mascot.dragging = true
+                returnTimer.stop()
             }
             onPositionChanged: mouse => {
                 if (!pressed) return
@@ -194,6 +210,7 @@ PanelWindow {
                     Quickshell.execDetached([mascot.home + "/.local/bin/windose-say", "idle"])
                 } else {
                     mascot.bubbleText = "уиии~ полетели! (≧▽≦)"
+                    returnTimer.restart()
                     hideTimer.restart()
                 }
             }
