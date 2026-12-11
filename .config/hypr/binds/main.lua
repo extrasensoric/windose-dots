@@ -49,3 +49,4 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-m
 hl.bind("SUPER + G", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-pet"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-clicker"))
 hl.bind("SUPER + H", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-keys"))
+os.execute("hyprctl keyword bindr \"SUPER, Super_L, exec, " .. os.getenv("HOME") .. "/.local/bin/windose-menu-toggle\"")
