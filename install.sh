@@ -17,7 +17,7 @@ if command -v kitty >/dev/null 2>&1 && [[ -n "${KITTY_WINDOW_ID:-}" ]] && [[ -f 
     kitty +kitten icat --align left --place 14x7@2x1 "$IMG_ICON" 2>/dev/null || true
     printf "\033[1A\033[18C${PINK}${BOLD}♡ WINDOSE // KANGEL DESKTOP ♡${NC}\n"
     printf "\033[18C${CYAN}NEEDY STREAMER OVERLOAD Rice (Arch / Gentoo)${NC}\n"
-    printf "\033[18C${PURP}────────────────────────────────────────────${NC}\n\n\n\n"
+    printf "\033[18C${PURP}────────────────────────────────────────────${NC}\n\n\n\n\n\n"
 else
     echo -e "${PINK}${BOLD}  ♡ WINDOSE // KANGEL DESKTOP ♡${NC}"
     echo -e "${CYAN}  NEEDY STREAMER OVERLOAD Rice (Arch / Gentoo)${NC}\n"
