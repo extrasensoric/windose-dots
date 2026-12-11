@@ -63,7 +63,7 @@ PanelWindow {
         }
 
         Row {
-            x: 8; bottom: parent.bottom; anchors.bottomMargin: 6
+            anchors { left: parent.left; leftMargin: 8; bottom: parent.bottom; bottomMargin: 6 }
             spacing: 4
             Repeater {
                 model: 24
