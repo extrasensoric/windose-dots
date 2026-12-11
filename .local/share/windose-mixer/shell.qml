@@ -123,10 +123,11 @@ PanelWindow {
                             function apply(mx) {
                                 let pct = Math.max(0, Math.min(100, Math.round((mx / sBar.width) * 100)))
                                 mix.sinkVol = pct
-                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", (pct / 100).toFixed(2)]); mix.playVolTick()
+                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", (pct / 100).toFixed(2)])
                             }
                             onPressed: (m) => apply(m.x)
                             onPositionChanged: (m) => { if (pressed) apply(m.x) }
+                            onReleased: Quickshell.execDetached(["pw-play", mix.home + "/.local/share/ocr-overlay/vol-tick.wav"])
                         }
                     }
                 }
@@ -155,10 +156,11 @@ PanelWindow {
                             function apply(mx) {
                                 let pct = Math.max(0, Math.min(100, Math.round((mx / mBar.width) * 100)))
                                 mix.srcVol = pct
-                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SOURCE@", (pct / 100).toFixed(2)]); mix.playVolTick()
+                                Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SOURCE@", (pct / 100).toFixed(2)])
                             }
                             onPressed: (m) => apply(m.x)
                             onPositionChanged: (m) => { if (pressed) apply(m.x) }
+                            onReleased: Quickshell.execDetached(["pw-play", mix.home + "/.local/share/ocr-overlay/vol-tick.wav"])
                         }
                     }
                 }

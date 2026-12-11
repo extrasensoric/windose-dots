@@ -259,6 +259,7 @@ c.fillStyle = "#7b52ab"; c.fillRect(pts[i][0], pts[i][1] + 2, 2, 2)
 }
 }
 }
+Timer { id: wheelSfxTimer; interval: 250; repeat: false; onTriggered: Quickshell.execDetached(["pw-play", Quickshell.env("HOME") + "/.local/share/ocr-overlay/vol-tick.wav"]) }
 MouseArea {
 id: startMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
 onClicked: Quickshell.execDetached([bar.menuBin])
@@ -489,7 +490,7 @@ onClicked: mouse => {
     }
 }
 onWheel: e => {
-Quickshell.execDetached(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", e.angleDelta.y > 0 ? "5%+" : "5%-"]); Quickshell.execDetached(["pw-play", Quickshell.env("HOME") + "/.local/share/ocr-overlay/vol-tick.wav"])
+Quickshell.execDetached(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", e.angleDelta.y > 0 ? "5%+" : "5%-"]); wheelSfxTimer.restart()
 volProc.running = true
 }
 }
