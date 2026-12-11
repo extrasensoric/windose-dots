@@ -70,25 +70,25 @@ PanelWindow {
 
     function setRounding(r) {
         curRounding = r; playClick()
-        Quickshell.execDetached(["sh", "-c", "sed -i 's/rounding = [0-9]*/rounding = " + r + "/' ~/.config/hypr/settings/appearance.lua && hyprctl keyword decoration:rounding " + r])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "rounding", String(r)])
         statusNote = "Скругление: " + r + "px"
     }
 
     function setGaps(gi, go, label) {
         curGaps = label; playClick()
-        Quickshell.execDetached(["sh", "-c", "sed -i 's/gaps_in = [0-9]*/gaps_in = " + gi + "/; s/gaps_out = [0-9]*/gaps_out = " + go + "/' ~/.config/hypr/settings/appearance.lua && hyprctl keyword general:gaps_in " + gi + " && hyprctl keyword general:gaps_out " + go])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "gaps", String(gi), String(go)])
         statusNote = "Отступы: " + label
     }
 
     function setOpacity(val, label) {
         curOpacity = val; playClick()
-        Quickshell.execDetached(["sh", "-c", "hyprctl keyword decoration:active_opacity " + val + " && hyprctl keyword decoration:inactive_opacity " + (parseFloat(val) - 0.04).toFixed(2)])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "opacity", val])
         statusNote = "Прозрачность окон: " + label
     }
 
     function toggleBlur() {
         blurEnabled = !blurEnabled; playClick()
-        Quickshell.execDetached(["hyprctl", "keyword", "decoration:blur:enabled", blurEnabled ? "true" : "false"])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "blur", blurEnabled ? "1" : "0"])
         statusNote = "Размытие фона: " + (blurEnabled ? "ВКЛ" : "ВЫКЛ")
     }
 
@@ -100,19 +100,19 @@ PanelWindow {
 
     function setScale(sc) {
         curScale = sc; playClick()
-        Quickshell.execDetached(["hyprctl", "keyword", "monitor", ",preferred,auto," + sc])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "scale", sc])
         statusNote = "Масштаб экрана: " + sc + "x"
     }
 
     function setSens(val, label) {
         curSens = val; playClick()
-        Quickshell.execDetached(["hyprctl", "keyword", "input:sensitivity", val])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "sens", val])
         statusNote = "Мышь: " + label
     }
 
     function setKbOpt(opt, label) {
         curKbOpt = opt; playClick()
-        Quickshell.execDetached(["hyprctl", "keyword", "input:kb_options", opt])
+        Quickshell.execDetached([home + "/.local/bin/windose-ctl", "kb", opt])
         statusNote = "Смена языка: " + label
     }
 

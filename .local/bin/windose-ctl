@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cmd="${1:-}"
+val="${2:-}"
+val2="${3:-}"
+app_lua="$HOME/.config/hypr/settings/appearance.lua"
+
+case "$cmd" in
+    rounding)
+        hyprctl keyword decoration:rounding "$val" >/dev/null
+        [[ -f "$app_lua" ]] && sed -i "s/rounding\s*=\s*[0-9]*/rounding = $val/" "$app_lua"
+        ;;
+    gaps)
+        hyprctl --batch "keyword general:gaps_in $val ; keyword general:gaps_out $val2" >/dev/null
+        if [[ -f "$app_lua" ]]; then
+            sed -i "s/gaps_in\s*=\s*[0-9]*/gaps_in = $val/" "$app_lua"
+            sed -i "s/gaps_out\s*=\s*[0-9]*/gaps_out = $val2/" "$app_lua"
+        fi
+        ;;
+    opacity)
+        inact=$(python3 -c "print(round(max(0.5, float('$val') - 0.05), 2))")
+        hyprctl --batch "keyword decoration:active_opacity $val ; keyword decoration:inactive_opacity $inact" >/dev/null
+        if [[ -f "$app_lua" ]]; then
+            sed -i "s/active_opacity\s*=\s*[0-9.]*/active_opacity = $val/" "$app_lua"
+            sed -i "s/inactive_opacity\s*=\s*[0-9.]*/inactive_opacity = $inact/" "$app_lua"
+        fi
+        ;;
+    blur)
+        # val: 1 или 0
+        hyprctl keyword decoration:blur:enabled "$val" >/dev/null
+        if [[ -f "$app_lua" ]]; then
+            b_str="true"; [[ "$val" == "0" ]] && b_str="false"
+            sed -i "/blur/,/}/ s/enabled\s*=\s*\(true\|false\)/enabled = $b_str/" "$app_lua"
+        fi
+        ;;
+    anim)
+        if [[ "$val" == "off" ]]; then
+            hyprctl keyword animations:enabled 0 >/dev/null
+        else
+            hyprctl --batch "keyword animations:enabled 1 ; keyword animation workspaces,1,5,default,$val" >/dev/null 2>&1 || \
+            hyprctl keyword animations:enabled 1 >/dev/null
+        fi
+        ;;
+    scale)
+        mon=$(hyprctl monitors -j | python3 -c "import sys,json; print(json.load(sys.stdin)[0]['name'])")
+        hyprctl keyword monitor "$mon,preferred,auto,$val" >/dev/null
+        ;;
+    sens)
+        hyprctl keyword input:sensitivity "$val" >/dev/null
+        ;;
+    kb)
+        hyprctl keyword input:kb_options "$val" >/dev/null
+        ;;
+esac
