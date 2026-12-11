@@ -233,7 +233,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "over // DOSE v1.0.1 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v1.0.2 — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
@@ -284,7 +284,7 @@ x: 10; y: 78; width: 206; spacing: 4
                             Text { text: "👑"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
                             Text { text: "DEV // ADMIN"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                         }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "admin"; win.statusNote = "Режим создателя (ayanami)" } }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "admin"; win.statusNote = "Режим создателя (ayanami) ♡" } }
                     }
 
                     Rectangle {
@@ -369,7 +369,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 Text {
 x: 16; anchors { bottom: parent.bottom; bottomMargin: 14 }
 width: 194; wrapMode: Text.WordWrap
-text: win.statusNote || "over // DOSE v1.0.1\n[ESC] — закрыть"
+text: win.statusNote || "over // DOSE v1.0.2\n[ESC] — закрыть"
 color: win.statusNote ? win.accentColor : win.textSub
 font { family: "JetBrainsMono Nerd Font"; bold: win.statusNote !== ""; pixelSize: 10 }
 }
