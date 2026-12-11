@@ -156,6 +156,9 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 
 | Комбинация | Действие |
 | :--- | :--- |
+| **`Super + G`** | Открыть / скрыть тамагочи KAngel (`ANGEL // PET`) |
+| **`Super + N`** | Пиксельный стикер-блокнот (`MEMO.EXE`) |
+| **`Super + M`** | Аркадный кликер стримов (`CLICKER.EXE`) |
 | **`Super + Enter`** | Открыть терминал (`kitty`) |
 | **`Super + R`** | Пиксельный лаунчер приложений (`LAUNCHER.EXE`) |
 | **`Super + E`** | Файловый менеджер |

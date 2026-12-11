@@ -54,11 +54,11 @@ case "${1:-}" in
         sync_files
         git add .
         if git diff --cached --quiet; then
-            notify-send "ADMIN.EXE ♡" "Нет новых изменений для отправки"
+            notify-send 2>/dev/null "ADMIN.EXE ♡" "Нет новых изменений для отправки"
         else
             git commit -m "update(admin): sync changes $(date '+%Y-%m-%d %H:%M')"
             git push origin main
-            notify-send "ADMIN.EXE 🚀" "Все локальные правки залиты на GitHub!"
+            notify-send 2>/dev/null "ADMIN.EXE 🚀" "Все локальные правки залиты на GitHub!"
         fi
         ;;
     release)
@@ -79,7 +79,7 @@ case "${1:-}" in
             gh release create "$ver" --title "💖 over // DOSE ${ver}" --notes "## 💖 over // DOSE ${ver}\n\n### ✨ Изменения в релизе\n${notes}" 2>/dev/null || \
             gh release edit "$ver" --title "💖 over // DOSE ${ver}" --notes "## 💖 over // DOSE ${ver}\n\n### ✨ Изменения в релизе\n${notes}" 2>/dev/null || true
         fi
-        notify-send "ADMIN.EXE 🏷" "Релиз ${ver} опубликован на GitHub!"
+        notify-send 2>/dev/null "ADMIN.EXE 🏷" "Релиз ${ver} опубликован на GitHub!"
         ;;
     restart)
         case "${2:-all}" in
@@ -89,7 +89,7 @@ case "${1:-}" in
             widgets) pkill -9 -f '[w]indose-widgets/shell.qml' || true; setsid -f qs -p ~/.local/share/windose-widgets/shell.qml >/dev/null 2>&1 ;;
             hypr) hyprctl reload >/dev/null 2>&1 ;;
         esac
-        notify-send "ADMIN.EXE ⚡" "Компонент (${2:-all}) перезапущен"
+        notify-send 2>/dev/null "ADMIN.EXE ⚡" "Компонент (${2:-all}) перезапущен"
         ;;
     open-repo)
         setsid -f kitty --directory "$repo" >/dev/null 2>&1
@@ -100,7 +100,7 @@ case "${1:-}" in
     undo)
         cd "$repo"
         git reset --soft HEAD~1
-        notify-send "ADMIN.EXE ⏪" "Последний локальный коммит отменён (файлы сохранены)"
+        notify-send 2>/dev/null "ADMIN.EXE ⏪" "Последний локальный коммит отменён (файлы сохранены)"
         ;;
     pet-debug)
         if [[ "${2:-max}" == "max" ]]; then

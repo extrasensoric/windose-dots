@@ -18,6 +18,6 @@ case "${1:-check}" in
     clean)
         rm -rf "$HOME/.cache/thumbnails/"* 2>/dev/null || true
         rm -f /tmp/windose-art-* /tmp/windose-snip* 2>/dev/null || true
-        notify-send "over // DOSE 🧹" "Кэш миниатюр и временные файлы очищены!"
+        notify-send 2>/dev/null "over // DOSE 🧹" "Кэш миниатюр и временные файлы очищены!"
         ;;
 esac
