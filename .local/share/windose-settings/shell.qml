@@ -18,6 +18,10 @@ PanelWindow {
     property string userName: "ayanami"
     property string userBio: "WINDOSE Streamer"
     property int avatarRev: 1
+    property string updCode: "OK"
+    property string updTitle: "Проверка обновлений..."
+    property string updCommit: ""
+    property bool updBusy: false
     property string accentColor: "#ff74c6"
     property string statusNote: ""
 
@@ -45,7 +49,32 @@ PanelWindow {
     readonly property color textSub: isLight ? "#6c489c" : (currentTheme === "dusk" ? "#d88c9a" : "#b388ff")
 
     Timer { id: avRefresh; interval: 1500; repeat: true; onTriggered: win.avatarRev += 1 }
-    Component.onCompleted: readState.running = true
+        Process {
+        id: checkUpdProc
+        command: [win.home + "/.local/bin/windose-update", "check"]
+        stdout: SplitParser {
+            onRead: (d) => {
+                let parts = d.trim().split("|")
+                if (parts.length >= 2) {
+                    win.updCode = parts[0]
+                    win.updTitle = parts[1]
+                    win.updCommit = parts[2] || ""
+                }
+            }
+        }
+    }
+
+    Process {
+        id: runUpdProc
+        command: [win.home + "/.local/bin/windose-update", "run"]
+        onExited: {
+            win.updBusy = false
+            win.statusNote = "WINDOSE обновлён ♡"
+            checkUpdProc.running = true
+        }
+    }
+
+    Component.onCompleted: { readState.running = true; checkUpdProc.running = true }
 
     Process {
         id: readState
@@ -235,6 +264,23 @@ Column {
 x: 10; y: 78; width: 206; spacing: 4
 // 5 вкладок настроек
                     Rectangle {
+                        readonly property bool sel: win.activeTab === "updates"
+                        width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
+                        Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
+                        Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
+                            Text { text: "🔄"; color: sel ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
+                            Text { text: "Обновления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: sel; pixelSize: 11 } }
+                        }
+                        Rectangle {
+                            visible: win.updCode === "NEW"
+                            anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                            width: 18; height: 18; color: win.accentColor
+                            Text { anchors.centerIn: parent; text: "!"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                        }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "updates"; win.statusNote = ""; checkUpdProc.running = true } }
+                    }
+
+                    Rectangle {
                         readonly property bool sel: win.activeTab === "profile"
                         width: 206; height: 36; color: sel ? (win.isLight ? "#e2ccf7" : "#321f4d") : "transparent"; border.color: sel ? win.accentColor : "transparent"; border.width: 1
                         Rectangle { visible: sel; x: 2; y: 6; width: 3; height: 24; color: win.accentColor }
@@ -310,6 +356,75 @@ Item {
 x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
 // ================= 1. ПЕРСОНАЛИЗАЦИЯ =================
                 // ================= 0. ПРОФИЛЬ =================
+                // ================= ОБНОВЛЕНИЯ =================
+                Column {
+                    visible: win.activeTab === "updates"
+                    anchors.fill: parent; spacing: 14
+
+                    Row {
+                        spacing: 8
+                        Text { text: "Система"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                        Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                        Text { text: "Центр обновлений WINDOSE"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                    }
+
+                    // Карточка статуса репозитория
+                    Rectangle {
+                        width: 634; height: 118; color: win.bgCard; border.color: win.updCode === "NEW" ? win.accentColor : win.borderCol; border.width: 2
+                        Row {
+                            anchors { left: parent.left; leftMargin: 18; verticalCenter: parent.verticalCenter }
+                            spacing: 16
+                            Rectangle {
+                                width: 64; height: 64; color: win.bgSide; border.color: win.accentColor; border.width: 2
+                                Text { anchors.centerIn: parent; text: win.updCode === "NEW" ? "✨" : (win.updCode === "DIRTY" ? "🛠" : "♡"); color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 26 } }
+                            }
+                            Column {
+                                anchors.verticalCenter: parent.verticalCenter; spacing: 6
+                                Text { text: win.updTitle; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
+                                Text { text: "Последний патч: " + win.updCommit; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }; width: 490; elide: Text.ElideRight }
+                                Text { text: win.updCode === "NEW" ? "Нажми пиксельную кнопку ниже, чтобы подтянуть свежие фичи" : "Автопроверка синхронизирована с ~/windose-dots"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                            }
+                        }
+                    }
+
+                    // Пиксельная кнопка обновления в стиле NGO
+                    Row {
+                        spacing: 12
+                        Rectangle {
+                            width: 320; height: 48
+                            color: win.updBusy ? win.bgSide : win.accentColor
+                            border.color: win.isLight ? "#36124d" : "#ffffff"; border.width: 2
+                            Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.85 }
+                            Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#ffffff"; opacity: 0.85 }
+                            Text {
+                                anchors.centerIn: parent
+                                text: win.updBusy ? "⏳ ОБНОВЛЯЕМ WINDOSE..." : "💖 ОБНОВИТЬ WINDOSE ♡"
+                                color: win.updBusy ? win.textMain : "#140824"
+                                font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 }
+                            }
+                            MouseArea {
+                                anchors.fill: parent; enabled: !win.updBusy; cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    win.playClick()
+                                    win.updBusy = true
+                                    win.statusNote = "Синхронизация файлов..."
+                                    runUpdProc.running = true
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            width: 180; height: 48; color: win.bgCard; border.color: win.borderCol; border.width: 2
+                            Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.35 }
+                            Text { anchors.centerIn: parent; text: "🔍 Проверить снова"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                            MouseArea {
+                                anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                onClicked: { win.playClick(); win.updTitle = "Проверяем GitHub..."; checkUpdProc.running = true }
+                            }
+                        }
+                    }
+                }
+
                 Column {
                     visible: win.activeTab === "profile"
                     anchors.fill: parent; spacing: 12
