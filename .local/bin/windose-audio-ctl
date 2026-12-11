@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+export LC_ALL=C
+
+case "${1:-status}" in
+    status)
+        s_raw=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || echo "Volume: 0.50")
+        s_vol=$(printf '%s' "$s_raw" | awk '{printf "%.0f", $2*100}')
+        s_mute=$(printf '%s' "$s_raw" | grep -q "MUTED" && echo 1 || echo 0)
+
+        m_raw=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null || echo "Volume: 0.80")
+        m_vol=$(printf '%s' "$m_raw" | awk '{printf "%.0f", $2*100}')
+        m_mute=$(printf '%s' "$m_raw" | grep -q "MUTED" && echo 1 || echo 0)
+
+        theme=$(cat "$HOME/.config/windose-theme" 2>/dev/null || echo "dark")
+        printf '%s|%s|%s|%s|%s\n' "$theme" "$s_vol" "$s_mute" "$m_vol" "$m_mute"
+
+        # Список устройств вывода (Sinks) и микрофонов (Sources) через pactl
+        pactl list short sinks 2>/dev/null | awk '{print "SINK|" $2}'
+        pactl list short sources 2>/dev/null | grep -v "\.monitor" | awk '{print "SRC|" $2}'
+        def_sink=$(pactl get-default-sink 2>/dev/null || true)
+        def_src=$(pactl get-default-source 2>/dev/null || true)
+        echo "DEF_SINK|${def_sink}"
+        echo "DEF_SRC|${def_src}"
+        ;;
+    set-sink)
+        pactl set-default-sink "$2" 2>/dev/null || true
+        ;;
+    set-src)
+        pactl set-default-source "$2" 2>/dev/null || true
+        ;;
+esac

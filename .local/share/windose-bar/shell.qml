@@ -479,7 +479,15 @@ font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
 }
 MouseArea {
 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-onClicked: { Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]); volProc.running = true }
+acceptedButtons: Qt.LeftButton | Qt.RightButton
+onClicked: mouse => {
+    if (mouse.button === Qt.RightButton) {
+        Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"])
+        volProc.running = true
+    } else {
+        Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/windose-mixer"])
+    }
+}
 onWheel: e => {
 Quickshell.execDetached(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", e.angleDelta.y > 0 ? "5%+" : "5%-"])
 volProc.running = true
