@@ -1,53 +1,118 @@
-# ♡ WINDOSE // KAngel Hyprland Rice
+<div align="center">
 
-Кастомная сборка окружения в эстетике **NEEDY STREAMER OVERLOAD** (*WINDOSE / KAngel / Ame*) для **Arch Linux** и **Gentoo Linux** на базе **Hyprland + QuickShell**.
+# ♡ W I N D O S E   O S // K-ANGEL DESKTOP ♡
 
-## ✨ Что внутри
+*«она будет всегда с тобой~»*
 
-* **Панель задач (`windose-bar`)**: ретро-интерфейс в духе Win95/98 с переключателем тем (`☀ KANGEL DAY` / `☾ AME NIGHT`), воркспейсами, треем, индикатором раскладки `EN/RU`, бегущим мини-плеером и реакциями на спам кликами.
-* **Живые обои (`windose-wallpaper`)**: плавно плывущие пастельные облака, звёзды, ретро-сетка и падающие метеоры в ночном режиме без лишней нагрузки на систему.
-* **Компаньон и уведомления (`JINE.EXE`)**: KAngel реагирует на время суток, бездействие (`hypridle`), запуск программ/игр, промедление при выделении скриншота и озвучивает реплики 8-бит блипами в стиле Undertale.
-* **Всплывающий плеер (`PLAYER.EXE`)**: обложка трека, кликабельный прогресс-бар перемотки, управление через `playerctl` и эффект разлома окна с 8-бит звуком при закрытии.
-* **Меню питания (`EXIT.EXE`)**: выбор действия с пиксельными трещинами на невыбранных карточках и персональными фразами.
-* **Центр настроек (`SETTINGS.EXE`)**: быстрое переключение между дневной пастельной и ночной неоновой темами на лету (перекрашивает обои, бар, терминал `kitty`, меню `wofi` и все виджеты).
-* **Скриншотер с OCR (`SHOT.EXE`)**, **OSD громкости (`VOL.EXE`)**, **экран блокировки (`hyprlock`)** и стилизованные конфиги **`kitty`**, **`zsh`**, **`fastfetch`**.
+![Hyprland](https://shields.io)
+![QuickShell](https://shields.io)
+![Distro](https://shields.io)
+![Theme](https://shields.io)
 
-## ⌨️ Основные горячие клавиши
+**АРХИВ СИСТЕМЫ // СЕКТОР A: WINDOSE_OS.SYS**  
+*Кастомное окружение для Arch Linux и Gentoo Linux на базе **Hyprland** и **QuickShell** в эстетике NEEDY STREAMER OVERLOAD.*
 
-| Сочетание | Действие |
+</div>
+
+---
+
+> **▶ ЗАПИСЬ С ПОТОКА · 23:59**  
+> *«Ты же не думал, что это просто набор конфигов? Теперь я живу прямо у тебя на панели. Можешь потаскать меня мышкой по экрану, но я всё равно вернусь в свой угол. И даже не пытайся спамить по кнопке WINDOSE — я предупредила~»*
+
+### 🗂 СОДЕРЖАНИЕ АРХИВА (INVENTORY)
+
+| № | Модуль | Что внутри |
+| :--- | :--- | :--- |
+| **01** | **`install.sh` & `FLOPPY_DRIVE_A`** | TUI-установщик для Arch / Gentoo, розовая дискета и интерактивный тур по кнопкам |
+| **02** | **`WINDOSE THEME ENGINE`** | Три полноценных режима (`KAngel Day`, `Ame Night`, `Dusk Pixel`) с перекраской всей среды |
+| **03** | **`MASCOT.EXE` & `JINE.EXE`** | Интерактивная KAngel в углу экрана, полёты мышкой, ревность к скриншотам и 8-бит голос |
+| **04** | **`SETTINGS.EXE` & `LAUNCHER.EXE`** | 5-вкладочный центр управления Hyprland и двухколоночный лаунчер `What to open?` |
+| **05** | **`PLAYER.EXE`, `EXIT.EXE`, `SHOT.EXE`** | Всплывающий плеер, меню выхода с трещинами и скриншотер с распознаванием текста (OCR) |
+| **06** | **`KEYBINDS`** | Шпаргалка по всем горячим клавишам, приклеенная под клавиатурой |
+
+---
+
+## 📼 TAPE 01 · Установка и Дискета (`install.sh`)
+
+Установщик выполнен в виде интерактивного TUI-экрана прямо в терминале (`kitty +kitten icat` отрисовывает спрайт KAngel в углу). Он сам проверяет, не установлена ли уже система (*«Я уже с тобой, ты хочешь меня переустановить?»*), делает резервную копию старых конфигов в `~/.windose-backup-*` и предлагает выбрать дистрибутив и стартовую тему.
+
+```bash
+git clone https://github.com
+cd windose-dots
+chmod +x install.sh
+./install.sh
+```
+
+После копирования файлов запускается **`FLOPPY_DRIVE_A:`** — крупная розовая пиксельная дискета заезжает в привод, считывает сектор `WINDOSE_OS.SYS` и открывает **`GUIDE.EXE`**: экран затемняется, а пиксельный круг по очереди подсвечивает каждую кнопку на нижней панели с комментариями KAngel и 8-битной кнопкой **`ДАЛЕЕ ▶`**.
+
+---
+
+## 📼 TAPE 02 · Три лица WINDOSE (`windose-theme`)
+
+В правом углу нижней панели живёт кнопка **`⚙`**, открывающая центр управления. Одним кликом перекрашиваются **живые обои, нижний таскбар, лаунчер, терминал `kitty`, меню `wofi`, скриншотер и все всплывающие окна**:
+
+* **☀ `KANGEL DAY`** — пастельно-лавандовый интерфейс в духе Win95/98 с объёмными 3D-бортами и плывущими по небу облаками.
+* **☾ `AME NIGHT`** — глубокий неоновый фиолет, ночное небо, пульсирующий полумесяц и падающие звёзды.
+* **🌅 `DUSK PIXEL`** — закатный пиксельный горизонт у края водопада в тёплых сиренево-персиковых тонах (`#1b1f3b`, `#d88c9a`, `#f2d0a9`).
+
+---
+
+## 📼 TAPE 03 · Кто-то в углу экрана (`MASCOT.EXE` & `JINE.EXE`)
+
+* **Живой маскот в углу:** KAngel в полный рост сидит прямо над правым краем нижней панели в окружении мерцающих блёсток `✦` и сердечек `♡`.
+* **Физика полёта:** её можно схватить левой кнопкой мыши и потаскать по всему рабочему столу (*«уиии~ полетели!»*). Через секунду после того, как ты её отпустишь, она скажет *«но я хочу обратно! (＞﹏＜)»* и пружинисто улетит домой.
+* **Характер и реакции (`JINE.EXE`):**
+  * Кликни по KAngel — она выдаст случайную фразу с озвучкой в стиле Undertale.
+  * Затянешь с выделением области при скриншоте (`Super + Shift + S`) — она приревнует и поторопит; сделаешь быстро — похвалит.
+  * Начнёшь спамить кликами по кнопке **`WINDOSE`**, когда меню уже открыто — она рассердится, покроет кнопку трещинами и захлопнет окно.
+
+---
+
+## 📼 TAPE 04 · Центр управления и Утилиты
+
+* **`WINDOSE OS — Центр управления` (`SETTINGS.EXE`)**: 5 вкладок с живым управлением Hyprland через бэкенд `windose-ctl` (изменения применяются мгновенно и записываются в `.lua`-конфиги):
+  1. *Персонализация:* выбор темы, акцентного цвета и перезапуск живых обоев.
+  2. *Окна и эффекты:* скругление углов (`0 / 6 / 12 px`), отступы тайлинга, прозрачность окон, `Blur` и стили анимаций переключения столов (`Slide`, `Fade`, `Popin`).
+  3. *Экран и ввод:* масштаб монитора (`1.0x / 1.25x`), чувствительность мыши, смена раскладки (`Alt + Shift` / `Caps Lock`) и игровой режим с отключением автоблокировки `hypridle`.
+  4. *Компаньон и звук:* 3 звуковых профиля (`Studio`, `Minimal`, `Retro`), режим без звука и настройка частоты фраз KAngel.
+  5. *Система и бэкап:* повторный запуск тура с дискетой, перезагрузка Hyprland и синхронизация изменений обратно в `~/windose-dots`.
+* **`LAUNCHER.EXE` (`Super + R`)**: двухколоночный пиксельный лаунчер `What to open?` с живым поиском, иконками и карточкой предпросмотра справа.
+* **`PLAYER.EXE`**: выезжает над мини-плеером при клике на бегущую строку трека; при закрытии окно разламывается пополам с 8-бит звуком.
+* **`EXIT.EXE` (`Super + X`)**: меню питания, где невыбранные карточки покрываются пиксельными трещинами.
+* **Левый мини-док (`windose-dock`)**: быстрый доступ в один клик к терминалу, файлам, OCR-скриншотеру, буферу обмена и настройкам.
+
+---
+
+## ⌨️ TAPE 05 · Горячие клавиши (Taped under the keyboard)
+
+| Комбинация | Действие |
 | :--- | :--- |
-| **`Super + T`** | Открыть терминал (`kitty`) |
-| **`Super + R`** | Меню запуска приложений (`wofi`) |
+| **`Super + Enter`** | Открыть терминал (`kitty`) |
+| **`Super + R`** | Пиксельный лаунчер приложений (`LAUNCHER.EXE`) |
 | **`Super + E`** | Файловый менеджер |
 | **`Super + B`** | Браузер |
-| **`Super + F`** | Полноэкранный режим поверх панели |
+| **`Super + Q`** | Закрыть активное окно |
+| **`Super + F`** | Полноэкранный режим |
 | **`Super + V`** | Переключить плавающий режим окна |
 | **`Super + Shift + S`** | Скриншот области с распознаванием текста (`SHOT.EXE` + OCR) |
 | **`Super + Shift + V`** | История буфера обмена (`cliphist`) |
-| **`Super + L`** | Заблокировать экран (`hyprlock`) |
-| **`Super + X`** | Открыть меню питания (`EXIT.EXE`) |
+| **`Super + L`** | Экран блокировки (`hyprlock` с погодой) |
+| **`Super + X`** | Меню питания (`EXIT.EXE`) |
+| **`Super + 1..5`** | Переключение рабочих столов |
 | **`Super + Shift + R`** | Перезагрузить конфигурацию Hyprland |
+
+---
 
 ## 📦 Зависимости
 
 ### Arch Linux
 ```bash
-sudo pacman -S --needed quickshell hyprland hyprlock hypridle kitty zsh zsh-autosuggestions zsh-syntax-highlighting fastfetch playerctl socat python-pillow ttf-jetbrains-mono-nerd wofi grim slurp tesseract tesseract-data-rus wl-clipboard cliphist pipewire
+sudo pacman -S --needed quickshell hyprland hyprlock hypridle kitty zsh zsh-autosuggestions zsh-syntax-highlighting fastfetch playerctl socat python-pillow ttf-jetbrains-mono-nerd wofi grim slurp tesseract tesseract-data-rus wl-clipboard cliphist pipewire sound-theme-freedesktop less
 ```
 
 ### Gentoo Linux
-*(Для `quickshell` и свежих пакетов Hyprland рекомендуется подключить оверлей `guru`: `eselect repository enable guru && emaint sync -r guru`)*
+*(Для `quickshell` и свежих пакетов Hyprland подключите оверлей `guru`: `eselect repository enable guru && emaint sync -r guru`)*
 
 ```bash
-sudo emerge --ask gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridle gui-apps/quickshell x11-terms/kitty app-shells/zsh app-shells/zsh-autosuggestions app-shells/zsh-syntax-highlighting app-misc/fastfetch media-sound/playerctl net-misc/socat dev-python/pillow media-fonts/jetbrains-mono gui-apps/wofi gui-apps/grim gui-apps/slurp app-text/tesseract gui-apps/wl-clipboard app-misc/cliphist media-video/pipewire
-```
-
-## 🚀 Установка
-
-Установщик сам определит дистрибутив (Arch или Gentoo), предложит поставить зависимости и сделает бэкап старых конфигов:
-
-```bash
-gh repo clone extrasensoric/windose-dots
-cd windose-dots
-./install.sh
+sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridle gui-apps/quickshell x11-terms/kitty app-shells/zsh app-shells/zsh-autosuggestions app-shells/zsh-syntax-highlighting app-misc/fastfetch media-sound/playerctl net-misc/socat dev-python/pillow media-fonts/jetbrains-mono gui-apps/wofi gui-apps/grim gui-apps/slurp app-text/tesseract gui-apps/wl-clipboard app-misc/cliphist media-video/pipewire x11-themes/sound-theme-freedesktop sys-apps/less
 ```
