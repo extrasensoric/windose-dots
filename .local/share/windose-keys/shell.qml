@@ -30,6 +30,11 @@ PanelWindow {
     readonly property color sub: isLight ? "#7a4499" : "#b896d4"
 
     readonly property var shortcuts: [
+        { key: "Super + Space", desc: "Минималистичный Пуск (WINDOSE // START)", cat: "Система" },
+        { key: "Super + W", desc: "Аудио-визуализатор (WAVE.EXE)", cat: "over // DOSE" },
+        { key: "ЛКМ по VOL", desc: "Микшер динамиков и микрофона (MIXER.EXE)", cat: "Панель" },
+        { key: "ПКМ по VOL", desc: "Быстрый Mute / Unmute звука", cat: "Панель" },
+        { key: "Клик по часам", desc: "Календарь с розовыми праздниками", cat: "Панель" },
         { key: "Super + T", desc: "Открыть терминал (kitty)", cat: "Система" },
         { key: "Win (одиночное нажатие)", desc: "Минималистичный Пуск (WINDOSE // START)", cat: "Система" },
         { key: "Super + R", desc: "Полный лаунчер приложений (LAUNCHER.EXE)", cat: "Система" },
