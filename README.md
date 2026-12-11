@@ -16,7 +16,7 @@
 
 | Сочетание | Действие |
 | :--- | :--- |
-| **`Super + Enter`** | Открыть терминал (`kitty`) |
+| **`Super + T`** | Открыть терминал (`kitty`) |
 | **`Super + R`** | Меню запуска приложений (`wofi`) |
 | **`Super + E`** | Файловый менеджер |
 | **`Super + B`** | Браузер |
@@ -37,7 +37,7 @@ sudo pacman -S --needed quickshell hyprlock hypridle kitty zsh zsh-autosuggestio
 ## 🚀 Установка
 
 ```bash
-git clone https://github.com/extrasensoric/winodse-dots
+git clone https://github.com/extrasensoric/windose-dots
 cd windose-dots
 chmod +x install.sh
 ./install.sh
