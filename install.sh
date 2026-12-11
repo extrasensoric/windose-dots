@@ -12,6 +12,11 @@ BOLD='\033[1m'
 ITALIC='\033[3m'
 NC='\033[0m'
 
+ame_say() {
+    echo -e "    ${PINK}${BOLD}[Ame]:${NC} ${PINK}${ITALIC}«$1»${NC}\n"
+    sleep 0.55
+}
+
 clear
 IMG_ICON="$REPO_DIR/.local/share/windose-jine/calm.png"
 if command -v kitty >/dev/null 2>&1 && [[ -n "${KITTY_WINDOW_ID:-}" ]] && [[ -f "$IMG_ICON" ]]; then
@@ -65,6 +70,7 @@ echo ""
 
 case "${distro_choice:-3}" in
     1)
+        ame_say "Arch Linux? Любишь всё свежее и на грани поломки~ прямо как я!"
         step "Инициализация пакетного менеджера Arch Linux (pacman)..."
         sub "Проверка прав суперпользователя и синхронизация баз..."
         sudo pacman -S --needed --noconfirm \
@@ -75,6 +81,7 @@ case "${distro_choice:-3}" in
             wl-clipboard cliphist pipewire less
         ;;
     2)
+        ame_say "Ого, Gentoo?! Ты серьёзно собрался всё компилировать ради меня?.. мило~"
         step "Инициализация пакетного менеджера Gentoo Linux (emerge)..."
         warn "Убедись, что подключён оверлей guru (eselect repository enable guru)."
         sub "Подготовка списка ебилдов Wayland / QuickShell / Audio..."
@@ -89,10 +96,10 @@ case "${distro_choice:-3}" in
             media-video/pipewire sys-apps/less
         ;;
     *)
+        ame_say "Сразу к делу без лишних пакетов? Хитрый какой~"
         step "Установка пакетов пропущена — переходим к развёртыванию среды..."
         ;;
 esac
-echo ""
 
 # 2. Выбор стартовой темы оформления
 echo -e "${PURP}${BOLD}┌──────────────────────────────────────────────────────┐${NC}"
@@ -105,7 +112,14 @@ read -rp "$(echo -e "${CYAN}[?]${NC} Выбери тему [1/2] (по умол�
 echo ""
 
 SELECTED_THEME="light"
-[[ "${theme_choice:-1}" == "2" ]] && SELECTED_THEME="dark"
+if [[ "${theme_choice:-1}" == "2" ]]; then
+    SELECTED_THEME="dark"
+    ame_say "Ночной режим... будем сидеть в темноте вдвоём до самого утра~"
+else
+    ame_say "Светлая тема! Буду сиять для тебя ярче всех на этом экране~"
+fi
+
+ame_say "Ценю и целую твой выбор~"
 
 # 3. Резервное копирование
 BACKUP_DIR="$HOME/.windose-backup-$(date +%Y%m%d_%H%M%S)"
@@ -150,6 +164,11 @@ sub "Синхронизация цветовой схемы и живых обо
 
 progress_bar "Конфигурация завершена"
 echo ""
+
+# Запуск вступительной заставки QuickShell через 1 секунду после выбора темы
+if command -v qs >/dev/null 2>&1 && [[ -f "$HOME/.local/share/windose-start/boot.qml" ]]; then
+    (sleep 1 && setsid -f qs -p "$HOME/.local/share/windose-start/boot.qml" >/dev/null 2>&1) &
+fi
 
 # 6. Финальная сводка
 echo -e "${PINK}${BOLD}♡ ══════════════════════════════════════════════════════ ♡${NC}"
