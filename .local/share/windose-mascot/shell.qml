@@ -26,7 +26,6 @@ PanelWindow {
     readonly property color borderCol: theme === "dusk" ? "#d88c9a" : "#ff74c6"
     readonly property color textCol: isLight ? "#2b1252" : (theme === "dusk" ? "#f2d0a9" : "#f5ecff")
 
-    // Плавное дыхание / левитация
     SequentialAnimation on bobY {
         running: true; loops: Animation.Infinite
         NumberAnimation { to: -6; duration: 1450; easing.type: Easing.InOutSine }
@@ -77,10 +76,9 @@ PanelWindow {
         }
     }
 
-    // Диалоговое облачко слева от KAngel
     Rectangle {
         visible: mascot.bubbleText !== ""
-        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 42 }
+        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 48 }
         width: Math.min(270, msgTxt.implicitWidth + 36)
         height: Math.max(44, msgTxt.implicitHeight + 20)
         color: mascot.bgBox
@@ -109,7 +107,6 @@ PanelWindow {
         }
     }
 
-    // Контейнер KAngel с мягким свечением и пиксельными блёстками
     Item {
         id: spriteWrap
         width: kangelSprite.implicitWidth
@@ -117,7 +114,6 @@ PanelWindow {
         anchors { right: parent.right; bottom: parent.bottom; bottomMargin: 6 }
         transform: Translate { y: mascot.bobY }
 
-        // Мягкий пульсирующий неоновый ореол позади фигурки
         Rectangle {
             anchors.centerIn: parent
             width: Math.min(parent.width, 150)
@@ -127,7 +123,6 @@ PanelWindow {
             opacity: 0.14 + 0.06 * Math.sin(mascot.sparkTick * 0.8)
         }
 
-        // Сама картинка KAngel без фона
         Image {
             id: kangelSprite
             anchors.fill: parent
@@ -136,7 +131,6 @@ PanelWindow {
             source: "file://" + mascot.home + "/.local/share/windose-mascot/" + (mascot.isAngry ? "chibi-tsun.png" : "chibi-idle.png")
         }
 
-        // Мелкие мерцающие пиксельные звёздочки и сердечки вокруг
         Repeater {
             model: 5
             delegate: Item {
