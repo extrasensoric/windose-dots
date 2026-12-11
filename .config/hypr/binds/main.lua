@@ -50,3 +50,4 @@ hl.bind("SUPER + G", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-p
 hl.bind("SUPER + M", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-clicker"))
 hl.bind("SUPER + H", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-keys"))
 hl.bind("SUPER + code:133", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-winmenu"), { release = true })
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-winmenu"))
