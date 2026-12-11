@@ -129,3 +129,66 @@ setsid -f qs -p ~/.local/share/windose-jine/shell.qml >/dev/null 2>&1
 
 pkill -9 -f '[w]indose-bar/shell.qml' || true
 setsid -f qs -p ~/.local/share/windose-bar/shell.qml >/dev/null 2>&1
+
+# 5. Синхронизация GTK3/GTK4, Firefox (color-scheme) и Vesktop
+mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0" "$HOME/.config/vesktop/themes"
+
+if [[ "$mode" == "light" ]]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita' 2>/dev/null || true
+    printf "[Settings]\ngtk-application-prefer-dark-theme=0\ngtk-theme-name=Adwaita\n" > "$HOME/.config/gtk-3.0/settings.ini"
+    printf "[Settings]\ngtk-application-prefer-dark-theme=0\ngtk-theme-name=Adwaita\n" > "$HOME/.config/gtk-4.0/settings.ini"
+
+    cat <<'CSS' > "$HOME/.config/vesktop/themes/overdose-sync.theme.css"
+/**
+ * @name over // DOSE Auto-Sync
+ * @description Автоматическая тема KAngel Day / Ame Night
+ * @author over // DOSE
+ * @version 1.0
+ */
+.theme-dark, .theme-light {
+    --background-primary: #fff5fc !important;
+    --background-secondary: #ffe6f5 !important;
+    --background-secondary-alt: #ffd6ef !important;
+    --background-tertiary: #ffc4e8 !important;
+    --background-floating: #fff0fa !important;
+    --channeltextarea-background: #ffe0f3 !important;
+    --text-normal: #36124d !important;
+    --text-muted: #7a4499 !important;
+    --header-primary: #2b0d3e !important;
+    --header-secondary: #6b348c !important;
+    --brand-experiment: #ff5eb5 !important;
+    --interactive-normal: #5c267d !important;
+    --interactive-active: #ff3ea5 !important;
+}
+CSS
+else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
+    printf "[Settings]\ngtk-application-prefer-dark-theme=1\ngtk-theme-name=Adwaita-dark\n" > "$HOME/.config/gtk-3.0/settings.ini"
+    printf "[Settings]\ngtk-application-prefer-dark-theme=1\ngtk-theme-name=Adwaita-dark\n" > "$HOME/.config/gtk-4.0/settings.ini"
+
+    cat <<'CSS' > "$HOME/.config/vesktop/themes/overdose-sync.theme.css"
+/**
+ * @name over // DOSE Auto-Sync
+ * @description Автоматическая тема KAngel Day / Ame Night
+ * @author over // DOSE
+ * @version 1.0
+ */
+.theme-dark, .theme-light {
+    --background-primary: #180b2b !important;
+    --background-secondary: #130824 !important;
+    --background-secondary-alt: #0f061c !important;
+    --background-tertiary: #0b0414 !important;
+    --background-floating: #21103b !important;
+    --channeltextarea-background: #24123d !important;
+    --text-normal: #fff0f8 !important;
+    --text-muted: #b896d4 !important;
+    --header-primary: #ffffff !important;
+    --header-secondary: #f498cc !important;
+    --brand-experiment: #f498cc !important;
+    --interactive-normal: #d8b8f0 !important;
+    --interactive-active: #f498cc !important;
+}
+CSS
+fi
