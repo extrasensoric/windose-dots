@@ -11,7 +11,20 @@ if [[ "$mode" == "toggle" ]]; then
 fi
 
 echo "$mode" > "$state_file"
-sed -i "s|path = .*hyprlock.*|path = $HOME/Pictures/wallpapers/hyprlock-${mode}.png|" "$HOME/.config/hypr/hyprlock.conf" 2>/dev/null || true
+if [[ -f "$HOME/.config/hypr/hyprlock.conf" ]]; then
+    sed -i "s|path = .*hyprlock.*|path = $HOME/Pictures/wallpapers/hyprlock-${mode}.png|" "$HOME/.config/hypr/hyprlock.conf"
+    if [[ "$mode" == "light" ]]; then
+        sed -i 's/rgba(255, 255, 255, 1.0)/rgba(43, 18, 82, 1.0)/g' "$HOME/.config/hypr/hyprlock.conf"
+        sed -i 's/inner_color = .*/inner_color = rgba(235, 222, 248, 1.0)/' "$HOME/.config/hypr/hyprlock.conf"
+        sed -i 's/font_color = .*/font_color = rgba(43, 18, 82, 1.0)/' "$HOME/.config/hypr/hyprlock.conf"
+        sed -i 's/night\.png/calm.png/g' "$HOME/.config/hypr/hyprlock.conf"
+    else
+        sed -i 's/rgba(43, 18, 82, 1.0)/rgba(255, 255, 255, 1.0)/g' "$HOME/.config/hypr/hyprlock.conf"
+        sed -i 's/inner_color = .*/inner_color = rgba(18, 10, 30, 1.0)/' "$HOME/.config/hypr/hyprlock.conf"
+        sed -i 's/font_color = .*/font_color = rgba(114, 236, 255, 1.0)/' "$HOME/.config/hypr/hyprlock.conf"
+        sed -i 's/calm\.png/night.png/g' "$HOME/.config/hypr/hyprlock.conf"
+    fi
+fi
 
 # 1. Палитра для Kitty + живая перезагрузка терминалов
 kitty_theme="$HOME/.config/kitty/windose-theme.conf"
