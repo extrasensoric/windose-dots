@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cache="/tmp/windose-lock-art.png"
+
+status=$(playerctl status 2>/dev/null || true)
+if [[ -z "$status" || "$status" == "Stopped" ]]; then
+    rm -f "$cache"
+    [[ "${1:-}" == "art" ]] && echo "" || echo ""
+    exit 0
+fi
+
+case "${1:-}" in
+    art)
+        url=$(playerctl metadata mpris:artUrl 2>/dev/null || true)
+        if [[ "$url" == file://* ]]; then
+            cp "${url#file://}" "$cache" 2>/dev/null || true
+            echo "$cache"
+        elif [[ "$url" == http* ]]; then
+            curl -fsSL "$url" -o "$cache" 2>/dev/null || true
+            echo "$cache"
+        else
+            echo ""
+        fi
+        ;;
+    title)
+        t=$(playerctl metadata title 2>/dev/null || true)
+        a=$(playerctl metadata artist 2>/dev/null || true)
+        icon="▶"
+        [[ "$status" == "Paused" ]] && icon="⏸"
+        if [[ -n "$t" ]]; then
+            out="$icon $t"
+            [[ -n "$a" ]] && out="$out — $a"
+            echo "${out:0:46}"
+        fi
+        ;;
+    bar)
+        pos=$(playerctl position 2>/dev/null | cut -d. -f1 || echo 0)
+        len_us=$(playerctl metadata mpris:length 2>/dev/null || echo 0)
+        len=$(( len_us / 1000000 ))
+        if [[ "$len" -gt 0 ]]; then
+            printf "♪ %02d:%02d / %02d:%02d   [WINDOSE PLAYER]" $((pos/60)) $((pos%60)) $((len/60)) $((len%60))
+        else
+            echo "♪ PLAYING   [WINDOSE PLAYER]"
+        fi
+        ;;
+esac
