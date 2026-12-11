@@ -80,7 +80,7 @@ PanelWindow {
     // Диалоговое облачко слева от KAngel
     Rectangle {
         visible: mascot.bubbleText !== ""
-        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 6; bottomMargin: 42 }
+        anchors { right: spriteWrap.left; rightMargin: 8; bottom: parent.bottom; bottomMargin: 42 }
         width: Math.min(270, msgTxt.implicitWidth + 36)
         height: Math.max(44, msgTxt.implicitHeight + 20)
         color: mascot.bgBox
