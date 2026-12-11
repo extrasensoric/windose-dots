@@ -22,10 +22,6 @@ PanelWindow {
     property string updTitle: "Проверка обновлений..."
     property string updCommit: ""
     property bool updBusy: false
-    property string updCode: "OK"
-    property string updTitle: "Проверка обновлений..."
-    property string updCommit: ""
-    property bool updBusy: false
     property string accentColor: "#ff74c6"
     property string statusNote: ""
 
