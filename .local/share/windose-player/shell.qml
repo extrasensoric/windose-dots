@@ -5,8 +5,8 @@ import QtQuick
 
 PanelWindow {
     id: win
-    anchors { top: true; right: true }
-    margins { top: 44; right: 160 }
+    anchors { bottom: true; right: true }
+    margins { bottom: 36; right: 160 }
     implicitWidth: 324
     implicitHeight: 462
     exclusionMode: ExclusionMode.Ignore

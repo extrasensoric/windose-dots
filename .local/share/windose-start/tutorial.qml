@@ -28,27 +28,27 @@ PanelWindow {
             desc: "На дискете оказалась я! Сейчас я проведу тебе небольшой тур по твоему новому рабочему столу и расскажу, за что тут отвечает каждая кнопочка. Готов? Жми далее~"
         },
         {
-            cx: 61, cy: 19, r: 58,
+            cx: 61, cy: tut.height - 15, r: 58,
             title: "КНОПКА [ ♥ WINDOSE ]",
             desc: "Это твое меню. Тут живет мини версия нашего ангела. Он добрый и показывает тебе когда тебе пишет К-Ангел. Если ты её разозлишь она тебе выключит меню. Я предупредил."
         },
         {
-            cx: 205, cy: 19, r: 88,
+            cx: 205, cy: tut.height - 15, r: 88,
             title: "РАБОЧИЕ СТОЛЫ [ 1 — 5 ]",
             desc: "Переключение твоих пространств. Точка снизу значит, что там открыто окно. Не теряй там свои игры и вкладки~"
         },
         {
-            cx: tut.width - 420, cy: 19, r: 95,
+            cx: tut.width - 420, cy: tut.height - 15, r: 95,
             title: "МИНИ-ПЛЕЕР [ ♪ MPRIS ]",
             desc: "Наведи курсор, если название трека не влезает — оно побежит строкой. А если нажмёшь на название, вылетит полноценный PLAYER.EXE с обложкой."
         },
         {
-            cx: tut.width - 54, cy: 19, r: 24,
+            cx: tut.width - 54, cy: tut.height - 15, r: 24,
             title: "НАСТРОЙКИ [ ⚙ ]",
             desc: "Тут живёт SETTINGS.EXE. Одним кликом перекрашивает весь твой мир из светлого рая KAngel в тёмную ночь Амэ и обратно."
         },
         {
-            cx: tut.width - 22, cy: 19, r: 24,
+            cx: tut.width - 22, cy: tut.height - 15, r: 24,
             title: "ВЫХОД [ × ]",
             desc: "Запускает EXIT.EXE. Выбирай с умом — остальные кнопки треснут, а я прослежу, куда ты собрался уходить~"
         }
@@ -133,7 +133,7 @@ PanelWindow {
         id: cardBox
         width: 410; height: 196
         x: tut.curStep.intro ? (tut.width - width) / 2 : Math.max(24, Math.min(tut.width - width - 24, tut.curStep.cx - width / 2))
-        y: tut.curStep.intro ? (tut.height - height) / 2 : (tut.curStep.cy + tut.curStep.r + 22)
+        y: tut.curStep.intro ? (tut.height - height) / 2 : (tut.curStep.cy - tut.curStep.r - height - 22)
 
         Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutQuad } }
         Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutQuad } }

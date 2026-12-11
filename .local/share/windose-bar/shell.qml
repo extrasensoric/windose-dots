@@ -7,8 +7,8 @@ import QtQuick
 
 PanelWindow {
     id: bar
-    anchors { top: true; left: true; right: true }
-    implicitHeight: 38
+    anchors { bottom: true; left: true; right: true }
+    implicitHeight: 30
     exclusionMode: ExclusionMode.Auto
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Top
