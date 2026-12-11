@@ -27,6 +27,16 @@ fi
 step() { echo -e "${CYAN}[♡]${NC} ${BOLD}$1${NC}"; }
 warn() { echo -e "${PINK}[!]${NC} $1"; }
 
+# 0. Проверка, установлена ли уже сборка
+if [[ -f "$HOME/.local/share/windose-bar/shell.qml" ]] || [[ -f "$HOME/.config/windose-theme" ]]; then
+    read -rp "$(echo -e "${PINK}${BOLD}[♡]${NC} ${PINK}Я уже с тобой, ты хочешь меня переустановить?${NC} (y/N): ")" reinstall_ans
+    if [[ "${reinstall_ans,,}" != "y" ]]; then
+        echo -e "${CYAN}[♡]${NC} Вот и славно~ никуда не ухожу!"
+        exit 0
+    fi
+    echo ""
+fi
+
 # 1. Определение дистрибутива и установка зависимостей
 DISTRO="unknown"
 if [[ -f /etc/os-release ]]; then
