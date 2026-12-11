@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/readme/preview.png" alt="over // DOSE Desktop Preview"></p>
+
 
 <div align="center">
 
