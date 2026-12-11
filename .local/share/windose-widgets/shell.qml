@@ -46,9 +46,9 @@ PanelWindow {
     Process {
         id: sysProc
         command: [Quickshell.env("HOME") + "/.local/bin/windose-sysmon-data"]
-        stdout: SplitParser {
-            onRead: (line) => {
-                let p = line.trim().split("|")
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let p = text.trim().split("|")
                 if (p.length >= 21) {
                     root.theme = p[0]
                     root.cpuPct = parseInt(p[1]) || 0; root.cpuTemp = p[2]
@@ -68,7 +68,7 @@ PanelWindow {
     Process {
         id: cfgProc
         command: ["sh", "-c", "[ -f ~/.config/windose-hide-widgets ] && echo 0 || echo 1"]
-        stdout: SplitParser { onRead: (d) => root.showWidgets = (d.trim() === "1") }
+        stdout: StdioCollector { onStreamFinished: root.showWidgets = (text.trim() === "1") }
     }
 
     function updateClock() {
