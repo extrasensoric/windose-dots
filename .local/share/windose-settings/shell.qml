@@ -427,7 +427,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                         Column {
                             anchors { left: parent.left; leftMargin: 16; verticalCenter: parent.verticalCenter } spacing: 6
                             Text { text: "🚀 Деплой всех локальных правок на GitHub"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 12 } }
-                            Text { text: "Соберёт скрипты, QML и конфиги Hyprland в ~/overdose-os и сделает git push"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                            Text { width: 410; wrapMode: Text.WordWrap; text: "Соберёт скрипты, QML и конфиги Hyprland в ~/overdose-os и сделает git push"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
                         }
                         Rectangle {
                             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
@@ -448,7 +448,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter } spacing: 8
                             Rectangle {
                                 width: 110; height: 30; color: win.bgSide; border.color: "#ffb84d"; border.width: 1
-                                TextInput { id: verInp; anchors { fill: parent; margins: 7 } text: "v1.1"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                                TextInput { id: verInp; anchors { fill: parent; margins: 7 } text: "v1.3"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                             }
                             Rectangle {
                                 width: 140; height: 30; color: "#ffb84d"
@@ -472,7 +472,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                                 Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "🔄 Нижний бар"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "bar"]) } } }
                                 Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "🖼 Живые обои"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "wall"]) } } }
                                 Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "🎀 Маскот KAngel"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "jine"]) } } }
-                                Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "🪟 Hyprland"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "hypr"]) } } }
+                                Rectangle { width: 144; height: 28; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "📊 Виджеты"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "widgets"]) } } }
                             }
                         }
                     }
