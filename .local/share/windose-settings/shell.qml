@@ -18,7 +18,6 @@ PanelWindow {
     property string userName: "ayanami"
     property string userBio: "WINDOSE Streamer"
     property int avatarRev: 1
-    property int wallRev: 1
     property string updCode: "OK"
     property string updTitle: "Проверка обновлений..."
     property string updCommit: ""
@@ -449,59 +448,6 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                             Rectangle { width: 88; height: 30; color: win.bgSide; border.color: win.accentColor; border.width: 1; Text { anchors.centerIn: parent; text: "Применить"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.userBio = bioInp.text; win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-profile-apply", "bio", bioInp.text]); win.statusNote = "Подпись сохранена!" } } }
                         }
                     }
-
-                    // Галерея обоев over // DOSE
-                    Rectangle {
-                        width: 634; height: 226; color: win.bgCard; border.color: win.borderCol; border.width: 1
-                        Column {
-                            anchors { fill: parent; margins: 14 }
-                            spacing: 10
-                            Row {
-                                width: parent.width
-                                Text { text: "🖼 Обои рабочего стола (нажми для применения)"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }; width: 430 }
-                                Rectangle {
-                                    width: 174; height: 26; color: win.accentColor; border.color: win.borderCol; border.width: 1
-                                    Text { anchors.centerIn: parent; text: "📂 Свои обои..."; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-wall-apply", "pick"]); win.statusNote = "Выбор обоев..." } }
-                                }
-                            }
-
-                            Grid {
-                                columns: 3; spacing: 10
-                                Repeater {
-                                    model: [
-                                        { file: "01_kangel_day.png", title: "♡ KAngel Hearts" },
-                                        { file: "02_angel_cloud.png", title: "☁ Angel Cloud" },
-                                        { file: "03_ame_night.png", title: "☾ Ame Night Grid" },
-                                        { file: "04_overdose_neon.png", title: "💖 Overdose Neon" },
-                                        { file: "05_dusk_synth.png", title: "🌅 Dusk Horizon" },
-                                        { file: "06_cyber_stream.png", title: "⚡ Cyber Stream" }
-                                    ]
-                                    Rectangle {
-                                        width: 196; height: 78; color: win.bgSide; border.color: win.accentColor; border.width: 1; clip: true
-                                        Image {
-                                            anchors.fill: parent; anchors.margins: 2; fillMode: Image.PreserveAspectCrop
-                                            source: "file://" + win.home + "/.local/share/windose-wallpaper/walls/" + modelData.file
-                                        }
-                                        Rectangle {
-                                            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-                                            height: 20; color: "#cc180b2b"
-                                            Text { anchors.centerIn: parent; text: modelData.title; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-                                        }
-                                        MouseArea {
-                                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                                            onClicked: {
-                                                win.playClick()
-                                                Quickshell.execDetached([win.home + "/.local/bin/windose-wall-apply", "set", win.home + "/.local/share/windose-wallpaper/walls/" + modelData.file])
-                                                win.statusNote = "Обои: " + modelData.title
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
                 }
 
 Column {
@@ -599,6 +545,53 @@ win.statusNote = "Живые обои перезапущены"
 }
 }
 }
+
+                    Rectangle {
+                        width: 634; height: 222; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Column {
+                            anchors { fill: parent; margins: 14 }
+                            spacing: 10
+                            Row {
+                                width: parent.width
+                                Text { text: "🖼 Обои рабочего стола"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }; width: 430 }
+                                Rectangle {
+                                    width: 174; height: 26; color: win.accentColor; border.color: win.borderCol; border.width: 1
+                                    Text { anchors.centerIn: parent; text: "📂 Свои обои..."; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-wall-apply", "pick"]); win.statusNote = "Выбор обоев..." } }
+                                }
+                            }
+                            Grid {
+                                columns: 3; spacing: 10
+                                Repeater {
+                                    model: [
+                                        { file: "01_kangel_day.png", title: "♡ KAngel Hearts" },
+                                        { file: "02_angel_cloud.png", title: "☁ Angel Cloud" },
+                                        { file: "03_ame_night.png", title: "☾ Ame Night Grid" },
+                                        { file: "04_overdose_neon.png", title: "💖 Overdose Neon" },
+                                        { file: "05_dusk_synth.png", title: "🌅 Dusk Horizon" },
+                                        { file: "06_cyber_stream.png", title: "⚡ Cyber Stream" }
+                                    ]
+                                    Rectangle {
+                                        width: 196; height: 76; color: win.bgSide; border.color: win.accentColor; border.width: 1; clip: true
+                                        Image { anchors.fill: parent; anchors.margins: 2; fillMode: Image.PreserveAspectCrop; source: "file://" + win.home + "/.local/share/windose-wallpaper/walls/" + modelData.file }
+                                        Rectangle {
+                                            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                                            height: 20; color: "#cc180b2b"
+                                            Text { anchors.centerIn: parent; text: modelData.title; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+                                        }
+                                        MouseArea {
+                                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                win.playClick()
+                                                Quickshell.execDetached([win.home + "/.local/bin/windose-wall-apply", "set", win.home + "/.local/share/windose-wallpaper/walls/" + modelData.file])
+                                                win.statusNote = "Обои: " + modelData.title
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
 }
 // ================= 2. ОКНА И ЭФФЕКТЫ =================
 Column {
