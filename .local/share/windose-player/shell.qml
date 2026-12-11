@@ -42,7 +42,7 @@ PanelWindow {
 
     function runCmd(args) {
         if (closing) return
-        Quickshell.execDetached(["pw-play", hoverSfx])
+        Quickshell.execDetached([home + "/.local/bin/windose-sfx", "hover"])
         Quickshell.execDetached(args)
         pollTimer.restart()
     }
@@ -55,7 +55,7 @@ PanelWindow {
         dissolveTimer.restart()
     }
 
-    Component.onCompleted: Quickshell.execDetached(["pw-play", openSfx])
+    Component.onCompleted: Quickshell.execDetached([home + "/.local/bin/windose-sfx", "open"])
 
     Process {
         id: closePoll

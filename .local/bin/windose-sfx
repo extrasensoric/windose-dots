@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 [[ -f "$HOME/.config/windose-mute" ]] && exit 0
 
-ev="${1:-hover}"
-now=$(date +%s%3N 2>/dev/null || echo 0)
-stamp_file="/tmp/windose-sfx-last"
+ev="${1:-click}"
+[[ "$ev" == "hover" ]] && exit 0
 
-if [[ "$ev" == "hover" && -f "$stamp_file" ]]; then
-    last=$(cat "$stamp_file" 2>/dev/null || echo 0)
-    (( now - last < 110 )) && exit 0
+sys="/usr/share/sounds/freedesktop/stereo"
+case "$ev" in
+    open)  wav="$sys/dialog-information.oga" ;;
+    shot)  wav="$sys/camera-shutter.oga" ;;
+    ws)    wav="$sys/audio-volume-change.oga" ;;
+    voice) wav="$sys/message.oga" ;;
+    *)     wav="$sys/button-pressed.oga" ;;
+esac
+
+if [[ -f "$wav" ]]; then
+    pw-play --volume=0.35 "$wav" >/dev/null 2>&1 &
 fi
-echo "$now" > "$stamp_file"
-
-pack="soft"
-[[ -f "$HOME/.config/windose-sfx-pack" ]] && pack=$(cat "$HOME/.config/windose-sfx-pack")
-wav="$HOME/.local/share/windose-sfx/$pack/$ev.wav"
-[[ -f "$wav" ]] || wav="$HOME/.local/share/windose-sfx/soft/$ev.wav"
-
-pw-play "$wav" >/dev/null 2>&1 &

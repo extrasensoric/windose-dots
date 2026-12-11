@@ -31,7 +31,7 @@ PanelWindow {
 
     Component.onCompleted: {
         readTheme.running = true
-        Quickshell.execDetached(["pw-play", openSfx])
+        Quickshell.execDetached([home + "/.local/bin/windose-sfx", "open"])
         insertAnim.start()
     }
 
@@ -63,7 +63,7 @@ PanelWindow {
                 const next = Math.min(boot.msgs.length - 1, Math.floor(boot.prog * boot.msgs.length))
                 if (next !== boot.stepIdx) {
                     boot.stepIdx = next
-                    Quickshell.execDetached(["pw-play", boot.voiceSfx])
+                    Quickshell.execDetached([boot.home + "/.local/bin/windose-sfx", "voice"])
                 }
             } else {
                 stop()

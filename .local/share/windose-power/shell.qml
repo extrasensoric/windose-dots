@@ -196,7 +196,7 @@ PanelWindow {
                                 hoverEnabled: true
                                 enabled: win.stage === "PICK"
                                 cursorShape: Qt.PointingHandCursor
-                                onEntered: Quickshell.execDetached(["pw-play", win.hoverSfx])
+                                
                                 onClicked: win.choose(index)
                             }
                         }

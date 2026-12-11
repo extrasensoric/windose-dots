@@ -70,7 +70,7 @@ PanelWindow {
     }
 
     function nextStep() {
-        Quickshell.execDetached(["pw-play", hoverSfx])
+        Quickshell.execDetached([home + "/.local/bin/windose-sfx", "hover"])
         if (stepIdx + 1 < steps.length) {
             stepIdx += 1
             Quickshell.execDetached(["pw-play", voiceSfx])
@@ -223,7 +223,7 @@ PanelWindow {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onEntered: Quickshell.execDetached(["pw-play", tut.hoverSfx])
+                    
                     onClicked: tut.nextStep()
                 }
             }
