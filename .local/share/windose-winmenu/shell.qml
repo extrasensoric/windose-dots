@@ -55,11 +55,7 @@ PanelWindow {
 
     Component.onCompleted: { themeProc.running = true; searchBox.forceActiveFocus() }
 
-    // Клик мимо меню — закрывает «Пуск»
-    MouseArea {
-        anchors.fill: parent
-        onClicked: Qt.quit()
-    }
+
 
     // Компактное окно Пуск в левом нижнем углу прямо над панелью
     Rectangle {
