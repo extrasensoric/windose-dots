@@ -22,6 +22,12 @@ PanelWindow {
     // Шаги обучения с привязкой к координатам кнопок на баре (2560x1080)
     readonly property var steps: [
         {
+            intro: true,
+            cx: tut.width / 2, cy: tut.height / 2, r: 0,
+            title: "ПРИВЕТ! ДОБРО ПОЖАЛОВАТЬ В WINDOSE~",
+            desc: "На дискете оказалась я! Сейчас я проведу тебе небольшой тур по твоему новому рабочему столу и расскажу, за что тут отвечает каждая кнопочка. Готов? Жми далее~"
+        },
+        {
             cx: 61, cy: 19, r: 58,
             title: "КНОПКА [ ♥ WINDOSE ]",
             desc: "Это твое меню. Тут живет мини версия нашего ангела. Он добрый и показывает тебе когда тебе пишет К-Ангел. Если ты её разозлишь она тебе выключит меню. Я предупредил."
@@ -90,6 +96,8 @@ PanelWindow {
             c.fillStyle = "rgba(18, 8, 34, 0.62)"
             c.fillRect(0, 0, width, height)
 
+            if (tut.curStep.intro) return
+
             // Вырезаем пиксельный круг вокруг кнопки
             const cx = tut.curStep.cx
             const cy = tut.curStep.cy
@@ -124,8 +132,8 @@ PanelWindow {
     Item {
         id: cardBox
         width: 410; height: 196
-        x: Math.max(24, Math.min(tut.width - width - 24, tut.curStep.cx - width / 2))
-        y: tut.curStep.cy + tut.curStep.r + 22
+        x: tut.curStep.intro ? (tut.width - width) / 2 : Math.max(24, Math.min(tut.width - width - 24, tut.curStep.cx - width / 2))
+        y: tut.curStep.intro ? (tut.height - height) / 2 : (tut.curStep.cy + tut.curStep.r + 22)
 
         Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutQuad } }
         Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutQuad } }
