@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Жёсткая проверка: только пользователь ayanami и наличие локального ключа
+if [[ "$USER" != "ayanami" || ! -f "$HOME/.config/overdose-dev-key" ]]; then
+    echo "ACCESS DENIED"
+    exit 1
+fi
+
+repo="$HOME/overdose-os"
+[[ ! -d "$repo/.git" ]] && repo="$HOME/windose-dots"
+
+case "${1:-}" in
+    push)
+        cd "$repo"
+        mkdir -p "$repo/.local/bin" "$repo/.local/share" "$repo/.config/hypr"
+        cp -r "$HOME/.local/bin/windose-"* "$repo/.local/bin/" 2>/dev/null || true
+        for d in "$HOME/.local/share/windose-"*; do
+            [[ -d "$d" ]] && rm -rf "$repo/.local/share/$(basename "$d")" && cp -r "$d" "$repo/.local/share/"
+        done
+        cp -r "$HOME/.config/hypr/"* "$repo/.config/hypr/" 2>/dev/null || true
+        git add .
+        if git diff --cached --quiet; then
+            notify-send "ADMIN.EXE ♡" "Нет новых изменений для отправки"
+        else
+            msg="update(admin): sync changes $(date '+%Y-%m-%d %H:%M')"
+            git commit -m "$msg"
+            git push origin main
+            notify-send "ADMIN.EXE 🚀" "Изменения успешно залиты на GitHub!"
+        fi
+        ;;
+    release)
+        ver="${2:-v1.1}"
+        cd "$repo"
+        sed -i "s/over \/\/ DOSE v[0-9.]*/over \/\/ DOSE ${ver}/g" "$HOME/.local/share/windose-settings/shell.qml"
+        cp "$HOME/.local/share/windose-settings/shell.qml" "$repo/.local/share/windose-settings/"
+        git add .
+        git commit -m "release: over // DOSE ${ver}" || true
+        git tag -f -a "$ver" -m "over // DOSE ${ver}"
+        git push origin main
+        git push -f origin "$ver"
+        notify-send "ADMIN.EXE 🏷" "Релиз ${ver} опубликован на GitHub!"
+        ;;
+    restart)
+        case "${2:-all}" in
+            bar) pkill -9 -f '[w]indose-bar/shell.qml' || true; setsid -f qs -p ~/.local/share/windose-bar/shell.qml >/dev/null 2>&1 ;;
+            wall) pkill -9 -f '[w]indose-wallpaper/shell.qml' || true; setsid -f qs -p ~/.local/share/windose-wallpaper/shell.qml >/dev/null 2>&1 ;;
+            jine) pkill -9 -f '[w]indose-jine/shell.qml' || true; setsid -f qs -p ~/.local/share/windose-jine/shell.qml >/dev/null 2>&1 ;;
+            hypr) hyprctl reload >/dev/null 2>&1 ;;
+        esac
+        notify-send "ADMIN.EXE ⚡" "Компонент (${2:-all}) перезапущен"
+        ;;
+esac
