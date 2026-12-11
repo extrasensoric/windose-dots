@@ -4,15 +4,44 @@
 ev="${1:-click}"
 [[ "$ev" == "hover" ]] && exit 0
 
+pack="studio"
+[[ -f "$HOME/.config/windose-sfx-pack" ]] && pack=$(cat "$HOME/.config/windose-sfx-pack")
+
 sys="/usr/share/sounds/freedesktop/stereo"
-case "$ev" in
-    open)  wav="$sys/dialog-information.oga" ;;
-    shot)  wav="$sys/camera-shutter.oga" ;;
-    ws)    wav="$sys/audio-volume-change.oga" ;;
-    voice) wav="$sys/message.oga" ;;
-    *)     wav="$sys/button-pressed.oga" ;;
+old="$HOME/.local/share/ocr-overlay"
+
+case "$pack" in
+    minimal)
+        case "$ev" in
+            open) wav="$sys/button-pressed.oga" ;;
+            shot) wav="$sys/camera-shutter.oga" ;;
+            *)    exit 0 ;;
+        esac
+        vol="0.30"
+        ;;
+    retro)
+        case "$ev" in
+            open)  wav="$old/clip-open.wav" ;;
+            shot)  wav="$old/crack.wav" ;;
+            ws)    wav="$old/ws.wav" ;;
+            voice) wav="$old/voice.wav" ;;
+            *)     wav="$old/hover.wav" ;;
+        esac
+        vol="0.30"
+        ;;
+    *)
+        # studio (по умолчанию)
+        case "$ev" in
+            open)  wav="$sys/dialog-information.oga" ;;
+            shot)  wav="$sys/camera-shutter.oga" ;;
+            ws)    wav="$sys/audio-volume-change.oga" ;;
+            voice) wav="$sys/message.oga" ;;
+            *)     wav="$sys/button-pressed.oga" ;;
+        esac
+        vol="0.40"
+        ;;
 esac
 
 if [[ -f "$wav" ]]; then
-    pw-play --volume=0.35 "$wav" >/dev/null 2>&1 &
+    pw-play --volume="$vol" "$wav" >/dev/null 2>&1 &
 fi
