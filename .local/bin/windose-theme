@@ -11,6 +11,7 @@ if [[ "$mode" == "toggle" ]]; then
 fi
 
 echo "$mode" > "$state_file"
+sed -i "s|path = .*hyprlock.*|path = $HOME/Pictures/wallpapers/hyprlock-${mode}.png|" "$HOME/.config/hypr/hyprlock.conf" 2>/dev/null || true
 
 # 1. Палитра для Kitty + живая перезагрузка терминалов
 kitty_theme="$HOME/.config/kitty/windose-theme.conf"
