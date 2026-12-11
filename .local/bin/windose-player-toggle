@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+if pgrep -f '[w]indose-player/shell.qml' >/dev/null; then
+    date +%s%N > /tmp/windose-player-close
+    exit 0
+fi
+
+rm -f /tmp/windose-player-close /tmp/windose-player.pid
+setsid -f qs -p "$HOME/.local/share/windose-player/shell.qml" >/dev/null 2>&1

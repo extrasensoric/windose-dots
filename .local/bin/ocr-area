@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+shot=$(mktemp /tmp/ocr-shot-XXXXXX.png)
+crop=$(mktemp /tmp/ocr-crop-XXXXXX.png)
+trap 'rm -f "$shot" "$crop"' EXIT
+
+grim "$shot"
+
+picked=$(
+  OCR_SHOT="$shot" OCR_SFX="$HOME/.local/share/ocr-overlay/bzdyn.wav" \
+    qs -p ~/.local/share/ocr-overlay/shell.qml 2>&1 \
+    | sed -n 's/.*REGION:\([A-Z]\+:[0-9]\+,[0-9]\+ [0-9]\+x[0-9]\+\).*/\1/p' \
+    | tail -n1
+)
+
+[[ -n "$picked" ]] || exit 0
+
+mode=${picked%%:*}
+region=${picked#*:}
+
+grim -g "$region" -t png "$crop"
+
+if [[ "$mode" == "IMG" ]]; then
+  wl-copy --type image/png < "$crop"
+  notify-send -t 1800 "OCR.EXE" "скрин в буфере (${region#* })"
+  exit 0
+fi
+
+text=$(
+  tesseract "$crop" stdout -l eng+rus --psm 6 2>/dev/null \
+    | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}'
+)
+
+if [[ -z "${text//[[:space:]]/}" ]]; then
+  notify-send -t 1800 "OCR.EXE" "ничего не нашлось"
+  exit 0
+fi
+
+printf '%s' "$text" | wl-copy
+preview=$(printf '%s' "$text" | tr '\n' ' ' | sed -E 's/[[:space:]]+/ /g' | cut -c1-140)
+notify-send -t 2600 "OCR.EXE" "$preview"

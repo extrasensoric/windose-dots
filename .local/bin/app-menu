@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+lock="/tmp/windose-app-menu.lock"
+strikes_file="/tmp/windose-menu-strikes"
+exec 9>"$lock"
+
+if ! flock -n 9; then
+  n=0
+  [[ -f "$strikes_file" ]] && n=$(cat "$strikes_file" 2>/dev/null || echo 0)
+  n=$((n + 1))
+  if (( n >= 3 )); then
+    echo 0 > "$strikes_file"
+    pkill -x wofi || true
+    printf '%s:CLOSE\n' "$(date +%s%N)" > /tmp/windose-menu-busy
+  elif (( n == 2 )); then
+    echo "$n" > "$strikes_file"
+    printf '%s:WARN\n' "$(date +%s%N)" > /tmp/windose-menu-busy
+  else
+    echo "$n" > "$strikes_file"
+    printf '%s:BUSY\n' "$(date +%s%N)" > /tmp/windose-menu-busy
+  fi
+  exit 0
+fi
+
+echo 0 > "$strikes_file"
+trap 'echo 0 > "$strikes_file"' EXIT
+
+setsid -f pw-play "$HOME/.local/share/ocr-overlay/clip-open.wav" >/dev/null 2>&1
+
+wofi --show drun \
+  --prompt "RUN.EXE" \
+  --width 560 --height 380 \
+  --style "$HOME/.config/wofi/cliphist.css" || true

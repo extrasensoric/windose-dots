@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+setsid -f pw-play "$HOME/.local/share/ocr-overlay/clip-open.wav" >/dev/null 2>&1
+
+choice=$(
+  cliphist list | wofi --dmenu \
+    --prompt "CLIP.EXE" \
+    --width 620 --height 380 \
+    --style "$HOME/.config/wofi/cliphist.css"
+) || exit 0
+
+[[ -n "$choice" ]] || exit 0
+
+printf '%s\n' "$choice" | cliphist decode | wl-copy
+setsid -f pw-play "$HOME/.local/share/ocr-overlay/bzdyn.wav" >/dev/null 2>&1

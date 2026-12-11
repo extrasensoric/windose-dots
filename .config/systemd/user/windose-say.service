@@ -1,0 +1,6 @@
+[Unit]
+Description=WINDOSE JINE idle line
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/windose-say idle

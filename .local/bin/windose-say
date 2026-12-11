@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+kind="${1:-idle}"
+h=$((10#$(date +%H)))
+
+idle_morning=(
+  "утро.. ты уже проснулся или только делаешь вид?"
+  "как-то рано ты за экран.. водички бы сначала"
+  "слежу за тобой.. хихих~ плечи опусти"
+  "кофе ещё не было, а ты уже втыкаешь"
+)
+idle_day=(
+  "как-то долго сидишь.. может водички?"
+  "слежу за тобой.. хихих~ спинку ровнее..)"
+  "глаза от экрана оторви на секунду, я никуда не денусь"
+  "опять прилип к стулу.. потянись хоть чуть-чуть"
+  "тихо так.. я аж проверять пошла, живой ли ты"
+)
+idle_evening=(
+  "вечер уже.. как-то долго сидишь, может водички?"
+  "слежу за тобой.. хихих~ спинку ровнее..)"
+  "не горбись, я всё вижу.. почти"
+  "день почти кончился, а ты всё тут сидишь"
+)
+idle_night=(
+  "поздно уже.. хихих~ но я не выгоняю"
+  "ночью спина сама не выпрямится, знаешь ли.."
+  "водички попей, полуночник.. я присмотрю"
+  "глаза не режет ещё? ладно, я тоже не сплю"
+)
+unlock=(
+  "о, вернулся. я уж думала, ты выбрал улицу"
+  "с возвращением, триумф был недолгим"
+  "скучала ровно ноль секунд, не обольщайся"
+  "наконец-то, тишина уже бесила"
+)
+app_browser=(
+  "пошли искать ответ на то, что забудешь через минуту"
+  "только не говори, что это «на пять минут»"
+  "новая вкладка, старая ловушка"
+)
+app_term=(
+  "о, сейчас опять всё починим до поломки"
+  "серьёзное лицо включил, да?"
+  "консоль открыта — значит план Б не сработал"
+)
+app_game=(
+  "да, конечно, «одну катку»"
+  "работа официально проиграла"
+  "главное не делай вид, что это ради сюжета"
+)
+app_chat=(
+  "сейчас ответишь мысленно и закроешь"
+  "осторожно, там люди"
+  "интрига века: «ок» или стикер"
+)
+
+tips=(
+  "если не забыл, то я умею делать снимки твоего экрана~ ну.. не сама конечно..~"
+  "кстати, я помню всё, что ты копируешь.. Super+Shift+V, не благодари~"
+  "не тыкай в WINDOSE по сто раз, я правда нервничаю.."
+  "если надоест на меня смотреть — Super+L, только не надолго"
+  "устал думать? Super+X, и я сделаю вид, что мне всё равно"
+  "могу вытащить текст прямо с картинки.. да-да, я ещё и умная~"
+  "если окно уехало или залипло — Super+Shift+R быстрее, чем гадать"
+  "закрывай вкладки, к которым не возвращался со вчера. они не созреют"
+  "не тыкай наугад в конфиги, потом опять меня винить будешь.."
+  "я всё вижу в твоём буфере, так что веди себя прилично~"
+)
+
+pick() {
+  local key="$1"
+  shift
+  local items=("$@")
+  local n=${#items[@]}
+  local state="/tmp/windose-say-last-${key}"
+  local prev=-1
+  [[ -f "$state" ]] && prev=$(cat "$state" 2>/dev/null || echo -1)
+
+  local idx=$((RANDOM % n))
+  if (( n > 1 && idx == prev )); then
+    idx=$(((idx + 1 + RANDOM % (n - 1)) % n))
+  fi
+  printf '%s' "$idx" > "$state"
+  printf '%s' "${items[$idx]}"
+}
+
+case "$kind" in
+  unlock)
+    msg=$(pick unlock "${unlock[@]}")
+    mood="TSUN"
+    ;;
+  idle)
+    if (( h >= 6 && h < 12 )); then
+      msg=$(pick morning "${idle_morning[@]}")
+      mood="CALM"
+    elif (( h >= 12 && h < 18 )); then
+      msg=$(pick day "${idle_day[@]}")
+      mood="CALM"
+    elif (( h >= 18 && h < 23 )); then
+      msg=$(pick evening "${idle_evening[@]}")
+      mood="CALM"
+    else
+      msg=$(pick night "${idle_night[@]}")
+      mood="NIGHT"
+    fi
+    ;;
+  afk:1)
+    echo 1 > /tmp/windose-afk-stage
+    msg="ты ушел?"; mood="CALM"
+    ;;
+  afk:2)
+    echo 2 > /tmp/windose-afk-stage
+    msg="забыл про меня чтоли?"; mood="TSUN"
+    ;;
+  afk:3)
+    echo 3 > /tmp/windose-afk-stage
+    msg="отдыхаешь да? блин и ты меня еще замуж звал!"; mood="TSUN"
+    ;;
+  afk:back)
+    [[ -f /tmp/windose-afk-stage ]] || exit 0
+    stage=$(cat /tmp/windose-afk-stage 2>/dev/null || echo 1)
+    rm -f /tmp/windose-afk-stage
+    case "$stage" in
+      3) msg="явился.. про замуж я запомнила, не отмажешься"; mood="TSUN" ;;
+      2) msg="ну наконец-то, я уже думала всё"; mood="TSUN" ;;
+      *) msg="о, быстро ты"; mood="CALM" ;;
+    esac
+    ;;
+  tip)
+    [[ -f /tmp/windose-afk-stage ]] && exit 0
+    in_game && exit 0
+    (( RANDOM % 100 >= 70 )) && exit 0
+    msg=$(pick tip "${tips[@]}")
+    mood="CALM"
+    ;;
+  shot_wait)
+    touch /tmp/windose-shot-hesitated
+    msg="я почти увидела твой экран, выбери область и я узнаю какими делами ты занимаешься без меня..~"
+    mood="TSUN"
+    ;;
+  shot_good)
+    [[ -f /tmp/windose-shot-hesitated ]] || exit 0
+    rm -f /tmp/windose-shot-hesitated
+    msg="хороший мальчик~"
+    mood="CALM"
+    ;;
+  app:browser) msg=$(pick browser "${app_browser[@]}"); mood="CALM" ;;
+  app:term)    msg=$(pick term "${app_term[@]}");       mood="TSUN" ;;
+  app:game)    msg=$(pick game "${app_game[@]}");       mood="TSUN" ;;
+  app:chat)    msg=$(pick chat "${app_chat[@]}");       mood="CALM" ;;
+  *)           msg="$kind"; mood="CALM" ;;
+esac
+
+printf '%s:%s:%s\n' "$(date +%s%N)" "$mood" "$msg" > /tmp/windose-jine

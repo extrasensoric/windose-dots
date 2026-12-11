@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+sig="${HYPRLAND_INSTANCE_SIGNATURE:-$(ls -1t "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -n1)}"
+sock="$XDG_RUNTIME_DIR/hypr/$sig/.socket2.sock"
+cooldown=90
+chance=35
+last=0
+
+socat -U - "UNIX-CONNECT:$sock" | while IFS= read -r line; do
+  [[ "$line" == openwindow\>\>* ]] || continue
+  payload=${line#openwindow>>}
+  IFS=',' read -r _ _ cls _ <<< "$payload"
+  cls_lc=${cls,,}
+
+  case "$cls_lc" in
+    firefox*|chromium*|brave*|zen*)               tag="app:browser" ;;
+    kitty|foot|alacritty|wezterm)                 tag="app:term" ;;
+    steam_app_*|gamescope|cs2|dota2|*.exe)        tag="app:game" ;;
+    *telegram*|discord|vesktop|ayugram*)          tag="app:chat" ;;
+    *) continue ;;
+  esac
+
+  now=$(date +%s)
+  (( now - last < cooldown )) && continue
+  (( RANDOM % 100 >= chance )) && continue
+  last=$now
+  "$HOME/.local/bin/windose-say" "$tag"
+done

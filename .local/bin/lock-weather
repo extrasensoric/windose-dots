@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cache="/tmp/windose-lock-weather"
+if [[ -f "$cache" ]] && (( $(date +%s) - $(stat -c %Y "$cache") < 900 )); then
+  cat "$cache"
+  exit 0
+fi
+
+out=$(curl -fsS --max-time 3 'https://wttr.in' 2>/dev/null | tr -d '\r\n' || true)
+out=${out#+}
+
+if [[ "$out" =~ ^-?[0-9]+°C$ ]]; then
+  res="ощущается как ${out}"
+  printf '%s\n' "$res" | tee "$cache"
+elif [[ -f "$cache" ]]; then
+  cat "$cache"
+else
+  echo "ощущается как --°C"
+fi

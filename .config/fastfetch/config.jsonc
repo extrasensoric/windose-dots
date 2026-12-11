@@ -1,0 +1,31 @@
+{
+  "$schema": "https://github.com",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "padding": { "top": 1, "left": 1, "right": 3 },
+    "color": {
+      "1": "38;2;255;116;198",
+      "2": "38;2;179;136;255",
+      "3": "38;2;114;236;255"
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "38;2;179;136;255",
+      "title": "38;2;255;116;198"
+    }
+  },
+  "modules": [
+    { "type": "custom", "format": "{#38;2;179;136;255}[WINDOSE]{#} {#38;2;114;236;255}SYS.EXE{#}" },
+    "os",
+    "kernel",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "uptime"
+  ]
+}
