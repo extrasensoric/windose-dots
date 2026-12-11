@@ -11,21 +11,17 @@ BOLD='\033[1m'
 NC='\033[0m'
 
 clear
-echo -e "${PINK}${BOLD}"
-cat << 'BANNER'
-  ♡ -------------------------------------------------- ♡
-      _    _ _____ _   _ ______ _____ _____ _____ 
-
-     | |  | |_   _| \ | |  _  \  _  /  ___|  ___|
-     | |  | | | | |  \| | | | | | | \ `--.| |__  
-     | |/\| | | | | . ` | | | | | | |`--. \  __| 
-     \  /\  /_| |_| |\  | |/ /\ \_/ /\__/ / |___ 
-      \/  \/ \___/\_| \_/___/  \___/\____/\____/ 
-                                                 
-          KAngel // Ame Desktop Environment
-  ♡ -------------------------------------------------- ♡
-BANNER
-echo -e "${NC}"
+IMG_ICON="$REPO_DIR/.local/share/windose-jine/calm.png"
+if command -v kitty >/dev/null 2>&1 && [[ -n "${KITTY_WINDOW_ID:-}" ]] && [[ -f "$IMG_ICON" ]]; then
+    echo ""
+    kitty +kitten icat --align left --place 14x7@2x1 "$IMG_ICON" 2>/dev/null || true
+    printf "\033[1A\033[18C${PINK}${BOLD}♡ WINDOSE // KANGEL DESKTOP ♡${NC}\n"
+    printf "\033[18C${CYAN}NEEDY STREAMER OVERLOAD Rice (Arch / Gentoo)${NC}\n"
+    printf "\033[18C${PURP}────────────────────────────────────────────${NC}\n\n\n\n"
+else
+    echo -e "${PINK}${BOLD}  ♡ WINDOSE // KANGEL DESKTOP ♡${NC}"
+    echo -e "${CYAN}  NEEDY STREAMER OVERLOAD Rice (Arch / Gentoo)${NC}\n"
+fi
 
 step() { echo -e "${CYAN}[♡]${NC} ${BOLD}$1${NC}"; }
 warn() { echo -e "${PINK}[!]${NC} $1"; }
