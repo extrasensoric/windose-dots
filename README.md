@@ -1,5 +1,8 @@
-<p align="center"><img src="docs/readme/preview.png" alt="over // DOSE Desktop Preview"></p>
-
+<p align="center">
+  <img src="docs/readme/preview.png" alt="over // DOSE Desktop Preview">
+  <br><br>
+  <img src="docs/readme/preview-fetch.png" alt="over // DOSE Fastfetch & KAngel">
+</p>
 
 <div align="center">
 
