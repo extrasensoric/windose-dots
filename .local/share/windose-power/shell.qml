@@ -77,6 +77,12 @@ PanelWindow {
         stdout: StdioCollector { onStreamFinished: win.theme = text.trim() || "dark" }
     }
 
+        Timer {
+        id: unhoverTimer
+        interval: 260; repeat: false
+        onTriggered: { if (win.stage === "PICK") win.hoveredIdx = -1 }
+    }
+
     Component.onCompleted: { themeProc.running = true; focusScope.forceActiveFocus() }
 
     Timer {
@@ -258,11 +264,12 @@ MouseArea {
 id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
 onEntered: {
 if (win.stage === "PICK") {
+unhoverTimer.stop()
 win.hoveredIdx = index
 Quickshell.execDetached(["pw-play", win.hoverSfx])
 }
 }
-onExited: { if (win.hoveredIdx === index) win.hoveredIdx = -1 }
+onExited: { if (win.hoveredIdx === index) unhoverTimer.restart() }
 onClicked: win.choose(index)
 }
 }
