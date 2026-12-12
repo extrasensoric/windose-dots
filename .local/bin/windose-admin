@@ -96,6 +96,14 @@ case "${1:-}" in
     open-repo)
         setsid -f kitty --directory "$repo" >/dev/null 2>&1
         ;;
+    sec-check-inline)
+        key_local="$HOME/.config/overdose-dev-key"
+        in_git=$(git -C "$repo" ls-files 2>/dev/null | grep -c "overdose-dev-key" || true)
+        u_ok="FAIL"; [[ "$USER" == "ayanami" ]] && u_ok="OK"
+        k_ok="ОТСУТСТВУЕТ"; [[ -f "$key_local" ]] && k_ok="НАЙДЕН (OK)"
+        g_ok="НЕТ (БЕЗОПАСНО)"; [[ "$in_git" -gt 0 ]] && g_ok="ВНИМАНИЕ: В GIT!"
+        echo "👤 Юзер: ${USER} (${u_ok})  •  🔑 Ключ: ${k_ok}  •  📦 В Git: ${g_ok}"
+        ;;
     sec-check)
         setsid -f kitty --class "windose-sec-term" --title "DEV // SECURITY AUDIT" -o initial_window_width=580 -o initial_window_height=250 -e python3 -c '
 import os, subprocess

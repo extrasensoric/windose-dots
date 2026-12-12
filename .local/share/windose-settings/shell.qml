@@ -27,6 +27,7 @@ PanelWindow {
     property string adminGitInfo: "main • v1.3"
     property string radarLine1: "📥 Клонов (14д): — (уник: —)  •  👁 Просмотров: — (уник: —)"
     property string radarLine2: "⭐ Звёзды: загрузка...  •  🍴 Форки: загрузка..."
+    property string secAuditLine: "Нажми «🛡 Аудит защиты» выше, чтобы проверить приватность ключа доступа ♡"
     property bool widgetsOn: true
     property string maintScore: "100"
     property string maintFree: "—"
@@ -131,6 +132,17 @@ PanelWindow {
                     win.radarLine1 = "📥 Клонов (14д): " + a[0] + " (уник: " + a[1] + ")   •   👁 Просмотров: " + a[2] + " (уник: " + a[3] + ")"
                     win.radarLine2 = "⭐ Звёзды: " + a[4] + "   •   🍴 Форки: " + a[5]
                 }
+            }
+        }
+    }
+
+        Process {
+        id: adminSecProc
+        command: [win.home + "/.local/bin/windose-admin", "sec-check-inline"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let res = text.trim()
+                if (res) win.secAuditLine = res
             }
         }
     }
@@ -444,17 +456,17 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                 Column {
                     visible: win.activeTab === "admin" && win.isAdmin
                     opacity: visible ? 1.0 : 0.0; Behavior on opacity { NumberAnimation { duration: 150 } }
-                    anchors.fill: parent; spacing: 8
+                    anchors.fill: parent; spacing: 6
 
                     Item {
                         width: 634; height: 20
-                        Text { text: "👑 DEV // ADMIN — Панель создателя (ayanami)"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 14 } }
+                        Text { text: "👑 DEV // ADMIN (ayanami)"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 14 } }
                         Text { anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: win.adminGitInfo; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
                     }
 
                     // 1. Деплой на GitHub
                     Rectangle {
-                        width: 634; height: 60; color: win.bgCard; border.color: "#ffb84d"; border.width: 1
+                        width: 634; height: 54; color: win.bgCard; border.color: "#ffb84d"; border.width: 1
                         Column {
                             anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter } spacing: 2
                             Text { text: "🚀 Деплой всех локальных правок на GitHub"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
@@ -473,7 +485,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
 
                     // 2. Выпуск нового релиза + авто-GitHub Release
                     Rectangle {
-                        width: 634; height: 46; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        width: 634; height: 42; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: "🏷 Выпустить релиз (тег + GitHub Release):"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                         Row {
                             anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter } spacing: 8
@@ -494,7 +506,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
 
                     // 3. Быстрый рестарт модулей
                     Rectangle {
-                        width: 634; height: 58; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        width: 634; height: 54; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Column {
                             anchors { fill: parent; margins: 8 } spacing: 5
                             Text { text: "⚡ Быстрый рестарт живых модулей:"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
@@ -506,11 +518,22 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                                 Rectangle { width: 147; height: 24; color: win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "📊 Виджеты"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "restart", "widgets"]) } } }
                             }
                         }
+    
+                    // 6. Встроенный мини-терминал вывода аудита защиты
+                    Rectangle {
+                        width: 634; height: 46; color: "#120722"; border.color: "#72ecff"; border.width: 1
+                        Column {
+                            anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter } spacing: 2
+                            Text { text: "🛡 DEV // SECURITY AUDIT (вывод проверки):"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+                            Text { text: win.secAuditLine; color: "#a8ffcf"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                        }
                     }
+
+                }
 
                     // 4. Инструменты разработчика + Читы KAngel
                     Rectangle {
-                        width: 634; height: 86; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        width: 634; height: 80; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Column {
                             anchors { fill: parent; margins: 8 } spacing: 6
                             Text { text: "🛠 Инструменты разработчика и отладка KAngel:"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
@@ -518,7 +541,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
                                 spacing: 8
                                 Rectangle { width: 148; height: 24; color: win.bgSide; border.color: "#ffb84d"; border.width: 1; Text { anchors.centerIn: parent; text: "📁 ~/overdose-os"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "open-repo"]) } } }
 Rectangle { width: 148; height: 24; color: win.bgSide; border.color: "#ffb84d"; border.width: 1; Text { anchors.centerIn: parent; text: "📜 Логи QML"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "logs"]) } } }
-Rectangle { width: 152; height: 24; color: win.bgSide; border.color: "#72ecff"; border.width: 1; Text { anchors.centerIn: parent; text: "🛡 Аудит защиты"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "sec-check"]) } } }
+Rectangle { width: 152; height: 24; color: win.bgSide; border.color: "#72ecff"; border.width: 1; Text { anchors.centerIn: parent; text: "🛡 Аудит защиты"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); win.secAuditLine = "⏳ Проверяем ключ и индекс Git..."; adminSecProc.running = true } } }
 Rectangle { width: 146; height: 24; color: win.bgSide; border.color: "#ff5c8a"; border.width: 1; Text { anchors.centerIn: parent; text: "⏪ Undo коммит"; color: "#ff5c8a"; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); Quickshell.execDetached([win.home + "/.local/bin/windose-admin", "undo"]); adminStatProc.running = true } } }
 }
 Row {
@@ -657,7 +680,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 
                     // Изменение никнейма
                     Rectangle {
-                        width: 634; height: 58; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        width: 634; height: 54; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Text { x: 16; anchors.verticalCenter: parent.verticalCenter; text: "Отображаемый никнейм"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                         Row {
                             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter } spacing: 8
@@ -668,7 +691,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 
                     // Подпись под ником
                     Rectangle {
-                        width: 634; height: 58; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        width: 634; height: 54; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Text { x: 16; anchors.verticalCenter: parent.verticalCenter; text: "Подпись под ником"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                         Row {
                             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter } spacing: 8
