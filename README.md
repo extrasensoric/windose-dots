@@ -157,6 +157,42 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 <div align="right"><sub><a href="#inventory">↑ к списку кассет</a> · <a href="#tape-08">дальше: TAPE 08 ▶</a></sub></div>
 <p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
 
+<a id="tape-10"></a>
+<p align="center"><img src="docs/readme/tape-10.png" alt="TAPE 10"></p>
+
+<p align="center">
+  <img src="docs/readme/tape-10-preview-1.png" alt="over // DOSE Calendar & Mixer (Theme 1)">
+  <br><br>
+  <img src="docs/readme/tape-10-preview-2.png" alt="over // DOSE Calendar & Mixer (Theme 2)">
+</p>
+
+> **◉ НОВОЕ В `v2.0 K-Yo!(Beta)`:**
+> Нижняя панель стала полноценным центром управления с живой перекраской под активную тему (**KAngel Day** / **Ame Night** / **Dusk Pixel**):
+
+* **📅 Календарь праздников (клик по часам)**: вылетающий планировщик, где можно кликнуть на любой день, вписать название события и **подсветить дату ярким розовым цветом** со значком `♥`.
+* **🔊 Микшер звука (`ЛКМ` / `ПКМ` по `VOL`)**: левый клик открывает микшер громкости динамиков и микрофона с быстрым переключением аудиоустройств и мягким откликом; правый клик мгновенно включает `MUTE`.
+* **♫ Аудио-визуализатор `WAVE.EXE` (`Super + W`)**: 24-полосный неоновый эквалайзер над левым краем панели, реагирующий на воспроизведение треков.
+
+<sub><a href="#inventory">↑ к списку кассет</a> · дальше: <a href="#tape-11">TAPE 11 ▶</a></sub>
+
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
+
+<a id="tape-11"></a>
+<p align="center"><img src="docs/readme/tape-11.png" alt="TAPE 11"></p>
+
+<p align="center"><img src="docs/readme/tape-11-preview.png" alt="over // DOSE 8-Bit Widgets, Keys & Memo"></p>
+
+* **📊 Монолитные 8-битные виджеты рабочего стола**: блоки `clock.exe`, `PLAYER.EXE`, `VITALS.EXE` (CPU / RAM / RX 570) и `STORAGE.EXE` на слое рабочего стола с переключением в настройках.
+* **🧰 Плавающие мини-программы WINDOSE**:
+  * **Минималистичный «Пуск» (`Super + Space`)**: компактное меню запуска в левом нижнем углу с аватаркой, поиском и кнопками питания.
+  * **Интерактивная шпаргалка (`KEYS // HELP.EXE` — `Super + H`)**: мгновенный поиск по всем горячим клавишам системы.
+  * **Стикер-блокнот (`MEMO.EXE` — `Super + N`)** и **Аркадный кликер стримов (`CLICKER.EXE` — `Super + M`)**.
+* **👑 Панель создателя (`DEV // ADMIN`)**: встроенная в `SETTINGS.EXE` админ-панель с синхронизацией в GitHub, автопубликацией релизов, рестартом модулей, аудитом безопасности и **радаром скачиваний и просмотров репозитория**.
+
+<sub><a href="#inventory">↑ к списку кассет</a> · дальше: <a href="#tape-08">TAPE 08 ▶</a></sub>
+
+<p align="center"><img src="docs/readme/divider.png" alt="divider"></p>
+
 <a id="tape-08"></a>
 <p align="center"><img src="docs/readme/tape-08.png" alt="TAPE 08"></p>
 
