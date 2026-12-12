@@ -159,21 +159,16 @@ PanelWindow {
         }
     }
 
-        Process {
-        id: visCmdProc
-        command: ["sh", "-c", "[ -f /tmp/windose-settings-cmd ] && { cat /tmp/windose-settings-cmd; rm -f /tmp/windose-settings-cmd; }"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let cmd = text.trim()
-                if (cmd === "open") win.visible = true
-                else if (cmd === "close") win.visible = false
-                else if (cmd === "toggle") win.visible = !win.visible
-            }
+        FileView {
+        id: visWatcher
+        path: "/tmp/windose-settings-state"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            let v = text().trim()
+            if (v === "1") win.visible = true
+            else if (v === "0") win.visible = false; Quickshell.execDetached(["sh", "-c", "echo 0 > /tmp/windose-settings-state"])
         }
-    }
-    Timer {
-        interval: 90; running: true; repeat: true
-        onTriggered: { if (!visCmdProc.running) visCmdProc.running = true }
     }
 
     Component.onCompleted: { wStateProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
@@ -295,10 +290,10 @@ PanelWindow {
         }
     }
 
-    Shortcut { sequence: "Escape"; onActivated: win.visible = false }
+    Shortcut { sequence: "Escape"; onActivated: win.visible = false; Quickshell.execDetached(["sh", "-c", "echo 0 > /tmp/windose-settings-state"]) }
 
     Rectangle { anchors.fill: parent; color: "#0c0417"; opacity: 0.45 }
-    MouseArea { anchors.fill: parent; onClicked: win.visible = false }
+    MouseArea { anchors.fill: parent; onClicked: win.visible = false; Quickshell.execDetached(["sh", "-c", "echo 0 > /tmp/windose-settings-state"]) }
 
     // Главное окно WINDOSE OS - Настройки (900x600)
     Item {
@@ -335,7 +330,7 @@ PanelWindow {
                         text: "×"
                         color: closeMa.containsMouse ? "#ff3b8d" : win.textMain
                         font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 14 }
-                        MouseArea { id: closeMa; anchors.fill: parent; anchors.margins: -4; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.visible = false }
+                        MouseArea { id: closeMa; anchors.fill: parent; anchors.margins: -4; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.visible = false; Quickshell.execDetached(["sh", "-c", "echo 0 > /tmp/windose-settings-state"]) }
                     }
                 }
                 Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: win.borderCol }
@@ -1111,7 +1106,7 @@ MouseArea {
 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
 onClicked: {
 Quickshell.execDetached(["setsid", "-f", "qs", "-p", win.home + "/.local/share/windose-start/boot.qml"])
-win.visible = false
+win.visible = false; Quickshell.execDetached(["sh", "-c", "echo 0 > /tmp/windose-settings-state"])
 }
 }
 }

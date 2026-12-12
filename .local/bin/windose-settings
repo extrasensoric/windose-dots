@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 if ! pgrep -f "windose-settings/shell.qml" >/dev/null 2>&1; then
+    echo "1" > /tmp/windose-settings-state
     setsid -f qs -p "$HOME/.local/share/windose-settings/shell.qml" >/dev/null 2>&1
-    sleep 0.25
+    exit 0
 fi
-echo "toggle" > /tmp/windose-settings-cmd
+cur=$(cat /tmp/windose-settings-state 2>/dev/null || echo "0")
+if [[ "$cur" == "1" ]]; then
+    echo "0" > /tmp/windose-settings-state
+else
+    echo "1" > /tmp/windose-settings-state
+fi
