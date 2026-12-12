@@ -147,7 +147,19 @@ PanelWindow {
         }
     }
 
-    Component.onCompleted: { wStateProc.running = true; maintCheckProc.running = true; adminStatProc.running = true; adminRadarProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
+        Timer {
+        id: lazyBootTimer
+        interval: 450; repeat: false; running: true
+        onTriggered: { maintCheckProc.running = true }
+    }
+    onActiveTabChanged: {
+        if (activeTab === "admin") {
+            adminStatProc.running = true
+            adminRadarProc.running = true
+        }
+    }
+
+    Component.onCompleted: { wStateProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
 
     Process {
         id: readState
