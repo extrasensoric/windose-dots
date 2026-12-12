@@ -1,3 +1,4 @@
+hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-boot-lock")
 require("settings.variables")
 require("settings.appearance")
 require("settings.animations")

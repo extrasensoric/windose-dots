@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+FLAG="/tmp/windose-boot-locked"
+if [[ ! -f "$FLAG" ]]; then
+    touch "$FLAG"
+    exec hyprlock -c "$HOME/.config/hypr/hyprlock-boot.conf"
+fi
