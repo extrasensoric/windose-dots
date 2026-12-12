@@ -2,5 +2,7 @@
 FLAG="/tmp/windose-boot-locked"
 if [[ ! -f "$FLAG" ]]; then
     touch "$FLAG"
+    pgrep -f "windose-wallpaper/shell.qml" >/dev/null 2>&1 || setsid -f qs -p "$HOME/.local/share/windose-wallpaper/shell.qml" >/dev/null 2>&1
+    sleep 0.25
     exec hyprlock -c "$HOME/.config/hypr/hyprlock-boot.conf"
 fi
