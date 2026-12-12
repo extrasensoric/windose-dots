@@ -84,6 +84,8 @@ chmod +x install.sh
 
 <a id="tape-04"></a>
 <p align="center"><img src="docs/readme/tape-04.png" alt="TAPE 04"></p>
+<p align="center"><img src="docs/readme/tape-04-preview.png" alt="over // DOSE KAngel & JINE.EXE"></p>
+
 
 **◉ СЕЙЧАС:**  
 А это я. Сижу прямо над правым краем нижней панели в окружении блёсток `✦` и сердечек `♡`. Можешь схватить меня мышкой и потаскать по экрану (*«уиии~ полетели!»*), но через секунду я всё равно скажу *«но я хочу обратно! (＞﹏＜)»* и улечу домой.
@@ -111,6 +113,8 @@ chmod +x install.sh
 
 <a id="tape-06"></a>
 <p align="center"><img src="docs/readme/tape-06.png" alt="TAPE 06"></p>
+<p align="center"><img src="docs/readme/tape-06-preview.png" alt="over // DOSE Launcher & Start Menu"></p>
+
 
 * **`LAUNCHER.EXE` (`Super + R`)**: двухколоночный пиксельный лаунчер `What to open?` с живым поиском, иконками программ и карточкой предпросмотра справа.
 * **`PLAYER.EXE`**: выезжает над мини-плеером при клике на бегущую строку трека; при закрытии окно разламывается пополам с 8-бит звуком.
@@ -140,6 +144,8 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 
 <a id="tape-09"></a>
 <p align="center"><img src="docs/readme/tape-09.png" alt="TAPE 09"></p>
+<p align="center"><img src="docs/readme/tape-09-preview.png" alt="over // DOSE KAngel Tamagotchi"></p>
+
 
 **◉ СЕЙЧАС:**
 
@@ -164,8 +170,6 @@ sudo emerge --ask --noreplace gui-wm/hyprland gui-apps/hyprlock gui-apps/hypridl
 | **`Super + N`** | Пиксельный стикер-блокнот (`MEMO.EXE`) |
 | **`Super + M`** | Аркадный кликер стримов (`CLICKER.EXE`) |
 | **`Super + T`** | Открыть терминал (`kitty`) |
-| **`Super + W`** | Аудио-визуализатор на рабочий стол (`WAVE.EXE`) |
-| **`Super + H`** | Интерактивная шпаргалка по клавишам (`KEYS // HELP.EXE`) |
 | **`Super + R`** | Пиксельный лаунчер приложений (`LAUNCHER.EXE`) |
 | **`Super + E`** | Файловый менеджер |
 | **`Super + B`** | Браузер |
