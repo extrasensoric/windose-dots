@@ -345,19 +345,22 @@ Column {
 x: 12; y: 38; width: parent.width - 24; spacing: 12
 // Сообщение пользователя (справа)
 Rectangle {
-visible: win.showUserMsg
-anchors.right: parent.right
-width: Math.min(parent.width - 16, uTxt.implicitWidth + 20)
-height: uTxt.implicitHeight + 18
-color: win.wHeader; border.color: win.wCyan; border.width: 1
-Column {
-anchors { fill: parent; margins: 8 } spacing: 3
-Text { text: "👤 Ты (ayanami):"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-Text {
-id: uTxt; width: 256; wrapMode: Text.WordWrap
-text: win.userLine; color: "#ffffff"
-font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
-}
+    visible: win.showUserMsg
+    anchors.right: parent.right
+    width: parent.width - 24
+    height: uCol.implicitHeight + 16
+    color: win.wHeader; border.color: win.wCyan; border.width: 1
+
+    Column {
+        id: uCol
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 } spacing: 4
+        Text { text: "👤 Ты (ayanami):"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+        Text {
+            id: uTxt; width: parent.width; wrapMode: Text.WordWrap
+            text: win.userLine; color: "#ffffff"
+            font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+        }
+    }
 }
 }
 // Ответ KAngel (слева, печатается по буквам)
