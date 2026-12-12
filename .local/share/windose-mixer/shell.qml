@@ -73,12 +73,19 @@ PanelWindow {
         return clean.length > 34 ? clean.slice(0, 34) + "…" : clean
     }
 
+        Process {
+        id: liveThemePoll
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && mix.theme !== t) mix.theme = t } }
+    }
+    Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
+
     Component.onCompleted: statProc.running = true
 
     // Вылетает прямо над кнопкой VOL в правом нижнем углу
     Rectangle {
         id: card
-        x: Math.max(20, mix.width - width - 90)
+        x: Math.max(20, mix.width - width - 392)
         y: Math.max(40, mix.height - height - 46)
         width: 340
         height: 256 + (mix.sinks.length + mix.srcs.length) * 26

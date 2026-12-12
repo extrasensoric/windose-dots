@@ -96,6 +96,28 @@ case "${1:-}" in
     open-repo)
         setsid -f kitty --directory "$repo" >/dev/null 2>&1
         ;;
+    sec-check)
+        setsid -f kitty --class "windose-sec-term" --title "DEV // SECURITY AUDIT" -o initial_window_width=580 -o initial_window_height=250 -e python3 -c '
+import os, subprocess
+from pathlib import Path
+
+home = Path.home()
+repo = home / "overdose-os"
+key_local = home / ".config/overdose-dev-key"
+git_files = subprocess.check_output(["git", "-C", str(repo), "ls-files"], text=True).splitlines()
+in_git = any("overdose-dev-key" in f for f in git_files)
+
+print("==========================================")
+print("  🛡 DEV // ADMIN — ПРОВЕРКА ПРИВАТНОСТИ")
+print("==========================================\n")
+print("  1. Пользователь:       ", os.environ.get("USER"), "(OK)" if os.environ.get("USER") == "ayanami" else "(FAIL)")
+print("  2. Локальный ключ:     ", "НАЙДЕН (OK)" if key_local.exists() else "ОТСУТСТВУЕТ")
+print("  3. Утечка в Git-репо:  ", "НЕТ (БЕЗОПАСНО)" if not in_git else "ВНИМАНИЕ: В GIT!")
+print("  4. Статус доступа:     ", "ТОЛЬКО СОЗДАТЕЛЬ" if (key_local.exists() and not in_git) else "ПРОВЕРЬТЕ КЛЮЧ")
+print("\n==========================================")
+input("  Нажми Enter чтобы закрыть окно...")
+' >/dev/null 2>&1
+        ;;
     logs)
         setsid -f kitty -e sh -c 'tail -n 30 -f /tmp/windose-*.log 2>/dev/null || read -p "Логов пока нет..."' >/dev/null 2>&1
         ;;

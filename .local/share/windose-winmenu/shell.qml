@@ -53,6 +53,13 @@ PanelWindow {
         Qt.quit()
     }
 
+        Process {
+        id: liveThemePoll
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && start.theme !== t) start.theme = t } }
+    }
+    Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
+
     Component.onCompleted: { themeProc.running = true; searchBox.forceActiveFocus() }
 
 

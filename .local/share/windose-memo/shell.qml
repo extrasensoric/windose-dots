@@ -61,6 +61,13 @@ PanelWindow {
     }
 
     Timer { id: debounceSave; interval: 350; onTriggered: win.saveNow() }
+        Process {
+        id: liveThemePoll
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && win.theme !== t) win.theme = t } }
+    }
+    Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
+
     Component.onCompleted: { themeProc.running = true; loadProc.running = true; memoArea.forceActiveFocus() }
 
     Rectangle {

@@ -49,6 +49,13 @@ PanelWindow {
         }
     }
 
+        Process {
+        id: liveThemePoll
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && wave.theme !== t) wave.theme = t } }
+    }
+    Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
+
     Component.onCompleted: pollProc.running = true
 
     Rectangle {

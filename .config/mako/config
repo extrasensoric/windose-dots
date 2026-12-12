@@ -26,13 +26,13 @@ border-color=#ff74c6ff
 progress-color=over #4d2f7acc
 
 [urgency=high]
-border-color=#ff3e7fff
-background-color=#2b0c24f2
+border-color=#ff74c6ff
+background-color=#1a0c2ee6
 default-timeout=0
 
 [app-name="ADMIN.EXE 🚀"]
-border-color=#ffb84dff
-background-color=#24163bf2
+border-color=#ff74c6ff
+background-color=#1a0c2ee6
 
 [app-name="over // DOSE 🧹"]
-border-color=#72ecffff
+border-color=#ff74c6ff
