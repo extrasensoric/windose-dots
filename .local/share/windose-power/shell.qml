@@ -22,7 +22,11 @@ PanelWindow {
     property string stage: "PICK" // PICK | EXEC
     property bool showCracks: false
     property var pendingCmd: []
-    property string fullReply: "куда собираешься?.. выбери действие~"
+
+    property string userLine: ""
+    property string kangelLine: ""
+    property bool showUserMsg: false
+    property bool showKangelMsg: false
     property int typedCount: 0
     property real progressVal: 0.0
 
@@ -38,11 +42,41 @@ PanelWindow {
     readonly property color wSub:    isLight ? "#7a4499" : "#b896d4"
 
     readonly property var actions: [
-        { k: "1", icon: "🔒", t: "LOCK",      sub: "Блокировка", spr: "calm.png",  msg: "никуда не уходи, я присмотрю~",       cmd: [win.home + "/.local/bin/windose-lock"] },
-        { k: "2", icon: "🌙", t: "SLEEP",     sub: "Спящий режим", spr: "night.png", msg: "баиньки? ладно, я тоже подремлю~",   cmd: ["systemctl", "suspend"] },
-        { k: "3", icon: "🚪", t: "LOGOUT",    sub: "Выйти из сессии", spr: "calm.png", msg: "перезайдёшь и сразу ко мне, ладно?", cmd: ["hyprctl", "dispatch", "exit"] },
-        { k: "4", icon: "🔄", t: "REBOOT",    sub: "Перезагрузка", spr: "tsun.png",  msg: "сейчас всё перетряхнём и вернёмся!", cmd: ["systemctl", "reboot"] },
-        { k: "5", icon: "⏻",  t: "POWER OFF", sub: "Выключить ПК", spr: "tsun.png",  msg: "бросаешь меня?.. ну и ладно, пока~",  cmd: ["systemctl", "poweroff"] }
+        {
+            k: "1", icon: "🔒", t: "LOCK", sub: "Блокировка", spr: "calm.png",
+            hoverMsg: "отойдёшь на минутку? я покараулю экран~",
+            uMsg: "Отойду ненадолго, присмотри тут!",
+            kMsg: "хорошо-хорошо, никого не подпущу~ ♡",
+            cmd: [win.home + "/.local/bin/windose-lock"]
+        },
+        {
+            k: "2", icon: "🌙", t: "SLEEP", sub: "Спящий режим", spr: "night.png",
+            hoverMsg: "глазки слипаются? давай уложу систему~",
+            uMsg: "Пора немного подремать, уходим в сон.",
+            kMsg: "спокойных снов~ я буду ждать пробуждения!",
+            cmd: ["systemctl", "suspend"]
+        },
+        {
+            k: "3", icon: "🚪", t: "LOGOUT", sub: "Выйти из сессии", spr: "calm.png",
+            hoverMsg: "хочешь перезайти в профиль?",
+            uMsg: "Выйду из сессии на секунду.",
+            kMsg: "только не задерживайся, ладно? (＞﹏＜)",
+            cmd: ["hyprctl", "dispatch", "exit"]
+        },
+        {
+            k: "4", icon: "🔄", t: "REBOOT", sub: "Перезагрузка", spr: "tsun.png",
+            hoverMsg: "перетряхнём систему и освежим память?",
+            uMsg: "Сейчас всё сделаю и сразу вернусь!",
+            kMsg: "давай быстрее, я уже скучаю по стриму~!",
+            cmd: ["systemctl", "reboot"]
+        },
+        {
+            k: "5", icon: "⏻", t: "POWER OFF", sub: "Выключить ПК", spr: "tsun.png",
+            hoverMsg: "уже выключаешь меня?.. ну вот...",
+            uMsg: "На сегодня всё, выключаю компьютер.",
+            kMsg: "ну ладно... отдохни как следует, пока-пока~ ♡",
+            cmd: ["systemctl", "poweroff"]
+        }
     ]
 
     readonly property string activeSprite: {
@@ -51,50 +85,55 @@ PanelWindow {
         return "calm.png"
     }
 
-    readonly property string activeBubbleText: {
-        if (stage === "EXEC") return fullReply.slice(0, typedCount)
-        if (hoveredIdx >= 0) return actions[hoveredIdx].msg
+    readonly property string activeTopMsg: {
+        if (pickedIdx >= 0) return actions[pickedIdx].hoverMsg
+        if (hoveredIdx >= 0) return actions[hoveredIdx].hoverMsg
         return "куда собираешься?.. выбери действие~"
     }
 
     function choose(idx) {
         if (stage !== "PICK") return
+        unhoverTimer.stop()
         pickedIdx = idx
         pendingCmd = actions[idx].cmd
-        fullReply = actions[idx].msg
+        userLine = actions[idx].uMsg
+        kangelLine = actions[idx].kMsg
         typedCount = 0
         progressVal = 0.0
+        showUserMsg = true
+        showKangelMsg = false
         stage = "EXEC"
         showCracks = true
         Quickshell.execDetached(["pw-play", crackSfx])
-        typeTimer.restart()
-        progAnim.start()
+        replyDelayTimer.restart()
     }
 
-    Process {
-        id: themeProc
-        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
-        stdout: StdioCollector { onStreamFinished: win.theme = text.trim() || "dark" }
-    }
-
-        Timer {
+    Timer {
         id: unhoverTimer
         interval: 260; repeat: false
         onTriggered: { if (win.stage === "PICK") win.hoveredIdx = -1 }
     }
 
-    Component.onCompleted: { themeProc.running = true; focusScope.forceActiveFocus() }
+    Timer {
+        id: replyDelayTimer
+        interval: 650; repeat: false
+        onTriggered: {
+            win.showKangelMsg = true
+            typeTimer.restart()
+            progAnim.start()
+        }
+    }
 
     Timer {
         id: typeTimer
-        interval: 32; repeat: true
+        interval: 34; repeat: true
         onTriggered: {
-            if (win.typedCount >= win.fullReply.length) {
+            if (win.typedCount >= win.kangelLine.length) {
                 stop()
                 execDelay.restart()
                 return
             }
-            const ch = win.fullReply[win.typedCount]
+            const ch = win.kangelLine[win.typedCount]
             win.typedCount += 1
             if (ch !== " " && win.typedCount % 2 === 1) {
                 Quickshell.execDetached(["pw-play", win.voiceSfx])
@@ -105,18 +144,26 @@ PanelWindow {
     NumberAnimation {
         id: progAnim
         target: win; property: "progressVal"
-        from: 0.0; to: 1.0; duration: 1250
+        from: 0.0; to: 1.0; duration: 1550
         easing.type: Easing.InOutQuad
     }
 
     Timer {
         id: execDelay
-        interval: 420
+        interval: 550
         onTriggered: {
             Quickshell.execDetached(win.pendingCmd)
             Qt.quit()
         }
     }
+
+    Process {
+        id: themeProc
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: win.theme = text.trim() || "dark" }
+    }
+
+    Component.onCompleted: { themeProc.running = true; focusScope.forceActiveFocus() }
 
     FocusScope {
         id: focusScope
@@ -132,103 +179,91 @@ PanelWindow {
         }
     }
 
-    // Затемнение фона
     Rectangle { anchors.fill: parent; color: "#120624"; opacity: 0.68 }
     MouseArea {
         anchors.fill: parent
         onClicked: { if (win.stage === "PICK") Qt.quit() }
     }
 
-    // Главное окно EXIT // SHUTDOWN.EXE
-    Item {
-        id: modalBox
-        width: 500; height: 278
+    // Общий центрированный контейнер: EXIT.EXE слева + мини-чатик JINE справа при выборе
+    Row {
+        id: containerRow
         anchors.centerIn: parent
-        scale: 0.94; opacity: 0.0
-        Component.onCompleted: { scale = 1.0; opacity = 1.0 }
-        Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack } }
-        Behavior on opacity { NumberAnimation { duration: 140 } }
+        spacing: 12
 
-        // Глубокая пиксельная тень
-        Rectangle { x: 6; y: 6; width: parent.width; height: parent.height; color: "#090214"; opacity: 0.9 }
+        // 1. Главное окно EXIT.EXE
+        Item {
+            width: 500; height: 278
 
-        // Корпус окна WINDOSE
-        Rectangle {
-            anchors.fill: parent
-            color: win.wBg
-            border.color: win.wAccent; border.width: 2
-
-            // Светлые 3D-фаски Win95
-            Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.65 }
-            Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#ffffff"; opacity: 0.65 }
-
-            // Заголовок
+            Rectangle { x: 6; y: 6; width: parent.width; height: parent.height; color: "#090214"; opacity: 0.9 }
             Rectangle {
-                x: 4; y: 4; width: parent.width - 8; height: 26
-                color: win.stage === "EXEC" ? "#b8256b" : win.wHeader
-                Row {
-                    anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter } spacing: 8
-                    Text { text: win.stage === "EXEC" ? "⚠ SHUTDOWN.SYS // ВЫПОЛНЕНИЕ..." : "⏻ EXIT.EXE // Питание over // DOSE"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
-                }
+                anchors.fill: parent
+                color: win.wBg; border.color: win.wAccent; border.width: 2
+
+                Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#ffffff"; opacity: 0.65 }
+                Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#ffffff"; opacity: 0.65 }
+
                 Rectangle {
-                    visible: win.stage === "PICK"
-                    anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
-                    width: 48; height: 18; color: win.wBg; border.color: "#36124d"; border.width: 1
-                    Text { anchors.centerIn: parent; text: "[ESC]"; color: win.wAccent; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
-                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Qt.quit() }
-                }
-            }
-
-            // Верхний блок: Живой портрет KAngel + диалоговое облачко
-            Rectangle {
-                x: 12; y: 38; width: parent.width - 24; height: 92
-                color: win.wCard; border.color: win.wHeader; border.width: 2
-
-                // Рамка портрета KAngel
-                Rectangle {
-                    x: 8; y: 8; width: 76; height: 76
-                    color: win.wBg; border.color: win.wCyan; border.width: 2; clip: true
-                    Image {
-                        x: 2
-                        y: 2 + ((typeTimer.running && win.typedCount % 2 === 1) ? -3 : 0)
-                        width: parent.width - 4; height: parent.height - 4
-                        fillMode: Image.PreserveAspectCrop; smooth: true
-                        source: "file://" + win.home + "/.local/share/windose-jine/" + win.activeSprite
-                    }
-                }
-
-                // Облачко речи справа от портрета
-                Column {
-                    x: 96; y: 10; width: parent.width - 108; spacing: 5
-                    Row {
-                        spacing: 6
-                        Text { text: "🎀 KAngel:"; color: win.wAccent; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
-                        Text { text: win.stage === "EXEC" ? "[подтверждено]" : "[ожидание выбора]"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
-                    }
+                    x: 4; y: 4; width: parent.width - 8; height: 26
+                    color: win.stage === "EXEC" ? "#b8256b" : win.wHeader
                     Text {
-                        width: parent.width
-                        wrapMode: Text.WordWrap
-                        text: "«" + win.activeBubbleText + "»"
-                        color: win.wText
-                        lineHeight: 1.25
-                        font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 12 }
+                        anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
+                        text: win.stage === "EXEC" ? "⚠ SHUTDOWN.SYS // ПРОЩАНИЕ..." : "⏻ EXIT.EXE // Питание over // DOSE"
+                        color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
+                    }
+                    Rectangle {
+                        visible: win.stage === "PICK"
+                        anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
+                        width: 48; height: 18; color: win.wBg; border.color: "#36124d"; border.width: 1
+                        Text { anchors.centerIn: parent; text: "[ESC]"; color: win.wAccent; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Qt.quit() }
                     }
                 }
-            }
 
-            // Сетка 5 кнопок действий (3 сверху, 2 снизу по центру)
-            Grid {
-                x: 12; y: 140; columns: 3; spacing: 8
-                Repeater {
-                    model: win.actions
-                    delegate: Item {
-                        readonly property bool hov: (win.stage === "PICK") && ma.containsMouse
-                        readonly property bool chosen: (win.stage === "EXEC") && (win.pickedIdx === index)
-                        readonly property bool broken: (win.stage === "EXEC") && win.showCracks && (win.pickedIdx !== index)
-                        width: 153; height: 54
+                // Блок портрета и подсказки при наведении
+                Rectangle {
+                    x: 12; y: 38; width: parent.width - 24; height: 92
+                    color: win.wCard; border.color: win.wHeader; border.width: 2
 
-                        Rectangle {
-                            x: broken ? (index % 2 === 0 ? -2 : 2) : 0
+                    Rectangle {
+                        x: 8; y: 8; width: 76; height: 76
+                        color: win.wBg; border.color: win.wCyan; border.width: 2; clip: true
+                        Image {
+                            x: 2
+                            y: 2 + ((typeTimer.running && win.typedCount % 2 === 1) ? -3 : 0)
+                            width: parent.width - 4; height: parent.height - 4
+                            fillMode: Image.PreserveAspectCrop; smooth: true
+                            source: "file://" + win.home + "/.local/share/windose-jine/" + win.activeSprite
+                        }
+                    }
+
+                    Column {
+                        x: 96; y: 10; width: parent.width - 108; spacing: 5
+                        Row {
+                            spacing: 6
+                            Text { text: "🎀 KAngel:"; color: win.wAccent; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+Text { text: win.stage === "EXEC" ? "[в чате справа →]" : "[ожидание выбора]"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
+}
+Text {
+width: parent.width; wrapMode: Text.WordWrap
+text: "«" + win.activeTopMsg + "»"
+color: win.wText; lineHeight: 1.25
+font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 12 }
+}
+}
+}
+// 5 кнопок действий
+Grid {
+x: 12; y: 140; columns: 3; spacing: 8
+Repeater {
+model: win.actions
+delegate: Item {
+readonly property bool hov: (win.stage === "PICK") && ma.containsMouse
+readonly property bool chosen: (win.stage === "EXEC") && (win.pickedIdx === index)
+readonly property bool broken: (win.stage === "EXEC") && win.showCracks && (win.pickedIdx !== index)
+width: 153; height: 54
+Rectangle {
+x: broken ? (index % 2 === 0 ? -2 : 2) : 0
 y: hov ? -2 : (broken ? 3 : 0)
 width: parent.width; height: parent.height
 color: chosen ? win.wAccent : (hov ? win.wHeader : win.wCard)
@@ -245,7 +280,6 @@ Text { text: "[" + modelData.k + "] " + modelData.t; color: chosen ? "#140824" :
 Text { text: modelData.sub; color: chosen ? "#2c0d45" : (hov ? "#ffe8f6" : win.wSub); font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
 }
 }
-// Пиксельные трещины на невыбранных карточках
 Canvas {
 visible: broken
 anchors.fill: parent
@@ -253,7 +287,7 @@ onVisibleChanged: if (visible) requestPaint()
 onPaint: {
 const c = getContext("2d")
 c.clearRect(0, 0, width, height)
-const segs = [[18,0],[22,8],[16,18],[24,28],[18,40],[26,50],[110,0],[102,10],[112,22],[100,34],[108,46]]
+const segs = [[12,0],[16,8],[22,18],[18,30],[24,44],[110,0],[102,12],[112,24],[104,38]]
 for (let i = 0; i < segs.length; i++) {
 c.fillStyle = "#090214"; c.fillRect(segs[i][0], segs[i][1], 3, 3)
 c.fillStyle = "#ff5c8a"; c.fillRect(segs[i][0] + 2, segs[i][1] + 2, 2, 2)
@@ -276,7 +310,7 @@ onClicked: win.choose(index)
 }
 }
 }
-// Нижняя строка: подсказка клавиш или прогресс-бар выполнения
+// Прогресс-бар
 Rectangle {
 x: 12; y: parent.height - 20; width: parent.width - 24; height: 10
 color: win.wCard; border.color: win.wHeader; border.width: 1
@@ -284,6 +318,66 @@ Rectangle {
 x: 1; y: 1; height: parent.height - 2
 width: win.stage === "EXEC" ? Math.max(0, (parent.width - 2) * win.progressVal) : 0
 color: win.wAccent
+}
+}
+}
+}
+// 2. Выезжающий мини-чатик JINE справа при выборе действия
+Item {
+visible: win.stage === "EXEC"
+width: win.stage === "EXEC" ? 320 : 0
+height: 278
+Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+Rectangle { x: 6; y: 6; width: parent.width; height: parent.height; color: "#090214"; opacity: 0.9 }
+Rectangle {
+anchors.fill: parent
+color: win.wBg; border.color: win.wCyan; border.width: 2
+Rectangle {
+x: 2; y: 2; width: parent.width - 4; height: 26
+color: win.wHeader
+Text {
+anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
+text: "💬 JINE.EXE // Чат с KAngel"
+color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 }
+}
+}
+Column {
+x: 12; y: 38; width: parent.width - 24; spacing: 12
+// Сообщение пользователя (справа)
+Rectangle {
+visible: win.showUserMsg
+anchors.right: parent.right
+width: Math.min(parent.width - 16, uTxt.implicitWidth + 20)
+height: uTxt.implicitHeight + 18
+color: win.wHeader; border.color: win.wCyan; border.width: 1
+Column {
+anchors { fill: parent; margins: 8 } spacing: 3
+Text { text: "👤 Ты (ayanami):"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+Text {
+id: uTxt; width: 256; wrapMode: Text.WordWrap
+text: win.userLine; color: "#ffffff"
+font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
+}
+}
+}
+// Ответ KAngel (слева, печатается по буквам)
+Rectangle {
+visible: win.showKangelMsg
+anchors.left: parent.left
+width: parent.width - 12
+height: kTxt.implicitHeight + 24
+color: win.wCard; border.color: win.wAccent; border.width: 2
+Column {
+anchors { fill: parent; margins: 8 } spacing: 4
+Text { text: "🎀 KAngel:"; color: win.wAccent; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+Text {
+id: kTxt; width: parent.width - 16; wrapMode: Text.WordWrap
+text: win.kangelLine.slice(0, win.typedCount)
+color: win.wText
+font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
+}
+}
+}
 }
 }
 }
