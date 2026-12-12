@@ -159,6 +159,23 @@ PanelWindow {
         }
     }
 
+        Process {
+        id: visCmdProc
+        command: ["sh", "-c", "[ -f /tmp/windose-settings-cmd ] && { cat /tmp/windose-settings-cmd; rm -f /tmp/windose-settings-cmd; }"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let cmd = text.trim()
+                if (cmd === "open") win.visible = true
+                else if (cmd === "close") win.visible = false
+                else if (cmd === "toggle") win.visible = !win.visible
+            }
+        }
+    }
+    Timer {
+        interval: 90; running: true; repeat: true
+        onTriggered: { if (!visCmdProc.running) visCmdProc.running = true }
+    }
+
     Component.onCompleted: { wStateProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
 
     Process {
@@ -278,10 +295,10 @@ PanelWindow {
         }
     }
 
-    Shortcut { sequence: "Escape"; onActivated: Qt.quit() }
+    Shortcut { sequence: "Escape"; onActivated: win.visible = false }
 
     Rectangle { anchors.fill: parent; color: "#0c0417"; opacity: 0.45 }
-    MouseArea { anchors.fill: parent; onClicked: Qt.quit() }
+    MouseArea { anchors.fill: parent; onClicked: win.visible = false }
 
     // Главное окно WINDOSE OS - Настройки (900x600)
     Item {
@@ -318,7 +335,7 @@ PanelWindow {
                         text: "×"
                         color: closeMa.containsMouse ? "#ff3b8d" : win.textMain
                         font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 14 }
-                        MouseArea { id: closeMa; anchors.fill: parent; anchors.margins: -4; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Qt.quit() }
+                        MouseArea { id: closeMa; anchors.fill: parent; anchors.margins: -4; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.visible = false }
                     }
                 }
                 Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: win.borderCol }
@@ -1094,7 +1111,7 @@ MouseArea {
 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
 onClicked: {
 Quickshell.execDetached(["setsid", "-f", "qs", "-p", win.home + "/.local/share/windose-start/boot.qml"])
-Qt.quit()
+win.visible = false
 }
 }
 }
