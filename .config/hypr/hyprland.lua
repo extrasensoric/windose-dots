@@ -30,4 +30,3 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.local/bin/vol-step do
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(home .. "/.local/bin/vol-step mute"), { locked = true })
 hl.bind("SUPER + X", hl.dsp.exec_cmd(string.format('qs -p "%s/.local/share/windose-power/shell.qml"', os.getenv("HOME"))))
 hl.exec_cmd(os.getenv("HOME") .. "/.local/share/windose-widgets/shell.qml")
-hl.exec_cmd(os.getenv("HOME") .. "/.local/share/windose-settings/shell.qml")
