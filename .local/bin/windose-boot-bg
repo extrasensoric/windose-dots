@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+dir="$HOME/.local/share/windose-boot-anim"
+idx=$(( $(date +%s) % 4 ))
+echo "$dir/frame-${idx}.png"
