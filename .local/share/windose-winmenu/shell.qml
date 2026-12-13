@@ -1,4 +1,3 @@
-import "../windose-i18n.js" as I18n
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -18,7 +17,6 @@ PanelWindow {
 
     readonly property string home: Quickshell.env("HOME") || ""
     property string theme: "dark"
-    property string lang: "ru"
     property string query: ""
 
     readonly property bool isLight: theme === "light"
@@ -46,8 +44,8 @@ PanelWindow {
 
     Process {
         id: themeProc
-        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
-        stdout: StdioCollector { onStreamFinished: let sp = text.trim().split("|"); start.theme = sp[0] || "dark"; if (sp[1]) start.lang = sp[1] }
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: start.theme = text.trim() || "dark" }
     }
 
     function launch(cmdArr) {
@@ -57,7 +55,7 @@ PanelWindow {
 
         Process {
         id: liveThemePoll
-        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
         stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && start.theme !== t) start.theme = t } }
     }
     Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
@@ -99,7 +97,7 @@ PanelWindow {
             color: start.itemBg; border.color: start.acc2; border.width: 1
             Text {
                 anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
-                text: I18n.t(start.lang, "start_search", "🔍 Найти программу...")
+                text: "🔍 Найти программу..."
                 color: start.sub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 }
                 visible: searchBox.text === ""
             }
@@ -140,9 +138,9 @@ PanelWindow {
         Row {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10; bottomMargin: 8 }
             spacing: 6
-            Rectangle { width: 85; height: 24; color: start.itemBg; border.color: start.acc2; border.width: 1; Text { anchors.centerIn: parent; text: I18n.t(start.lang, "start_lock", "🔒 Блок"); color: start.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: start.launch(["hyprlock"]) } }
-            Rectangle { width: 85; height: 24; color: start.itemBg; border.color: "#ffb84d"; border.width: 1; Text { anchors.centerIn: parent; text: I18n.t(start.lang, "start_reboot", "🔄 Ребут"); color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: start.launch(["systemctl", "reboot"]) } }
-            Rectangle { width: 84; height: 24; color: "#ff5c8a"; border.color: "#ffffff"; border.width: 1; Text { anchors.centerIn: parent; text: I18n.t(start.lang, "start_off", "⏻ Выкл"); color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: start.launch(["systemctl", "poweroff"]) } }
+            Rectangle { width: 85; height: 24; color: start.itemBg; border.color: start.acc2; border.width: 1; Text { anchors.centerIn: parent; text: "🔒 Блок"; color: start.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: start.launch(["hyprlock"]) } }
+            Rectangle { width: 85; height: 24; color: start.itemBg; border.color: "#ffb84d"; border.width: 1; Text { anchors.centerIn: parent; text: "🔄 Ребут"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: start.launch(["systemctl", "reboot"]) } }
+            Rectangle { width: 84; height: 24; color: "#ff5c8a"; border.color: "#ffffff"; border.width: 1; Text { anchors.centerIn: parent; text: "⏻ Выкл"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: start.launch(["systemctl", "poweroff"]) } }
         }
     }
 }

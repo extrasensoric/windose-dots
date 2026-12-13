@@ -1,4 +1,3 @@
-hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-boot-lock")
 require("settings.variables")
 require("settings.appearance")
 require("settings.animations")
@@ -14,6 +13,7 @@ local home = os.getenv("HOME")
 hl.exec_cmd(string.format('qs -p "%s/.local/share/windose-osd/shell.qml"', home))
 
 hl.on("hyprland.start", function()
+  hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/windose-boot-lock")
   hl.exec_cmd("hyprsunset")
   hl.exec_cmd(string.format('qs -p "%s/.local/share/windose-bar/shell.qml"', home))
   hl.exec_cmd("qs -p " .. os.getenv("HOME") .. "/.local/share/windose-wallpaper/shell.qml")
