@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-set -euo pipefail
 lang=$("$HOME/.local/bin/windose-lang" get 2>/dev/null || echo en)
 repo="$HOME/overdose-os"
 [[ ! -d "$repo/.git" ]] && repo="$HOME/windose-dots"
@@ -10,10 +9,10 @@ case "${1:-check}" in
             if [[ "$lang" == "ru" ]]; then echo "ERR|Репозиторий не найден|—"; else echo "ERR|Repository not found|—"; fi
             exit 0
         fi
-        cd "$repo"
+        cd "$repo" || exit 1
         git fetch origin main --quiet 2>/dev/null || true
-        cur=$(git rev-parse --short HEAD 2>/dev/null || echo "v1.1")
-        tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v1.1")
+        cur=$(git rev-parse --short HEAD 2>/dev/null || echo "v2.0")
+        tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v2.0")
         last_msg=$(git log -1 --pretty=format:"%s" 2>/dev/null || echo "over // DOSE")
         changelog=$(git log -n 5 --pretty=format:"• %h — %s" 2>/dev/null | tr "\n" "~" || echo "")
         behind=$(git rev-list HEAD..origin/main --count 2>/dev/null || echo 0)
@@ -27,15 +26,43 @@ case "${1:-check}" in
         fi
         ;;
     run)
-        cd "$repo"
-        git pull --rebase origin main >/tmp/windose-update.log 2>&1
+        if [[ ! -d "$repo/.git" ]]; then
+            "$HOME/.local/bin/windose-say" TSUN "Репозиторий ~/overdose-os не найден!"
+            exit 1
+        fi
+        cd "$repo" || exit 1
+        # Прячем локальные незакоммиченные правки в stash перед pull, чтобы rebase никогда не падал!
+        stashed=0
+        if [[ -n "$(git status --porcelain 2>/dev/null)" ]]; then
+            git stash push -u -m "windose-auto-update" >/tmp/windose-update.log 2>&1 && stashed=1
+        fi
+        if ! git pull --rebase origin main >>/tmp/windose-update.log 2>&1; then
+            git rebase --abort >/dev/null 2>&1 || true
+            [[ "$stashed" -eq 1 ]] && git stash pop >/dev/null 2>&1 || true
+            err_line=$(tail -n 1 /tmp/windose-update.log)
+            if [[ "$lang" == "ru" ]]; then
+                "$HOME/.local/bin/windose-say" TSUN "Ошибка git pull: $err_line"
+            else
+                "$HOME/.local/bin/windose-say" TSUN "Git pull failed: $err_line"
+            fi
+            exit 1
+        fi
+        [[ "$stashed" -eq 1 ]] && git stash pop >/dev/null 2>&1 || true
+
         mkdir -p "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.config/hypr"
-        [[ -d "$repo/.local/bin" ]] && cp -r "$repo/.local/bin/"* "$HOME/.local/bin/" && chmod +x "$HOME/.local/bin/"*
+        [[ -d "$repo/.local/bin" ]] && cp -f "$repo/.local/bin/"* "$HOME/.local/bin/" && chmod +x "$HOME/.local/bin/"*
         for d in "$repo/.local/share/windose-"*; do
             [[ -d "$d" ]] && rm -rf "$HOME/.local/share/$(basename "$d")" && cp -r "$d" "$HOME/.local/share/"
         done
-        [[ -d "$repo/.config/hypr" ]] && cp -r "$repo/.config/hypr/"* "$HOME/.config/hypr/"
+        [[ -f "$repo/.local/share/windose-pet-panel.qml" ]] && cp -f "$repo/.local/share/windose-pet-panel.qml" "$HOME/.local/share/"
+        [[ -d "$repo/.config/hypr" ]] && cp -rf "$repo/.config/hypr/"* "$HOME/.config/hypr/"
         hyprctl reload >/dev/null 2>&1 || true
-        if [[ "$lang" == "ru" ]]; then notify-send "over // DOSE v1.0 ♡" "Система успешно обновлена!"; else notify-send "over // DOSE v1.0 ♡" "System updated successfully!"; fi
+
+        new_rev=$(git rev-parse --short HEAD 2>/dev/null || echo "latest")
+        if [[ "$lang" == "ru" ]]; then
+            "$HOME/.local/bin/windose-say" CALM "Система обновлена до ревизии $new_rev! ♡"
+        else
+            "$HOME/.local/bin/windose-say" CALM "System updated to revision $new_rev! ♡"
+        fi
         ;;
 esac
