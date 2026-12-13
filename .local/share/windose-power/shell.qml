@@ -17,6 +17,8 @@ PanelWindow {
     readonly property string voiceSfx: home + "/.local/share/ocr-overlay/voice.wav"
 
     property string theme: "dark"
+    property string lang: "ru"
+    readonly property bool isEn: lang === "en"
     property int hoveredIdx: -1
     property int pickedIdx: -1
     property string stage: "PICK" // PICK | EXEC
@@ -88,7 +90,7 @@ PanelWindow {
     readonly property string activeTopMsg: {
         if (pickedIdx >= 0) return actions[pickedIdx].hoverMsg
         if (hoveredIdx >= 0) return actions[hoveredIdx].hoverMsg
-        return "куда собираешься?.. выбери действие~"
+        return win.isEn ? "where are you going?.. pick an action~" : "куда собираешься?.. выбери действие~"
     }
 
     function choose(idx) {
@@ -159,8 +161,8 @@ PanelWindow {
 
     Process {
         id: themeProc
-        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
-        stdout: StdioCollector { onStreamFinished: win.theme = text.trim() || "dark" }
+        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
+        stdout: StdioCollector { onStreamFinished: let sp = text.trim().split("|"); win.theme = sp[0] || "dark"; if (sp[1]) win.lang = sp[1] }
     }
 
     Component.onCompleted: { themeProc.running = true; focusScope.forceActiveFocus() }
@@ -337,7 +339,7 @@ x: 2; y: 2; width: parent.width - 4; height: 26
 color: win.wHeader
 Text {
 anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
-text: "💬 JINE.EXE // Чат с KAngel"
+text: win.isEn ? "💬 JINE.EXE // Chat with KAngel" : "💬 JINE.EXE // Чат с KAngel"
 color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 }
 }
 }
@@ -352,7 +354,7 @@ height: uTxt.implicitHeight + 34
 color: win.wHeader; border.color: win.wCyan; border.width: 1
 Column {
 anchors { fill: parent; margins: 8 } spacing: 3
-Text { text: "👤 Ты (ayanami):"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
+Text { text: win.isEn ? "👤 You (ayanami):" : "👤 Ты (ayanami):"; color: win.wCyan; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 9 } }
 Text {
 id: uTxt; width: parent.width; wrapMode: Text.WordWrap
 text: win.userLine; color: "#ffffff"
