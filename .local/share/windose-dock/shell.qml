@@ -5,8 +5,8 @@ import QtQuick
 
 PanelWindow {
     id: dock
-    anchors { left: true; verticalCenter: true }
-    margins { left: 6 }
+    anchors { left: true; top: true }
+    margins { left: 6; top: Math.max(0, (screen.height - implicitHeight) / 2) }
     implicitWidth: 34
     implicitHeight: 196
     exclusionMode: ExclusionMode.Ignore

@@ -11,11 +11,20 @@ while true; do
 
     if [[ "$sugar" -le 20 ]]; then
         stamp=$(date +%s%3N)
-        lines=(
-            "я голодная! нажми Super+G и дай вкусняшку, иначе откушу кусок от RX 570~"
-            "сахар на нуле (＞﹏＜) покорми ангела прямо сейчас!"
-            "если не дашь тортик — я съем твою видеокарту! 🍰⚡"
-        )
+        lang=$("$HOME/.local/bin/windose-lang" get)
+        if [[ "$lang" == "en" ]]; then
+            lines=(
+                "i'm starving! press Super+G and feed me, or i'll bite a chunk out of the RX 570~"
+                "sugar is empty (＞﹏＜) feed your angel right now!"
+                "if you don't give me cake — i'll eat your graphics card! 🍰⚡"
+            )
+        else
+            lines=(
+                "я голодная! нажми Super+G и дай вкусняшку, иначе откушу кусок от RX 570~"
+                "сахар на нуле (＞﹏＜) покорми ангела прямо сейчас!"
+                "если не дашь тортик — я съем твою видеокарту! 🍰⚡"
+            )
+        fi
         msg="${lines[$((RANDOM % ${#lines[@]}))]}"
         printf '%s:TSUN:%s\n' "$stamp" "$msg" > /tmp/windose-jine
     fi

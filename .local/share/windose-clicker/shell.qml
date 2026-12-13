@@ -11,7 +11,6 @@ PanelWindow {
     mask: Region { item: gameCard }
     id: game
     visible: true
-    title: "OVERDOSE // CLICKER.EXE"
     implicitWidth: 360
     implicitHeight: 350
     color: "transparent"
@@ -24,6 +23,8 @@ PanelWindow {
     property int costGpu: 450
     property real popScale: 1.0
     property string theme: "dark"
+    property string lang: "ru"
+    readonly property bool isEn: lang === "en"
 
     readonly property bool isLight: theme === "light"
     readonly property color bg: isLight ? "#fff5fc" : "#180b2b"
@@ -51,6 +52,13 @@ PanelWindow {
             }
         }
     }
+
+    Process {
+        id: langPoll
+        command: ["sh", "-c", "cat ~/.config/windose-lang 2>/dev/null || echo ru"]
+        stdout: StdioCollector { onStreamFinished: { let l = text.trim(); if (l) game.lang = l } }
+    }
+    Timer { interval: 800; running: true; repeat: true; triggeredOnStart: true; onTriggered: { if (!langPoll.running) langPoll.running = true } }
 
     function saveState() {
         Quickshell.execDetached(["sh", "-c",
@@ -88,15 +96,12 @@ PanelWindow {
         // Шапка окна
         Rectangle {
             x: 4; y: 4; width: parent.width - 8; height: 24; color: game.hdr
-            Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: "🎮 OVERDOSE // CLICKER.EXE"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+            Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: game.isEn ? "🎮 CLICKER.EXE // STREAM CLICKER" : "🎮 OVERDOSE // CLICKER.EXE"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
             Rectangle {
                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                 width: 16; height: 16; color: "#ff5c8a"
                 Text { anchors.centerIn: parent; text: "×"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
-                MouseArea { id: gameCard
-        x: Math.max(40, (game.width - width) / 2)
-        y: Math.max(40, (game.height - height) / 2)
-        width: 360; height: 350; cursorShape: Qt.PointingHandCursor; onClicked: { game.saveState(); Qt.quit() } }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { game.saveState(); Qt.quit() } }
             }
         }
 
@@ -104,8 +109,8 @@ PanelWindow {
         Column {
             anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 38 }
             spacing: 2
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♡ " + Math.floor(game.subs) + " ФОЛЛОВЕРОВ"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 18 } }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "+" + game.perClick + " / клик   •   +" + game.perSec + " / сек"; color: game.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♡ " + Math.floor(game.subs) + (game.isEn ? " FOLLOWERS" : " ФОЛЛОВЕРОВ"); color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 18 } }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "+" + game.perClick + (game.isEn ? " / click   •   +" : " / клик   •   +") + game.perSec + (game.isEn ? " / sec" : " / сек"); color: game.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
         }
 
         // Главная кнопка стрима
@@ -113,12 +118,10 @@ PanelWindow {
             anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 96 }
             width: 250; height: 56; scale: game.popScale
             color: game.acc; border.color: "#ffffff"; border.width: 2
-            Text { anchors.centerIn: parent; text: "📹 ПРОВЕСТИ СТРИМ! ♡"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
+            Text { anchors.centerIn: parent; text: game.isEn ? "📹 GO LIVE! ♡" : "📹 ПРОВЕСТИ СТРИМ! ♡"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
             MouseArea {
-                id: gameCard
-        x: Math.max(40, (game.width - width) / 2)
-        y: Math.max(40, (game.height - height) / 2)
-        width: 360; height: 350; cursorShape: Qt.PointingHandCursor
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
                 onClicked: { clickPop.restart(); game.subs += game.perClick; game.saveState() }
             }
         }
@@ -130,32 +133,23 @@ PanelWindow {
 
             Rectangle {
                 width: parent.width; height: 48; color: game.card; border.color: game.subs >= game.costMic ? game.acc : "#4d2f7a"; border.width: 1
-                Text { x: 10; y: 7; text: "🎤 Студийный микрофон (+1/клик)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                Text { x: 10; y: 25; text: "Цена: " + game.costMic + " ♡"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { id: gameCard
-        x: Math.max(40, (game.width - width) / 2)
-        y: Math.max(40, (game.height - height) / 2)
-        width: 360; height: 350; enabled: game.subs >= game.costMic; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costMic; game.perClick += 1; game.costMic = Math.floor(game.costMic * 1.6); game.saveState() } }
+                Text { x: 10; y: 7; text: game.isEn ? "🎤 Studio Microphone (+1/click)" : "🎤 Студийный микрофон (+1/клик)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { x: 10; y: 25; text: (game.isEn ? "Price: " : "Цена: ") + game.costMic + " ♡"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                MouseArea { anchors.fill: parent; enabled: game.subs >= game.costMic; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costMic; game.perClick += 1; game.costMic = Math.floor(game.costMic * 1.6); game.saveState() } }
             }
 
             Rectangle {
                 width: parent.width; height: 48; color: game.card; border.color: game.subs >= game.costRing ? game.acc2 : "#4d2f7a"; border.width: 1
-                Text { x: 10; y: 7; text: "💡 Кольцевая лампа (+3/сек авто)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                Text { x: 10; y: 25; text: "Цена: " + game.costRing + " ♡"; color: game.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { id: gameCard
-        x: Math.max(40, (game.width - width) / 2)
-        y: Math.max(40, (game.height - height) / 2)
-        width: 360; height: 350; enabled: game.subs >= game.costRing; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costRing; game.perSec += 3; game.costRing = Math.floor(game.costRing * 1.7); game.saveState() } }
+                Text { x: 10; y: 7; text: game.isEn ? "💡 Ring Light (+3/sec auto)" : "💡 Кольцевая лампа (+3/сек авто)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { x: 10; y: 25; text: (game.isEn ? "Price: " : "Цена: ") + game.costRing + " ♡"; color: game.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                MouseArea { anchors.fill: parent; enabled: game.subs >= game.costRing; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costRing; game.perSec += 3; game.costRing = Math.floor(game.costRing * 1.7); game.saveState() } }
             }
 
             Rectangle {
                 width: parent.width; height: 48; color: game.card; border.color: game.subs >= game.costGpu ? game.acc : "#4d2f7a"; border.width: 1
-                Text { x: 10; y: 7; text: "⚡ Разгон RX 570 60FPS (+12/сек авто)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                Text { x: 10; y: 25; text: "Цена: " + game.costGpu + " ♡"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
-                MouseArea { id: gameCard
-        x: Math.max(40, (game.width - width) / 2)
-        y: Math.max(40, (game.height - height) / 2)
-        width: 360; height: 350; enabled: game.subs >= game.costGpu; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costGpu; game.perSec += 12; game.costGpu = Math.floor(game.costGpu * 1.8); game.saveState() } }
+                Text { x: 10; y: 7; text: game.isEn ? "⚡ RX 570 Overclock 60FPS (+12/sec auto)" : "⚡ Разгон RX 570 60FPS (+12/сек авто)"; color: game.txt; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { x: 10; y: 25; text: (game.isEn ? "Price: " : "Цена: ") + game.costGpu + " ♡"; color: game.acc; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                MouseArea { anchors.fill: parent; enabled: game.subs >= game.costGpu; cursorShape: Qt.PointingHandCursor; onClicked: { game.subs -= game.costGpu; game.perSec += 12; game.costGpu = Math.floor(game.costGpu * 1.8); game.saveState() } }
             }
         }
     }

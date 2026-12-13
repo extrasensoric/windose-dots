@@ -17,6 +17,8 @@ PanelWindow {
 
     readonly property string home: Quickshell.env("HOME") || ""
     property string theme: "dark"
+    property string lang: "ru"
+    readonly property bool isEn: lang === "en"
 
     property int viewYear: (new Date()).getFullYear()
     property int viewMonth: (new Date()).getMonth() // 0..11
@@ -43,7 +45,7 @@ PanelWindow {
     }
 
     function monthTitle(y, m) {
-        let names = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
+        let names = isEn ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] : ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
         return names[m] + " " + y
     }
 
@@ -85,12 +87,12 @@ PanelWindow {
 
     Process {
         id: loadProc
-        command: ["sh", "-c", "printf '%s\\n---\\n' \"$(cat ~/.config/windose-theme 2>/dev/null || echo dark)\"; [ -f ~/.config/overdose-calendar.json ] && cat ~/.config/overdose-calendar.json || echo '{\"2026-12-31\":\"Новый год ♡\",\"2026-01-01\":\"Новогодние каникулы ✨\"}'"]
+        command: ["sh", "-c", "echo \"$(cat ~/.config/windose-theme 2>/dev/null || echo dark)|$($HOME/.local/bin/windose-lang get)\"; echo '---'; [ -f ~/.config/overdose-calendar.json ] && cat ~/.config/overdose-calendar.json || echo '{\"2026-12-31\":\"Новый год ♡\",\"2026-01-01\":\"Новогодние каникулы ✨\"}'"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let idx = text.indexOf("\n---\n")
                 if (idx !== -1) {
-                    cal.theme = text.slice(0, idx).trim() || "dark"
+                    let headParts = text.slice(0, idx).trim().split("|"); cal.theme = headParts[0] || "dark"; if (headParts[1]) cal.lang = headParts[1]
                     try { cal.events = JSON.parse(text.slice(idx + 5).trim()) } catch (e) { cal.events = {} }
                     noteInp.text = cal.events[cal.selectedKey] || ""
                 }
@@ -100,8 +102,8 @@ PanelWindow {
 
         Process {
         id: liveThemePoll
-        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
-        stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && cal.theme !== t) cal.theme = t } }
+        command: ["sh", "-c", "echo \"$(cat ~/.config/windose-theme 2>/dev/null || echo dark)|$($HOME/.local/bin/windose-lang get)\""]
+        stdout: StdioCollector { onStreamFinished: { let sp = text.trim().split("|"); if (sp[0] && cal.theme !== sp[0]) cal.theme = sp[0]; if (sp[1]) cal.lang = sp[1] } }
     }
     Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
 
@@ -118,7 +120,7 @@ PanelWindow {
         // Шапка
         Rectangle {
             x: 2; y: 2; width: parent.width - 4; height: 24; color: cal.hdr
-            Text { anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter } text: "📅 CALENDAR // ПРАЗДНИКИ"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+            Text { anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter } text: cal.isEn ? "📅 CALENDAR // HOLIDAYS" : "📅 CALENDAR // ПРАЗДНИКИ"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
             Rectangle {
                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                 width: 16; height: 16; color: "#ff5c8a"
@@ -139,7 +141,7 @@ PanelWindow {
             Rectangle {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 width: 74; height: 22; color: cal.itemBg; border.color: cal.acc2; border.width: 1
-                Text { anchors.centerIn: parent; text: "Сегодня"; color: cal.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { anchors.centerIn: parent; text: cal.isEn ? "Today" : "Сегодня"; color: cal.acc2; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: cal.goToday() }
             }
         }
@@ -148,7 +150,7 @@ PanelWindow {
         Row {
             x: 12; y: 64; spacing: 4
             Repeater {
-                model: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+                model: cal.isEn ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
                 Rectangle {
                     width: 42; height: 20; color: "transparent"
                     Text { anchors.centerIn: parent; text: modelData; color: index >= 5 ? cal.acc : cal.sub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
@@ -203,7 +205,7 @@ PanelWindow {
 
             Text {
                 x: 10; y: 7
-                text: "🎀 Дата: " + cal.selectedKey + (cal.events[cal.selectedKey] ? "  (Праздник ♥)" : "  (Обычный день)")
+                text: (cal.isEn ? "🎀 Date: " : "🎀 Дата: ") + cal.selectedKey + (cal.events[cal.selectedKey] ? (cal.isEn ? "  (Holiday ♥)" : "  (Праздник ♥)") : (cal.isEn ? "  (Normal day)" : "  (Обычный день)"))
                 color: cal.events[cal.selectedKey] ? cal.acc : cal.acc2
                 font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 }
             }
@@ -213,7 +215,7 @@ x: 10; y: 27; width: parent.width - 20; height: 26
 color: cal.bg; border.color: cal.acc; border.width: 1
 Text {
 anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
-text: "Впиши название праздника или заметку..."
+text: cal.isEn ? "Type holiday name or note..." : "Впиши название праздника или заметку..."
 color: cal.sub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 }
 visible: noteInp.text === ""
 }
@@ -229,12 +231,12 @@ Row {
 x: 10; y: 59; spacing: 8
 Rectangle {
 width: 156; height: 24; color: cal.acc; border.color: "#ffffff"; border.width: 1
-Text { anchors.centerIn: parent; text: "♥ Пометить розовым"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+Text { anchors.centerIn: parent; text: cal.isEn ? "♥ Mark Pink" : "♥ Пометить розовым"; color: "#140824"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: cal.setHoliday(noteInp.text === "" ? "Праздник ♡" : noteInp.text) }
 }
 Rectangle {
 width: 136; height: 24; color: cal.bg; border.color: "#ff5c8a"; border.width: 1
-Text { anchors.centerIn: parent; text: "Убрать метку"; color: "#ff5c8a"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+Text { anchors.centerIn: parent; text: cal.isEn ? "Clear Mark" : "Убрать метку"; color: "#ff5c8a"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { noteInp.text = ""; cal.setHoliday("") } }
 }
 }

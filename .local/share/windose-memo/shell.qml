@@ -17,6 +17,8 @@ PanelWindow {
     mask: Region { item: card }
 
     property string theme: "dark"
+    property string lang: "ru"
+    readonly property bool isEn: lang === "en"
     property string saveStatus: "Автосохранение ♡"
     property bool loaded: false
 
@@ -33,8 +35,8 @@ PanelWindow {
 
     Process {
         id: themeProc
-        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
-        stdout: StdioCollector { onStreamFinished: win.theme = text.trim() || "dark" }
+        command: ["sh", "-c", "echo \"$(cat ~/.config/windose-theme 2>/dev/null || echo dark)|$($HOME/.local/bin/windose-lang get)\""]
+        stdout: StdioCollector { onStreamFinished: { let sp = text.trim().split("|"); win.theme = sp[0] || "dark"; if (sp[1]) win.lang = sp[1] } }
     }
 
     Process {
@@ -63,8 +65,8 @@ PanelWindow {
     Timer { id: debounceSave; interval: 350; onTriggered: win.saveNow() }
         Process {
         id: liveThemePoll
-        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
-        stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && win.theme !== t) win.theme = t } }
+        command: ["sh", "-c", "echo \"$(cat ~/.config/windose-theme 2>/dev/null || echo dark)|$($HOME/.local/bin/windose-lang get)\""]
+        stdout: StdioCollector { onStreamFinished: { let sp = text.trim().split("|"); if (sp[0] && win.theme !== sp[0]) win.theme = sp[0]; if (sp[1]) win.lang = sp[1] } }
     }
     Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
 
@@ -138,7 +140,7 @@ PanelWindow {
                 }
                 Rectangle {
                     width: 74; height: 22; color: win.wCard; border.color: win.wBorder; border.width: 1
-                    Text { anchors.centerIn: parent; text: "Очистить"; color: win.wSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
+                    Text { anchors.centerIn: parent; text: (win.isEn ? "Clear" : "Очистить"); color: win.wSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 10 } }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { memoArea.text = ""; win.saveNow() } }
                 }
             }

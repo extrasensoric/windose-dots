@@ -23,18 +23,23 @@ PanelWindow {
 
     Process {
         id: statProc
-        command: ["sh", "-c", "printf '%s\n' "$($HOME/.local/bin/windose-lang get)"; cat ~/.config/windose-pet.state 2>/dev/null || printf 'love=80\nstress=20\nsugar=65\nmood=CALM\n'"]
+        command: ["sh", "-c", "printf '%s\n' \"$($HOME/.local/bin/windose-lang get)\"; cat \"$HOME/.config/overdose-pet.state\" 2>/dev/null || printf '80|20|65\n'"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let lines = text.trim().split("\n")
                 if (lines.length > 0) pet.lang = lines[0].trim() || "ru"
-                for (let i = 1; i < lines.length; i++) {
-                    let kv = lines[i].split("=")
-                    if (kv[0] === "love") pet.love = parseInt(kv[1]) || 80
-                    if (kv[0] === "stress") pet.stress = parseInt(kv[1]) || 20
-                    if (kv[0] === "sugar") pet.sugar = parseInt(kv[1]) || 65
-                    if (kv[0] === "mood") pet.mood = kv[1] || "CALM"
+                if (lines.length > 1) {
+                    let p = lines[1].split("|")
+                    if (p.length >= 3) {
+                        pet.love = parseInt(p[0])
+                        pet.stress = parseInt(p[1])
+                        pet.sugar = parseInt(p[2])
+                    }
                 }
+                if (isNaN(pet.love)) pet.love = 80
+                if (isNaN(pet.stress)) pet.stress = 20
+                if (isNaN(pet.sugar)) pet.sugar = 65
+                pet.mood = (pet.stress >= 75 || pet.sugar <= 15) ? "TSUN" : "CALM"
             }
         }
     }
@@ -44,10 +49,17 @@ PanelWindow {
         stress = Math.max(0, Math.min(100, stress + ds))
         sugar = Math.max(0, Math.min(100, sugar + dsu))
         mood = (stress >= 75 || sugar <= 15) ? "TSUN" : m
-        let payload = `love=${love}\nstress=${stress}\nsugar=${sugar}\nmood=${mood}\n`
-        Quickshell.execDetached(["sh", "-c", "printf '%b' "$1" > ~/.config/windose-pet.state", "sh", payload])
+        let payload = love + "|" + stress + "|" + sugar + "\n"
+        Quickshell.execDetached(["sh", "-c", "printf '%b' \"$1\" > ~/.config/overdose-pet.state", "sh", payload])
         Quickshell.execDetached([home + "/.local/bin/windose-say", mood, isEn ? enMsg : ruMsg])
     }
+
+    Process {
+        id: langPoll
+        command: ["sh", "-c", "cat ~/.config/windose-lang 2>/dev/null || echo ru"]
+        stdout: StdioCollector { onStreamFinished: { let l = text.trim(); if (l) pet.lang = l } }
+    }
+    Timer { interval: 800; running: true; repeat: true; triggeredOnStart: true; onTriggered: { if (!langPoll.running) langPoll.running = true } }
 
     Component.onCompleted: statProc.running = true
 
