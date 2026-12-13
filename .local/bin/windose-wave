@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-if pgrep -f "windose-wave/shell.qml" >/dev/null 2>&1; then
+if pgrep -f "quickshell.*windose-wave/shell.qml" >/dev/null 2>&1 || pgrep -f "qs -p .*windose-wave/shell.qml" >/dev/null 2>&1; then
     pkill -9 -f "windose-wave/shell.qml"
     exit 0
 fi
