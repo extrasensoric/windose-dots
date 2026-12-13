@@ -24,6 +24,8 @@ PanelWindow {
     property int costGpu: 450
     property real popScale: 1.0
     property string theme: "dark"
+    property string lang: "ru"
+    readonly property bool isEn: lang === "en"
 
     readonly property bool isLight: theme === "light"
     readonly property color bg: isLight ? "#fff5fc" : "#180b2b"
@@ -35,7 +37,7 @@ PanelWindow {
 
     Process {
         id: loadProc
-        command: ["sh", "-c", "printf '%s|%s\n' \"$(cat ~/.config/windose-theme 2>/dev/null || echo dark)\" \"$(cat ~/.config/overdose-clicker.state 2>/dev/null || echo '0|1|0|25|100|450')\""]
+        command: ["sh", "-c", "printf '%s|%s\n' \"$(printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)")\" \"$(cat ~/.config/overdose-clicker.state 2>/dev/null || echo '0|1|0|25|100|450')\""]
         stdout: StdioCollector {
             onStreamFinished: {
                 let a = text.trim().split("|")
