@@ -13,6 +13,7 @@ PanelWindow {
 
     readonly property string home: Quickshell.env("HOME") || ""
 
+    property string uiLang: "ru"
     property string currentTheme: "dark"
     property string activeTab: "profile"
     property string userName: "ayanami"
@@ -694,7 +695,6 @@ Text { text: "Персонализация"; color: win.textSub; font { family: 
 Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: "Цвета и темы"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 }
-                    // Переключатель языка интерфейса (RU / EN)
                     Rectangle {
                         width: 634; height: 50; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Row {
