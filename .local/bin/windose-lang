@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+cfg="$HOME/.config/windose-lang"
+case "${1:-get}" in
+    set)
+        echo "${2:-en}" > "$cfg"
+        ;;
+    get|*)
+        if [[ -f "$cfg" ]]; then
+            cat "$cfg"
+        elif [[ "${LANG:-}" == ru* ]]; then
+            echo "ru"
+        else
+            echo "en"
+        fi
+        ;;
+esac

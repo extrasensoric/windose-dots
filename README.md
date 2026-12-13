@@ -1,3 +1,5 @@
+<p align="center">🇷🇺 <b>Русский README</b> &nbsp;|&nbsp; <a href="README.en.md">🇺🇸 <b>English README</b></a></p>
+
 <p align="center">
   <img src="docs/readme/preview.png" alt="over // DOSE Desktop Preview">
   <br><br>

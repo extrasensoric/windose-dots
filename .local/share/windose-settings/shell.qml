@@ -136,7 +136,8 @@ PanelWindow {
     }
 
     onActiveTabChanged: { if (activeTab === "admin") { adminStatProc.running = true; adminRadarProc.running = true } }
-    Component.onCompleted: { wStateProc.running = true; maintCheckProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
+    Process { id: langGetProc; command: [win.home + "/.local/bin/windose-lang", "get"]; stdout: StdioCollector { onStreamFinished: win.uiLang = text.trim() || "ru" } }
+    Component.onCompleted: { langGetProc.running = true;  wStateProc.running = true; maintCheckProc.running = true;  readState.running = true; checkUpdProc.running = true; adminCheckProc.running = true }
 
     Process {
         id: readState
@@ -449,7 +450,7 @@ x: 246; y: 46; width: parent.width - 264; height: parent.height - 62
 
                     Item {
                         width: 634; height: 20
-                        Text { text: "👑 DEV // ADMIN — Панель создателя (ayanami)"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 14 } }
+                        Text { text: "👑 DEV // ADMIN (ayanami)"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 14 } }
                         Text { anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: win.adminGitInfo; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
                     }
 
