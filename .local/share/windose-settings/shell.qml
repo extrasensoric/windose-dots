@@ -694,6 +694,25 @@ Text { text: "Персонализация"; color: win.textSub; font { family: 
 Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: "Цвета и темы"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 }
+                    // Переключатель языка интерфейса (RU / EN)
+                    Rectangle {
+                        width: 634; height: 50; color: win.bgCard; border.color: win.borderCol; border.width: 1
+                        Row {
+                            anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
+                            Text { text: "🌐 Язык интерфейса / Language:"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }; anchors.verticalCenter: parent.verticalCenter }
+                            Rectangle {
+                                width: 118; height: 26; color: win.uiLang === "ru" ? win.accentColor : win.bgSide; border.color: win.accentColor; border.width: 1
+                                Text { anchors.centerIn: parent; text: "🇷🇺 Русский"; color: win.uiLang === "ru" ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); win.uiLang = "ru"; Quickshell.execDetached([win.home + "/.local/bin/windose-lang", "set", "ru"]) } }
+                            }
+                            Rectangle {
+                                width: 118; height: 26; color: win.uiLang === "en" ? win.accentColor : win.bgSide; border.color: win.accentColor; border.width: 1
+                                Text { anchors.centerIn: parent; text: "🇺🇸 English"; color: win.uiLang === "en" ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.playClick(); win.uiLang = "en"; Quickshell.execDetached([win.home + "/.local/bin/windose-lang", "set", "en"]) } }
+                            }
+                        }
+                    }
+
 Row {
 spacing: 14
 // KANGEL DAY
