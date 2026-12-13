@@ -286,7 +286,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "over // DOSE v2.0 K-Yo!(Beta) + (win.isEn ? " — Control Center" : " — Центр управления"); color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v2.0 K-Yo!(Beta)" + (win.isEn ? " — Control Center" : " — Центр управления"); color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
