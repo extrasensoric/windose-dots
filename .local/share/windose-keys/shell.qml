@@ -16,8 +16,6 @@ PanelWindow {
     mask: Region { item: card }
 
     property string theme: "dark"
-    property string lang: "ru"
-    readonly property bool isEn: lang === "en"
     property string query: ""
 
     readonly property bool isLight: theme === "light"
@@ -32,13 +30,13 @@ PanelWindow {
     readonly property color sub: isLight ? "#7a4499" : "#b896d4"
 
     readonly property var shortcuts: [
-        { key: "Super + Space", desc: (win.isEn ? "Minimalist Start Menu (WINDOSE // START)" : "Минималистичный Пуск (WINDOSE // START)"), cat: "Система" },
-        { key: "Super + W", desc: (win.isEn ? "Desktop Audio Visualizer (WAVE.EXE)" : "Аудио-визуализатор (WAVE.EXE)"), cat: "over // DOSE" },
-        { key: "ЛКМ по VOL", desc: (win.isEn ? "Speaker & Mic Mixer (MIXER.EXE)" : "Микшер динамиков и микрофона (MIXER.EXE)"), cat: "Панель" },
-        { key: "ПКМ по VOL", desc: (win.isEn ? "Quick Audio Mute / Unmute" : "Быстрый Mute / Unmute звука"), cat: "Панель" },
-        { key: "Клик по часам", desc: (win.isEn ? "Holiday Planner Calendar" : "Календарь с розовыми праздниками"), cat: "Панель" },
-        { key: "Super + T", desc: (win.isEn ? "Open Terminal (kitty)" : "Открыть терминал (kitty)"), cat: "Система" },
-        { key: "Win (одиночное нажатие)", desc: (win.isEn ? "Minimalist Start Menu (WINDOSE // START)" : "Минималистичный Пуск (WINDOSE // START)"), cat: "Система" },
+        { key: "Super + Space", desc: "Минималистичный Пуск (WINDOSE // START)", cat: "Система" },
+        { key: "Super + W", desc: "Аудио-визуализатор (WAVE.EXE)", cat: "over // DOSE" },
+        { key: "ЛКМ по VOL", desc: "Микшер динамиков и микрофона (MIXER.EXE)", cat: "Панель" },
+        { key: "ПКМ по VOL", desc: "Быстрый Mute / Unmute звука", cat: "Панель" },
+        { key: "Клик по часам", desc: "Календарь с розовыми праздниками", cat: "Панель" },
+        { key: "Super + T", desc: "Открыть терминал (kitty)", cat: "Система" },
+        { key: "Win (одиночное нажатие)", desc: "Минималистичный Пуск (WINDOSE // START)", cat: "Система" },
         { key: "Super + R", desc: "Полный лаунчер приложений (LAUNCHER.EXE)", cat: "Система" },
         { key: "Super + E", desc: "Файловый менеджер (Thunar)", cat: "Система" },
         { key: "Super + B", desc: "Браузер (Firefox)", cat: "Система" },
@@ -47,27 +45,27 @@ PanelWindow {
         { key: "Super + N", desc: "Пиксельный блокнот (MEMO.EXE)", cat: "over // DOSE" },
         { key: "Super + M", desc: "Аркадный кликер (CLICKER.EXE)", cat: "over // DOSE" },
         { key: "Super + Shift + S", desc: "Скриншот области + OCR текста", cat: "Утилиты" },
-        { key: "Super + Shift + V", desc: (win.isEn ? "Clipboard History (cliphist)" : "История буфера обмена (cliphist)"), cat: "Утилиты" },
+        { key: "Super + Shift + V", desc: "История буфера обмена (cliphist)", cat: "Утилиты" },
         { key: "Ctrl + Shift + Esc", desc: "Диспетчер задач (TASKMGR.EXE)", cat: "Утилиты" },
-        { key: "Super + Q", desc: (win.isEn ? "Close Active Window" : "Закрыть активное окно"), cat: "Окна" },
-        { key: "Super + F", desc: (win.isEn ? "Toggle Fullscreen" : "Полноэкранный режим"), cat: "Окна" },
+        { key: "Super + Q", desc: "Закрыть активное окно", cat: "Окна" },
+        { key: "Super + F", desc: "Полноэкранный режим", cat: "Окна" },
         { key: "Super + V", desc: "Плавающий режим окна (Float)", cat: "Окна" },
         { key: "Super + 1..5", desc: "Переключение рабочих столов", cat: "Окна" },
-        { key: "Super + L", desc: (win.isEn ? "Lock Screen (hyprlock)" : "Экран блокировки (hyprlock)"), cat: "Питание" },
+        { key: "Super + L", desc: "Экран блокировки (hyprlock)", cat: "Питание" },
         { key: "Super + X", desc: "Меню питания и выхода (EXIT.EXE)", cat: "Питание" },
         { key: "Super + Shift + Q", desc: "Мгновенный выход из Hyprland", cat: "Питание" },
-        { key: "Super + Shift + R", desc: (win.isEn ? "Reload Hyprland Config" : "Перезагрузить конфиг Hyprland"), cat: "Питание" }
+        { key: "Super + Shift + R", desc: "Перезагрузить конфиг Hyprland", cat: "Питание" }
     ]
 
     Process {
         id: themeProc
-        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
-        stdout: StdioCollector { onStreamFinished: let sp = text.trim().split("|"); win.theme = sp[0] || "dark"; if (sp[1]) win.lang = sp[1] }
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: win.theme = text.trim() || "dark" }
     }
 
         Process {
         id: liveThemePoll
-        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
         stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && win.theme !== t) win.theme = t } }
     }
     Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }

@@ -19,11 +19,9 @@ PanelWindow {
     readonly property string errSfx: home + "/.local/share/ocr-overlay/crack.wav"
 
     property string theme: "dark"
-    property string lang: "ru"
-    readonly property bool isEn: lang === "en"
     property string clockStr: Qt.formatDateTime(new Date(), "HH:mm")
     property string dateStr: Qt.formatDateTime(new Date(), "dddd, dd MMMM yyyy")
-    property string statusMsg: isEn ? "Enter password to start session ♡" : "Введите пароль для старта сессии ♡"
+    property string statusMsg: "Введите пароль для старта сессии ♡"
     property bool isError: false
     property bool checking: false
     property real shakeX: 0
@@ -57,8 +55,8 @@ PanelWindow {
 
     Process {
         id: themeProc
-        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
-        stdout: StdioCollector { onStreamFinished: let sp = text.trim().split("|"); lock.theme = sp[0] || "dark"; if (sp[1]) lock.lang = sp[1] }
+        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        stdout: StdioCollector { onStreamFinished: lock.theme = text.trim() || "dark" }
     }
 
     // Проверка пароля через PAM / su без вывода в лог
@@ -68,12 +66,12 @@ PanelWindow {
             lock.checking = false
             if (code === 0) {
                 lock.isError = false
-                lock.statusMsg = lock.isEn ? "Access granted! Welcome to the stream ♡" : "Доступ разрешён! Добро пожаловать в поток ♡"
+                lock.statusMsg = "Доступ разрешён! Добро пожаловать в поток ♡"
                 Quickshell.execDetached(["pw-play", lock.okSfx])
                 fadeOutAnim.start()
             } else {
                 lock.isError = true
-                lock.statusMsg = lock.isEn ? "Wrong password! Try again (＞﹏＜)" : "Неверный пароль! Попробуй ещё раз (＞﹏＜)"
+                lock.statusMsg = "Неверный пароль! Попробуй ещё раз (＞﹏＜)"
                 passInp.text = ""
                 Quickshell.execDetached(["pw-play", lock.errSfx])
                 shakeAnim.start()
@@ -235,7 +233,7 @@ color: lock.isLight ? "#ffffff" : "#120722"
 border.color: lock.isError ? "#ff3e7f" : lock.acc; border.width: 2
 Text {
 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
-text: lock.isEn ? "Enter password and press Enter..." : "Введи пароль и нажми Enter..."
+text: "Введи пароль и нажми Enter..."
 color: "#9d7bb8"; font { family: "JetBrainsMono Nerd Font"; pixelSize: 11 }
 visible: passInp.text === ""
 }

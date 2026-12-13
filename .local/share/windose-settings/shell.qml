@@ -14,7 +14,6 @@ PanelWindow {
     readonly property string home: Quickshell.env("HOME") || ""
 
     property string uiLang: "ru"
-    readonly property bool isEn: uiLang === "en"
     property string currentTheme: "dark"
     property string activeTab: "profile"
     property string userName: "ayanami"
@@ -286,7 +285,7 @@ PanelWindow {
                     anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 8
                     Text { text: "♡"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 13 } }
-                    Text { text: "over // DOSE v2.0 K-Yo!(Beta)" + (win.isEn ? " — Control Center" : " — Центр управления"); color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
+                    Text { text: "over // DOSE v2.0 K-Yo!(Beta) — Центр управления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 } }
                 }
 
                 Row {
@@ -346,7 +345,7 @@ x: 10; y: 78; width: 206; spacing: 4
                         Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160 } } Behavior on height { NumberAnimation { duration: 160 } } }
                         Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
                             Text { text: "❖"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-                            Text { text: win.isEn ? "Maintenance" : "Обслуживание"; color: win.activeTab === "maint" ? win.accentColor : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: win.activeTab === "maint"; pixelSize: 11 } }
+                            Text { text: "Обслуживание"; color: win.activeTab === "maint" ? win.accentColor : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: win.activeTab === "maint"; pixelSize: 11 } }
                         }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "maint"; maintCheckProc.running = true } }
                     }
@@ -357,7 +356,7 @@ x: 10; y: 78; width: 206; spacing: 4
                         Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
                         Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
                             Text { text: "🔄"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-                            Text { text: win.isEn ? "Updates" : "Обновления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+                            Text { text: "Обновления"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
                         }
                         Rectangle {
                             visible: win.updCode === "NEW"
@@ -374,7 +373,7 @@ x: 10; y: 78; width: 206; spacing: 4
                         Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
                         Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
                             Text { text: "👤"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-                            Text { text: win.isEn ? "Profile" : "Профиль"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+                            Text { text: "Профиль"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
                         }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "profile"; win.statusNote = "" } }
                     }
@@ -385,7 +384,7 @@ width: 206; height: 36; color: Boolean(parent && parent.sel) ? (win.isLight ? "#
 Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "🎨"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-Text { text: win.isEn ? "Personalization" : "Персонализация"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+Text { text: "Персонализация"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
 }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "personalization"; win.statusNote = "" } }
 }
@@ -395,7 +394,7 @@ width: 206; height: 36; color: Boolean(parent && parent.sel) ? (win.isLight ? "#
 Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "🪟"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-Text { text: win.isEn ? "Windows & FX" : "Окна и эффекты"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+Text { text: "Окна и эффекты"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
 }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "windows"; win.statusNote = "" } }
 }
@@ -405,7 +404,7 @@ width: 206; height: 36; color: Boolean(parent && parent.sel) ? (win.isLight ? "#
 Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "🖥"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-Text { text: win.isEn ? "Display & Input" : "Экран и ввод"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+Text { text: "Экран и ввод"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
 }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "display"; win.statusNote = "" } }
 }
@@ -415,7 +414,7 @@ width: 206; height: 36; color: Boolean(parent && parent.sel) ? (win.isLight ? "#
 Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "💬"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-Text { text: win.isEn ? "Companion & Sound" : "Компаньон и звук"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+Text { text: "Компаньон и звук"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
 }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "companion"; win.statusNote = "" } }
 }
@@ -425,7 +424,7 @@ width: 206; height: 36; color: Boolean(parent && parent.sel) ? (win.isLight ? "#
 Rectangle { x: 2; y: Boolean(parent && parent.sel) ? 6 : 18; width: 3; height: Boolean(parent && parent.sel) ? 24 : 0; color: win.accentColor; Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
 Row { anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
 Text { text: "⚙"; color: Boolean(parent && parent.sel) ? win.accentColor : win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 } }
-Text { text: win.isEn ? "System & Backup" : "Система и бэкап"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
+Text { text: "Система и бэкап"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.sel); pixelSize: 11 } }
 }
 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.activeTab = "system"; win.statusNote = "" } }
 }
@@ -634,7 +633,7 @@ MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked:
 
                     Row {
                         spacing: 8
-                        Text { text: win.isEn ? "Profile" : "Профиль"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+                        Text { text: "Профиль"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
                         Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
                         Text { text: "Аватар и учётная запись"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
                     }
@@ -692,16 +691,15 @@ id: persCol
 width: parent.width; spacing: 14
 Row {
 spacing: 8
-Text { text: win.isEn ? "Personalization" : "Персонализация"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+Text { text: "Персонализация"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
-Text { text: win.isEn ? "Colors & Themes" : "Цвета и темы"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+Text { text: "Цвета и темы"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 }
                     Rectangle {
                         width: 634; height: 50; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Row {
                             anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
-                            Text { text: "🌐 Язык интерфейса / Language:"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
-                                anchors.verticalCenter: parent.verticalCenter }
+                            Text { text: "🌐 Язык интерфейса / Language:"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }; anchors.verticalCenter: parent.verticalCenter }
                             Rectangle {
                                 width: 118; height: 26; color: win.uiLang === "ru" ? win.accentColor : win.bgSide; border.color: win.accentColor; border.width: 1
                                 Text { anchors.centerIn: parent; text: "🇷🇺 Русский"; color: win.uiLang === "ru" ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
@@ -885,7 +883,7 @@ visible: win.activeTab === "windows"; opacity: visible ? 1.0 : 0.0; Behavior on 
 anchors.fill: parent; spacing: 12
 Row {
 spacing: 8
-Text { text: win.isEn ? "Windows & FX" : "Окна и эффекты"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+Text { text: "Окна и эффекты"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: "Hyprland Compositor"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 }
@@ -910,9 +908,9 @@ Text { text: "Отступы тайлинга (Gaps In / Out)"; color: win.textM
 Text { text: "Плотность расположения окон на экране"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; pixelSize: 9 } }
 }
 Row { anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter } spacing: 8
-Rectangle { readonly property bool act: win.curGaps === "Узкие"; width: 72; height: 28; color: Boolean(parent && parent.act) ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: win.isEn ? "Tight" : "Узкие"; color: Boolean(parent && parent.act) ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.act); pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setGaps(3, 6, "Узкие") } }
-Rectangle { readonly property bool act: win.curGaps === "Средние"; width: 72; height: 28; color: Boolean(parent && parent.act) ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: win.isEn ? "Medium" : "Средние"; color: Boolean(parent && parent.act) ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.act); pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setGaps(6, 12, "Средние") } }
-Rectangle { readonly property bool act: win.curGaps === "Широкие"; width: 72; height: 28; color: Boolean(parent && parent.act) ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: win.isEn ? "Wide" : "Широкие"; color: Boolean(parent && parent.act) ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.act); pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setGaps(10, 20, "Широкие") } }
+Rectangle { readonly property bool act: win.curGaps === "Узкие"; width: 72; height: 28; color: Boolean(parent && parent.act) ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Узкие"; color: Boolean(parent && parent.act) ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.act); pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setGaps(3, 6, "Узкие") } }
+Rectangle { readonly property bool act: win.curGaps === "Средние"; width: 72; height: 28; color: Boolean(parent && parent.act) ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Средние"; color: Boolean(parent && parent.act) ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.act); pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setGaps(6, 12, "Средние") } }
+Rectangle { readonly property bool act: win.curGaps === "Широкие"; width: 72; height: 28; color: Boolean(parent && parent.act) ? win.accentColor : win.bgSide; border.color: win.borderCol; border.width: 1; Text { anchors.centerIn: parent; text: "Широкие"; color: Boolean(parent && parent.act) ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: Boolean(parent && parent.act); pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setGaps(10, 20, "Широкие") } }
 }
 }
 // Прозрачность
@@ -947,7 +945,7 @@ visible: win.activeTab === "display"; opacity: visible ? 1.0 : 0.0; Behavior on 
 anchors.fill: parent; spacing: 12
 Row {
 spacing: 8
-Text { text: win.isEn ? "Display & Input" : "Экран и ввод"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+Text { text: "Экран и ввод"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: "Монитор, мышь и раскладка"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 }
@@ -1009,7 +1007,7 @@ visible: win.activeTab === "companion"; opacity: visible ? 1.0 : 0.0; Behavior o
 anchors.fill: parent; spacing: 12
 Row {
 spacing: 8
-Text { text: win.isEn ? "Companion & Sound" : "Компаньон и звук"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
+Text { text: "Компаньон и звук"; color: win.textSub; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: ">"; color: win.accentColor; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 Text { text: "JINE.EXE & Audio"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 17 } }
 }
