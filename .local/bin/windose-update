@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
+lang=$("$HOME/.local/bin/windose-lang" get 2>/dev/null || echo en)
 repo="$HOME/overdose-os"
 [[ ! -d "$repo/.git" ]] && repo="$HOME/windose-dots"
 
 case "${1:-check}" in
     check)
         if [[ ! -d "$repo/.git" ]]; then
-            echo "ERR|Репозиторий не найден|—"
+            if [[ "$lang" == "ru" ]]; then echo "ERR|Репозиторий не найден|—"; else echo "ERR|Repository not found|—"; fi
             exit 0
         fi
         cd "$repo"
@@ -18,11 +19,11 @@ case "${1:-check}" in
         behind=$(git rev-list HEAD..origin/main --count 2>/dev/null || echo 0)
         dirty=$(git status --porcelain 2>/dev/null | wc -l)
         if [[ "$behind" -gt 0 ]]; then
-            echo "NEW|Доступно обновлений: $behind ($cur)|$last_msg|$changelog"
+            if [[ "$lang" == "ru" ]]; then echo "NEW|Доступно обновлений: $behind ($cur)|$last_msg|$changelog"; else echo "NEW|Updates available: $behind ($cur)|$last_msg|$changelog"; fi
         elif [[ "$dirty" -gt 0 ]]; then
-            echo "DIRTY|Локальные правки ($dirty файл.) • $cur|$last_msg|$changelog"
+            if [[ "$lang" == "ru" ]]; then echo "DIRTY|Локальные правки ($dirty файл.) • $cur|$last_msg|$changelog"; else echo "DIRTY|Local changes ($dirty files) • $cur|$last_msg|$changelog"; fi
         else
-            echo "OK|over // DOSE ${tag} актуален ($cur)|$last_msg|$changelog"
+            if [[ "$lang" == "ru" ]]; then echo "OK|over // DOSE ${tag} актуален ($cur)|$last_msg|$changelog"; else echo "OK|over // DOSE ${tag} is up to date ($cur)|$last_msg|$changelog"; fi
         fi
         ;;
     run)
@@ -35,6 +36,6 @@ case "${1:-check}" in
         done
         [[ -d "$repo/.config/hypr" ]] && cp -r "$repo/.config/hypr/"* "$HOME/.config/hypr/"
         hyprctl reload >/dev/null 2>&1 || true
-        notify-send "over // DOSE v1.0 ♡" "Система успешно обновлена!"
+        if [[ "$lang" == "ru" ]]; then notify-send "over // DOSE v1.0 ♡" "Система успешно обновлена!"; else notify-send "over // DOSE v1.0 ♡" "System updated successfully!"; fi
         ;;
 esac

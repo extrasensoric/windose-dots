@@ -3,6 +3,12 @@ set -euo pipefail
 export LC_ALL=C
 
 theme=$(cat "$HOME/.config/windose-theme" 2>/dev/null || echo "dark")
+lang=$("$HOME/.local/bin/windose-lang" get 2>/dev/null || echo en)
+if [[ "$lang" == "ru" ]]; then
+    u_gb="ГБ"; u_mbs="МБ/с"; u_kbs="КБ/с"; u_free="свободно"; u_untitled="Без названия"; u_unknown="Неизвестен"
+else
+    u_gb="GB"; u_mbs="MB/s"; u_kbs="KB/s"; u_free="free"; u_untitled="Untitled"; u_unknown="Unknown"
+fi
 
 # CPU %
 cpu_cache="/tmp/windose-cpu-prev"
@@ -28,7 +34,7 @@ for hw in /sys/class/hwmon/hwmon*; do
 done
 
 # GPU % / Temp / VRAM
-gpu_pct=0; gpu_temp="—°"; vram_txt="0.0 / 0 ГБ"; vram_pct=0
+gpu_pct=0; gpu_temp="—°"; vram_txt="0.0 / 0 $u_gb"; vram_pct=0
 for dev in /sys/class/drm/card*/device; do
     if [[ -f "$dev/gpu_busy_percent" ]]; then
         gpu_pct=$(cat "$dev/gpu_busy_percent" 2>/dev/null || echo 0)
@@ -38,44 +44,45 @@ for dev in /sys/class/drm/card*/device; do
             v_used=$(cat "$dev/mem_info_vram_used" 2>/dev/null || echo 0)
             v_tot=$(cat "$dev/mem_info_vram_total" 2>/dev/null || echo 1)
             vram_pct=$(( v_used * 100 / v_tot ))
-            vram_txt=$(awk -v u="$v_used" -v t="$v_tot" 'BEGIN {printf "%.1f / %.0f ГБ", u/1073741824, t/1073741824}')
+            vram_txt=$(awk -v u="$v_used" -v t="$v_tot" -v unit="$u_gb" 'BEGIN {printf "%.1f / %.0f %s", u/1073741824, t/1073741824, unit}')
         fi
         break
     fi
 done
 
 # RAM
-read -r ram_txt ram_pct <<< $(awk '/MemTotal:/ {tot=$2} /MemAvailable:/ {avail=$2} END {used=tot-avail; printf "%.1f/%.0fГБ %.0f", used/1048576, tot/1048576, (used/tot)*100}' /proc/meminfo)
+read -r ram_txt ram_pct <<< $(awk -v unit="$u_gb" '/MemTotal:/ {tot=$2} /MemAvailable:/ {avail=$2} END {used=tot-avail; printf "%.1f/%.0f%s %.0f", used/1048576, tot/1048576, unit, (used/tot)*100}' /proc/meminfo)
 
 # Net
 net_cache="/tmp/windose-net-prev"
 rx_now=$(awk 'NR>2 && $1 !~ /lo:/ {rx+=$2} END {printf "%.0f", rx}' /proc/net/dev)
 tx_now=$(awk 'NR>2 && $1 !~ /lo:/ {tx+=$10} END {printf "%.0f", tx}' /proc/net/dev)
 now_ms=$(date +%s%3N)
-dl="0 КБ/с"; ul="0 КБ/с"
+dl="0 $u_kbs"; ul="0 $u_kbs"
 if [[ -f "$net_cache" ]]; then
     read -r prev_ms rx_prev tx_prev < "$net_cache"
     dt_ms=$(( now_ms - prev_ms )); [[ "$dt_ms" -lt 100 ]] && dt_ms=100
     dl_rate=$(( (rx_now - rx_prev) * 1000 / dt_ms )); ul_rate=$(( (tx_now - tx_prev) * 1000 / dt_ms ))
     [[ "$dl_rate" -lt 0 ]] && dl_rate=0; [[ "$ul_rate" -lt 0 ]] && ul_rate=0
-    [[ "$dl_rate" -ge 1048576 ]] && dl=$(awk -v b="$dl_rate" 'BEGIN {printf "%.1f МБ/с", b/1048576}') || dl="$((dl_rate / 1024)) КБ/с"
-    [[ "$ul_rate" -ge 1048576 ]] && ul=$(awk -v b="$ul_rate" 'BEGIN {printf "%.1f МБ/с", b/1048576}') || ul="$((ul_rate / 1024)) КБ/с"
+    [[ "$dl_rate" -ge 1048576 ]] && dl=$(awk -v b="$dl_rate" -v unit="$u_mbs" 'BEGIN {printf "%.1f %s", b/1048576, unit}') || dl="$((dl_rate / 1024)) $u_kbs"
+    [[ "$ul_rate" -ge 1048576 ]] && ul=$(awk -v b="$ul_rate" -v unit="$u_mbs" 'BEGIN {printf "%.1f %s", b/1048576, unit}') || ul="$((ul_rate / 1024)) $u_kbs"
 fi
 echo "$now_ms $rx_now $tx_now" > "$net_cache"
 
 # Диски (корень / и реальный второй раздел без подтомов Btrfs)
-d1_txt=$(df -B1 / | awk 'NR==2 {printf "%.0f / %.0f ГБ", $3/1073741824, $2/1073741824}')
+d1_txt=$(df -B1 / | awk -v unit="$u_gb" 'NR==2 {printf "%.0f / %.0f %s", $3/1073741824, $2/1073741824, unit}')
 d1_pct=$(df -B1 / | awk 'NR==2 {printf "%.0f", ($3/$2)*100}')
 
 d2_line=$(df -B1 -x tmpfs -x devtmpfs -x squashfs -x overlay | awk 'NR>2 && $6 !~ /^\/($|boot|var|srv|tmp|run)/ {print $3, $2, ($3/$2)*100, $6; exit}')
 if [[ -n "$d2_line" ]]; then
     read -r u2 t2 p2 m2 <<< "$d2_line"
     d2_lbl=$(basename "$m2")
-    d2_txt=$(awk -v u="$u2" -v t="$t2" 'BEGIN {printf "%.0f / %.0f ГБ", u/1073741824, t/1073741824}')
+    d2_txt=$(awk -v u="$u2" -v t="$t2" -v unit="$u_gb" 'BEGIN {printf "%.0f / %.0f %s", u/1073741824, t/1073741824, unit}')
     d2_pct=$(printf "%.0f" "$p2")
 else
     d2_lbl="Свободно (/)"
-    d2_txt=$(df -B1 / | awk 'NR==2 {printf "%.0f ГБ свободно", $4/1073741824}')
+    d2_txt=$(df -B1 / | awk -v unit="$u_gb" -v free="$u_free" 'NR==2 {printf "%.0f %s %s", $4/1073741824, unit, free}')
+    [[ "$lang" != "ru" ]] && d2_lbl="Free (/)"
     d2_pct=$((100 - d1_pct))
 fi
 
@@ -83,8 +90,8 @@ fi
 m_stat=$(playerctl status 2>/dev/null || echo "Stopped")
 m_title=""; m_art=""; m_pos=0; m_art_file=""
 if [[ "$m_stat" == "Playing" || "$m_stat" == "Paused" ]]; then
-    m_title=$(playerctl metadata title 2>/dev/null | tr '|' '/' | cut -c1-34 || echo "Без названия")
-    m_art=$(playerctl metadata artist 2>/dev/null | tr '|' '/' | cut -c1-30 || echo "Неизвестен")
+    m_title=$(playerctl metadata title 2>/dev/null | tr '|' '/' | cut -c1-34 || echo "$u_untitled")
+    m_art=$(playerctl metadata artist 2>/dev/null | tr '|' '/' | cut -c1-30 || echo "$u_unknown")
     pos_s=$(playerctl position 2>/dev/null | cut -d. -f1 || echo 0)
     len_us=$(playerctl metadata mpris:length 2>/dev/null || echo 0)
     len_s=$(( len_us / 1000000 ))

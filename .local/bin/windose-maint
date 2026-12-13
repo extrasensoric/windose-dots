@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+lang=$("$HOME/.local/bin/windose-lang" get 2>/dev/null || echo en)
 case "${1:-check}" in
     check)
         free_gb=$(df -BG / | awk 'NR==2 {gsub(/G/,"",$4); print $4}')
@@ -18,6 +19,6 @@ case "${1:-check}" in
     clean)
         rm -rf "$HOME/.cache/thumbnails/"* 2>/dev/null || true
         rm -f /tmp/windose-art-* /tmp/windose-snip* 2>/dev/null || true
-        notify-send 2>/dev/null "over // DOSE 🧹" "Кэш миниатюр и временные файлы очищены!"
+        if [[ "$lang" == "ru" ]]; then notify-send 2>/dev/null "over // DOSE 🧹" "Кэш миниатюр и временные файлы очищены!"; else notify-send 2>/dev/null "over // DOSE 🧹" "Thumbnail cache and temporary files cleared!"; fi
         ;;
 esac

@@ -145,7 +145,8 @@ PanelWindow {
                 cache: false
                 fillMode: Image.PreserveAspectCrop
                 smooth: true
-                source: "file://" + jine.home + "/.local/share/windose-jine/" + jine.mood.toLowerCase() + ".png?v=" + encodeURIComponent(jine.lastStamp)
+                source: "file://" + jine.home + "/.local/share/windose-jine/" + (jine.mood ? jine.mood.toLowerCase() : "calm") + ".png"
+                verticalAlignment: Image.AlignTop
             }
         }
 
