@@ -1,3 +1,4 @@
+import "windose-i18n.js" as I18n
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -23,13 +24,14 @@ PanelWindow {
 
     Process {
         id: statProc
-        command: ["sh", "-c", "printf '%s\n' "$($HOME/.local/bin/windose-lang get)"; cat ~/.config/windose-pet.state 2>/dev/null || printf 'love=80\nstress=20\nsugar=65\nmood=CALM\n'"]
+        command: ["sh", "-c", "printf '%s\n' "$($HOME/.local/bin/windose-lang get)"; printf "lang=%s\n" "$($HOME/.local/bin/windose-lang get)"; cat ~/.config/windose-pet.state 2>/dev/null || printf 'love=80\nstress=20\nsugar=65\nmood=CALM\n'"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let lines = text.trim().split("\n")
                 if (lines.length > 0) pet.lang = lines[0].trim() || "ru"
                 for (let i = 1; i < lines.length; i++) {
                     let kv = lines[i].split("=")
+                    if (kv[0] === "lang") pet.lang = kv[1] || "ru";
                     if (kv[0] === "love") pet.love = parseInt(kv[1]) || 80
                     if (kv[0] === "stress") pet.stress = parseInt(kv[1]) || 20
                     if (kv[0] === "sugar") pet.sugar = parseInt(kv[1]) || 65
@@ -60,7 +62,7 @@ PanelWindow {
 
         Rectangle {
             id: hdr; x: 2; y: 2; width: parent.width - 4; height: 24; color: "#4d2f7a"
-            Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: pet.isEn ? "🎀 KANGEL // TAMAGOTCHI" : "🎀 KANGEL // ТАМАГОЧИ"; color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+            Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: pet.isEn ? "🎀 KANGEL // TAMAGOTCHI" : I18n.t(pet.lang, "pet_title", "🎀 KANGEL // ТАМАГОЧИ"); color: "#ffffff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
             Rectangle {
                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                 width: 16; height: 16; color: "#ff5c8a"
@@ -80,28 +82,28 @@ PanelWindow {
 
             Column {
                 width: parent.width; spacing: 3
-                Text { text: (pet.isEn ? "♡ Love: " : "♡ Любовь: ") + pet.love + "%"; color: "#ff74c6"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { text: (pet.isEn ? "♡ Love: " : I18n.t(pet.lang, "pet_love", "♡ Любовь: ")) + pet.love + "%"; color: "#ff74c6"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Rectangle { width: parent.width; height: 10; color: "#120722"; border.color: "#ff74c6"; border.width: 1; Rectangle { width: (parent.width - 2) * (pet.love / 100); height: 8; x: 1; y: 1; color: "#ff74c6" } }
             }
 
             Column {
                 width: parent.width; spacing: 3
-                Text { text: (pet.isEn ? "⚡ Stress: " : "⚡ Стресс: ") + pet.stress + "%"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { text: (pet.isEn ? "⚡ Stress: " : I18n.t(pet.lang, "pet_stress", "⚡ Стресс: ")) + pet.stress + "%"; color: "#72ecff"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Rectangle { width: parent.width; height: 10; color: "#120722"; border.color: "#72ecff"; border.width: 1; Rectangle { width: (parent.width - 2) * (pet.stress / 100); height: 8; x: 1; y: 1; color: pet.stress >= 75 ? "#ff3e7f" : "#72ecff" } }
             }
 
             Column {
                 width: parent.width; spacing: 3
-                Text { text: (pet.isEn ? "🍰 Sugar: " : "🍰 Сахар: ") + pet.sugar + "%"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
+                Text { text: (pet.isEn ? "🍰 Sugar: " : I18n.t(pet.lang, "pet_sugar", "🍰 Сахар: ")) + pet.sugar + "%"; color: "#ffb84d"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
                 Rectangle { width: parent.width; height: 10; color: "#120722"; border.color: "#ffb84d"; border.width: 1; Rectangle { width: (parent.width - 2) * (pet.sugar / 100); height: 8; x: 1; y: 1; color: "#ffb84d" } }
             }
 
             Grid {
                 columns: 2; spacing: 6; width: parent.width
-                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#ff74c6"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "💕 Headpat" : "💕 Погладить"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(10, -12, -3, "CALM", "мур-мур~ спасибо за ласку! ♡", "purr~ thank you for the headpats! ♡") } }
-                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#ffb84d"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "🍰 Give Sweet" : "🍰 Вкусняшка"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(8, -8, 22, "CALM", "ням-ням! тортик просто супер~ ✨", "nom-nom! that cake was delicious~ ✨") } }
-                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#72ecff"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "📡 Start Stream" : "📡 Запустить стрим"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(14, 18, -12, "CALM", "выходим в прямой эфир! держись рядом~", "going live now! stay right beside me~") } }
-                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#a8ffcf"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "💤 Rest / Sleep" : "💤 Отдохнуть"; color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(4, -22, -6, "CALM", "фух... немного отдохну и снова в бой~", "phew... taking a quick nap before the next stream~") } }
+                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#ff74c6"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "💕 Headpat" : I18n.t(pet.lang, "pet_pat", "💕 Погладить"); color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(10, -12, -3, "CALM", "мур-мур~ спасибо за ласку! ♡", "purr~ thank you for the headpats! ♡") } }
+                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#ffb84d"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "🍰 Give Sweet" : I18n.t(pet.lang, "pet_sweet", "🍰 Вкусняшка"); color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(8, -8, 22, "CALM", "ням-ням! тортик просто супер~ ✨", "nom-nom! that cake was delicious~ ✨") } }
+                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#72ecff"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "📡 Start Stream" : I18n.t(pet.lang, "pet_stream", "📡 Запустить стрим"); color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(14, 18, -12, "CALM", "выходим в прямой эфир! держись рядом~", "going live now! stay right beside me~") } }
+                Rectangle { width: 140; height: 28; color: "#2d164d"; border.color: "#a8ffcf"; border.width: 1; Text { anchors.centerIn: parent; text: pet.isEn ? "💤 Rest / Sleep" : I18n.t(pet.lang, "pet_rest", "💤 Отдохнуть"); color: "#fff0f8"; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: pet.act(4, -22, -6, "CALM", "фух... немного отдохну и снова в бой~", "phew... taking a quick nap before the next stream~") } }
             }
         }
     }

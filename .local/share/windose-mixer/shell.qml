@@ -1,3 +1,4 @@
+import "../windose-i18n.js" as I18n
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -16,6 +17,7 @@ PanelWindow {
 
     readonly property string home: Quickshell.env("HOME") || ""
     property string theme: "dark"
+    property string lang: "ru"
     property int sinkVol: 50
     property bool sinkMute: false
     property int srcVol: 80
@@ -75,7 +77,7 @@ PanelWindow {
 
         Process {
         id: liveThemePoll
-        command: ["sh", "-c", "cat ~/.config/windose-theme 2>/dev/null || echo dark"]
+        command: ["sh", "-c", "printf "%s|%s" "$(cat ~/.config/windose-theme 2>/dev/null || echo dark)" "$($HOME/.local/bin/windose-lang get)""]
         stdout: StdioCollector { onStreamFinished: { let t = text.trim(); if (t && mix.theme !== t) mix.theme = t } }
     }
     Timer { interval: 600; running: true; repeat: true; onTriggered: { if (!liveThemePoll.running) liveThemePoll.running = true } }
