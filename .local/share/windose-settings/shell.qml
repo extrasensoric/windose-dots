@@ -699,7 +699,8 @@ Text { text: "Цвета и темы"; color: win.textMain; font { family: "JetB
                         width: 634; height: 50; color: win.bgCard; border.color: win.borderCol; border.width: 1
                         Row {
                             anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter } spacing: 10
-                            Text { text: "🌐 Язык интерфейса / Language:"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }; anchors.verticalCenter: parent.verticalCenter }
+                            Text { text: "🌐 Язык интерфейса / Language:"; color: win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 11 }
+                                anchors.verticalCenter: parent.verticalCenter }
                             Rectangle {
                                 width: 118; height: 26; color: win.uiLang === "ru" ? win.accentColor : win.bgSide; border.color: win.accentColor; border.width: 1
                                 Text { anchors.centerIn: parent; text: "🇷🇺 Русский"; color: win.uiLang === "ru" ? "#140824" : win.textMain; font { family: "JetBrainsMono Nerd Font"; bold: true; pixelSize: 10 } }
